@@ -9,6 +9,8 @@ Braucht nur Python 3, keine weiteren Pakete.
 import html, json, os, re, shutil, struct, sys, urllib.request
 from pathlib import Path
 
+import suche
+
 W = Path(__file__).resolve().parent
 ZIEL = W / "_site"
 DATEN = json.loads((W / "projekte.json").read_text("utf-8"))
@@ -181,9 +183,9 @@ def schriftregel(name, familie=None, datei=None):
             f"font-weight:{gewicht};{breite}font-display:swap}}")
 
 
-def kopf(titel, beschreibung, farbe, pfad, anders, extra="", dunkel="#0e0f11"):
-    a = SEITE["adresse"]
-    extra += "".join(f'<link rel="alternate" hreflang="{h}" href="{a}/{"en/" if h == "en" else ""}{pfad}">\n' for h in ("de", "en", "x-default"))
+def kopf(titel, beschreibung, farbe, pfad, anders, extra="", dunkel="#0e0f11", daten=None):
+    extra += suche.meta(SEITE, L.k, pfad, daten)
+    extra += "".join(f'<link rel="alternate" hreflang="{h}" href="{suche.adresse(SEITE, h, pfad)}">\n' for h in ("de", "en", "x-default"))
     if L.k == "de":  # Wer keinen deutschen Browser hat, landet auf Englisch. Die eigene Wahl geht vor.
         extra += ("<script>try{const s=localStorage.sprache;if(s?s==='en':!/^de/i.test(navigator.language)&&!/bot|crawl|spider/i.test(navigator.userAgent))"
                   f"location.replace('{anders}'+location.hash)}}catch{{}}</script>\n")
@@ -327,9 +329,11 @@ def baue_sprache(versionen):
         ic = next((f"{p['slug']}/icon.{e}" for e in ("webp", "svg") if (W / f"assets/img/{p['slug']}/icon.{e}").exists()), None)
         extra = f'<link rel="icon" href="../assets/img/{ic}">\n' if ic else '<link rel="icon" href="../assets/favicon.svg">\n'
         extra += f'<link rel="preload" href="../assets/fonts/{p["schrift"]}.woff2" as="font" type="font/woff2" crossorigin>\n'
-        doc = (kopf(T("# von Schrotty74").replace("#", p["name"]), T(p["kurz"]), p["farbe"], p["slug"] + "/", anderswo(p), extra, p["dunkel"])
+        v = versionen.get(p["slug"], {})
+        daten = suche.projektdaten(SEITE, p, T(p["kurz"]), nummer((v.get("final") or v.get("beta"))["version"]) if v else "")
+        doc = (kopf(f'{p["name"]}: {T(p["suchtitel"])}', T(p["kurz"]), p["farbe"], p["slug"] + "/", anderswo(p), extra, p["dunkel"], daten)
                + f'<link rel="stylesheet" href="../assets/basis.css">\n<style>{schriften}</style>\n'
-               + fuelle(stil, p, {}) + "</style>\n</head>\n<body>\n" + fuelle(rumpf.strip(), p, versionen.get(p["slug"], {}))
+               + fuelle(stil, p, {}) + "</style>\n</head>\n<body>\n" + fuelle(rumpf.strip(), p, v)
                + '\n<script src="../assets/basis.js" defer></script>\n</body>\n</html>\n')
         (ziel / p["slug"]).mkdir(parents=True)
         (ziel / p["slug"] / "index.html").write_text(abschluss(doc, True), "utf-8")
@@ -349,8 +353,8 @@ def baue_sprache(versionen):
     anders = "en/index.html" if L.k == "de" else "../index.html"
     for a, b in (("{{projekte}}", "\n".join(zeilen)), ("{{fuss}}", fuss(hoch="")), ("{{anzahl}}", str(len(PROJEKTE))), ("{{sprache}}", sprachwahl(anders))):
         rumpf = rumpf.replace(a, b)
-    doc = (kopf(T("Schrotty74: Apps, Spiele und Werkzeuge"), T("Mac-Apps, Browserspiele und TV-Werkzeuge von Schrotty74. Quelloffen und ohne Registrierung."), "#ffffff", "", anders,
-                '<link rel="icon" href="../assets/favicon.svg">\n')
+    doc = (kopf(T("Schrotty74: kostenlose Mac-Apps, Spiele und TV-Werkzeuge"), T("Mac-Apps, Browserspiele und TV-Werkzeuge von Schrotty74. Quelloffen und ohne Registrierung."), "#ffffff", "", anders,
+                '<link rel="icon" href="../assets/favicon.svg">\n', daten={"@type": "WebSite", "name": SEITE["titel"]})
            + '<link rel="stylesheet" href="../assets/basis.css">\n<style>' + schriftregel("archivo") + "".join(namensschrift(p) for p in PROJEKTE)
            + "</style>\n" + stil + "</style>\n</head>\n<body>\n" + rumpf.strip() + "\n</body>\n</html>\n")
     (ziel / "index.html").write_text(abschluss(doc, False), "utf-8")
@@ -375,6 +379,8 @@ def baue():
         fehler += len(L.fehlt)
     if fehler:
         sys.exit(f"Abbruch: {fehler} Übersetzungen fehlen.")
+    (ZIEL / "sitemap.xml").write_text(suche.sitemap(SEITE, [""] + [p["slug"] + "/" for p in PROJEKTE] + ["impressum/", "datenschutz/"]), "utf-8")
+    (ZIEL / "404.html").write_text(suche.fehlerseite(SEITE), "utf-8")
     print(f"Fertig: {len(PROJEKTE)} Projektseiten und die Übersicht, je auf {' und '.join(s.upper() for s in SPRACHEN)}, liegen in _site/")
 
 

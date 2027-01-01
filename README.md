@@ -17,7 +17,7 @@ An overview and 17 project pages in English and German, each with its own design
 | `assets/audio/` | The music you can play on the Skybreak page |
 | `assets/fonts/` | Fonts with their licences, stored locally |
 | `assets/basis.css` | What all pages share: navigation, download section, footer |
-| `build.py` | Builds the finished website in `_site/` |
+| `build.py`, `suche.py` | Build the finished website in `_site/` |
 | `versionen.json` | Last known versions, saved automatically and used if GitHub does not respond |
 
 ## What happens by itself
@@ -33,6 +33,8 @@ When the run finds a new version, it also saves it in `versionen.json`. GitHub c
 **Change the short text in the overview:** Edit `kurz` in `projekte.json` and its translation in `sprachen/en/_allgemein.json`.
 
 **Replace an image:** Save the new WebP file under the same name in `assets/img/<project>/`. An English version goes into the `en/` subfolder under the same name and is then used automatically.
+
+**Preview image for shared links:** It is a 1200 × 630 pixel JPG at `assets/teilen/<slug>.jpg`. It shows the name and a picture of the project and no other text, because both languages use it. Without one, the overview image appears.
 
 **Change the order:** Move the entries in `projekte.json`. The overview and “Next project” follow.
 
@@ -59,6 +61,10 @@ If a translation is missing, `build.py` stops and names the file and sentence. T
 **Legal notice and privacy:** The texts are in `seiten/_impressum.html` and `seiten/_datenschutz.html`. Name, place, email and date come from `projekte.json`.
 
 The website address is stored in `projekte.json` under `adresse`.
+
+## Search engines
+
+`suche.py` creates the sitemap, the error page and the details for search engines and shared links. The title of a project page is its name plus `suchtitel` from `projekte.json`. Put in what people would search for and keep it under 60 characters with the name if you can. `kurz` is the description in search results.
 
 ## Light and dark
 

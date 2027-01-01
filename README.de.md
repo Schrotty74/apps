@@ -17,7 +17,7 @@ Eine Übersicht und 17 Projektseiten, jede mit eigenem Design, auf Deutsch und E
 | `assets/audio/` | Die Musik zum Anhören auf der Skybreak-Seite |
 | `assets/fonts/` | Schriften samt Lizenz, lokal gespeichert |
 | `assets/basis.css` | Was alle Seiten teilen: Navigation, Download-Teil, Fußzeile |
-| `build.py` | Baut daraus die fertige Website in `_site/` |
+| `build.py`, `suche.py` | Bauen daraus die fertige Website in `_site/` |
 | `versionen.json` | Zuletzt bekannte Versionen, automatisch gespeichert, falls GitHub nicht antwortet |
 
 ## Was von selbst passiert
@@ -33,6 +33,8 @@ Findet der Lauf eine neue Version, speichert er sie auch in `versionen.json`. Da
 **Kurztext in der Übersicht ändern:** `kurz` in `projekte.json` bearbeiten, Übersetzung in `sprachen/en/_allgemein.json`.
 
 **Bild austauschen:** Neue WebP-Datei unter demselben Namen in `assets/img/<projekt>/` ablegen. Ein englisches Bild kommt mit gleichem Namen in den Unterordner `en/` und wird dann automatisch verwendet.
+
+**Vorschaubild für geteilte Links:** Es liegt als JPG mit 1200 × 630 Pixeln in `assets/teilen/<slug>.jpg` und zeigt Name und Bild des Projekts, ohne weiteren Text, weil es für beide Sprachen gilt. Fehlt es, erscheint das Bild der Übersicht.
 
 **Reihenfolge ändern:** Einträge in `projekte.json` umsortieren. Die Übersicht und „Nächstes Projekt“ folgen.
 
@@ -59,6 +61,10 @@ Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bish
 **Impressum und Datenschutz:** Die Texte stehen in `seiten/_impressum.html` und `seiten/_datenschutz.html`. Name, Ort, E-Mail und Stand kommen aus `projekte.json`.
 
 Die Adresse der Website steht in `projekte.json` unter `adresse`.
+
+## Suchmaschinen
+
+`suche.py` erzeugt die Sitemap, die Fehlerseite und die Angaben für Suchmaschinen und geteilte Links. Der Titel einer Projektseite besteht aus dem Namen und `suchtitel` in `projekte.json`. Dort gehört hinein, wonach jemand suchen würde, möglichst unter 60 Zeichen samt Namen. `kurz` ist die Beschreibung im Suchergebnis.
 
 ## Hell und dunkel
 
