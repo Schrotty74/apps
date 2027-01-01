@@ -18,13 +18,13 @@ Eine Übersicht und 17 Projektseiten, jede mit eigenem Design, auf Deutsch und E
 | `assets/fonts/` | Schriften samt Lizenz, lokal gespeichert |
 | `assets/basis.css` | Was alle Seiten teilen: Navigation, Download-Teil, Fußzeile |
 | `build.py` | Baut daraus die fertige Website in `_site/` |
-| `versionen.json` | Zuletzt bekannte Versionen, falls GitHub nicht antwortet |
+| `versionen.json` | Zuletzt bekannte Versionen, automatisch gespeichert, falls GitHub nicht antwortet |
 
 ## Was von selbst passiert
 
 GitHub baut die Website nach jeder Änderung auf `main` und einmal am Morgen neu. Dabei holt es die neuesten Versionsnummern und Download-Links aus den Releases. Nach einem Release musst du hier nichts ändern.
 
-Gibt es in diesem Repository 60 Tage lang keine Änderung, schaltet GitHub den morgendlichen Lauf ab. Du schaltest ihn unter **Actions → Website veröffentlichen → Enable workflow** wieder ein.
+Findet der Lauf eine neue Version, speichert er sie auch in `versionen.json`. Das zählt für GitHub als Änderung. Gibt es in diesem Repository 60 Tage lang keine Änderung, schaltet GitHub den morgendlichen Lauf ab. Du schaltest ihn unter **Actions → Website veröffentlichen → Enable workflow** wieder ein.
 
 ## Häufige Änderungen
 

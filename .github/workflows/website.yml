@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -35,3 +35,12 @@ jobs:
           path: _site
       - id: pages
         uses: actions/deploy-pages@v4
+      # Zählt für GitHub als Änderung: Der morgendliche Lauf bleibt dadurch länger aktiv.
+      - name: Neue Versionen im Repository speichern
+        run: |
+          if git diff --quiet -- versionen.json; then echo "Keine neuen Versionen"; exit 0; fi
+          git config user.name "ShelbyGT"
+          git config user.email "25227541+Schrotty74@users.noreply.github.com"
+          git commit -m "Neue Versionen gespeichert" -- versionen.json
+          git pull --rebase origin main
+          git push origin HEAD:main

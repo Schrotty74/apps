@@ -18,13 +18,13 @@ An overview and 17 project pages in English and German, each with its own design
 | `assets/fonts/` | Fonts with their licences, stored locally |
 | `assets/basis.css` | What all pages share: navigation, download section, footer |
 | `build.py` | Builds the finished website in `_site/` |
-| `versionen.json` | Last known versions, used if GitHub does not respond |
+| `versionen.json` | Last known versions, saved automatically and used if GitHub does not respond |
 
 ## What happens by itself
 
 GitHub rebuilds the website after every change to `main` and once every morning. It reads the latest version numbers and download links from the releases, so you do not need to change anything here after a release.
 
-If this repository goes 60 days without a change, GitHub turns off the morning run. You can turn it back on under **Actions → Website veröffentlichen → Enable workflow**.
+When the run finds a new version, it also saves it in `versionen.json`. GitHub counts that as a change. If this repository goes 60 days without a change, GitHub turns off the morning run. You can turn it back on under **Actions → Website veröffentlichen → Enable workflow**.
 
 ## Common changes
 
