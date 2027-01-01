@@ -36,7 +36,19 @@ When the run finds a new version, it also saves it in `versionen.json`. GitHub c
 
 **Change the order:** Move the entries in `projekte.json`. The overview and “Next project” follow.
 
-**Add a project:** Add an entry to `projekte.json`, create a file in `seiten/` with the same name as its `slug`, and add the images and the English texts.
+## Adding a project
+
+Every project page has its own design. Navigation, download section, language switch, light/dark switch and footer are the same everywhere. Don't copy an existing page and just swap the colours and the name.
+
+1. **Plan the design.** Take colours, typeface and layout from the project itself: its icon, its interface or its subject. Each page needs one idea that only fits that project. TaktAtlas shows a running clock, and Funkenfuchs lets you pick from 20 game worlds. Compare it with the existing pages. Choose a main typeface that no other page uses as its main typeface.
+2. **Add an entry to `projekte.json`** with the same fields as the other projects. `tags` sets the filter in the overview (`mac`, `browser`, `spiele`, `tv`, `extras`). `dunkel` and `dunkeltext` set the dark mode colours.
+3. **Write `seiten/<slug>.html`.** Use the placeholders below for the shared parts, at least `{{navi}}`, `{{download:…}}` and `{{fuss}}`, plus `{{knoepfe}}` for download buttons at the top. Don't rebuild them. Dark colours go into the `/* Dunkelmodus */` block at the end of the styles.
+4. **Add images** as WebP to `assets/img/<slug>/`. Use real screenshots without personal data.
+5. **Add the font** as WOFF2 with its licence to `assets/fonts/`. Load nothing from third-party servers.
+6. **Add the English texts** to `sprachen/en/<slug>.json` and the short text to `_allgemein.json`.
+7. **Check the result.** Run `python3 build.py --versionen`. Then view the page in German and English, light and dark, on a phone (from 320 pixels wide) and on a desktop.
+
+Only describe what the project can do. Leave version numbers and download links out of the text, because they come from the releases.
 
 ## Two languages
 

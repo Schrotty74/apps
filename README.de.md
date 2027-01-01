@@ -36,7 +36,19 @@ Findet der Lauf eine neue Version, speichert er sie auch in `versionen.json`. Da
 
 **Reihenfolge ändern:** Einträge in `projekte.json` umsortieren. Die Übersicht und „Nächstes Projekt“ folgen.
 
-**Neues Projekt:** Eintrag in `projekte.json` anlegen, eine Datei in `seiten/` mit dem gleichen Namen wie `slug` erstellen und Bilder ablegen.
+## Ein neues Projekt aufnehmen
+
+Jede Projektseite hat ihr eigenes Design. Navigation, Download-Teil, Sprachumschaltung, Hell-Dunkel-Schalter und Fußzeile sind dagegen auf allen Seiten gleich. Kopiere also keine vorhandene Seite, um nur Farben und Namen auszutauschen.
+
+1. **Design überlegen.** Farben, Schrift und Aufbau kommen aus dem Projekt selbst: aus Icon, Oberfläche oder Thema. Jede Seite braucht eine Idee, die nur zu ihr passt. TaktAtlas zeigt eine laufende Uhr, bei Funkenfuchs wählt man zwischen 20 Spielwelten. Vergleiche mit den vorhandenen Seiten. Die Schrift soll noch keine andere Seite als Hauptschrift verwenden.
+2. **Eintrag in `projekte.json` anlegen**, mit denselben Feldern wie bei den anderen Projekten. `tags` bestimmt den Filter in der Übersicht (`mac`, `browser`, `spiele`, `tv`, `extras`), `dunkel` und `dunkeltext` die Farben im Dunkelmodus.
+3. **Seite `seiten/<slug>.html` schreiben.** Die gemeinsamen Teile kommen über die Platzhalter weiter unten, mindestens `{{navi}}`, `{{download:…}}` und `{{fuss}}`, für Download-Knöpfe oben auch `{{knoepfe}}`. Sie werden nicht nachgebaut. Die dunklen Farben stehen im Block `/* Dunkelmodus */` am Ende des Stils.
+4. **Bilder** als WebP in `assets/img/<slug>/` ablegen. Nur echte Screenshots ohne persönliche Daten verwenden.
+5. **Schrift** als WOFF2 mit Lizenz in `assets/fonts/` ablegen. Nichts von fremden Servern laden.
+6. **Englische Texte** in `sprachen/en/<slug>.json` eintragen, den Kurztext in `_allgemein.json`.
+7. **Prüfen:** `python3 build.py --versionen` ausführen. Dann die Seite auf Deutsch und Englisch ansehen, hell und dunkel, am Handy (ab 320 Pixel Breite) und am Desktop.
+
+Nur beschreiben, was das Projekt wirklich kann. Versionsnummern und Download-Links gehören nicht in den Text, sie kommen aus den Releases.
 
 ## Zwei Sprachen
 
