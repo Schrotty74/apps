@@ -56,19 +56,19 @@
     }
   },
   "fileatlas": {
-    "final": {
-      "version": "v1.11.0",
-      "datum": "2026-09-11",
-      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.11.0",
-      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.dmg",
-      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.zip"
-    },
     "beta": {
       "version": "v1.12.0-beta.4",
       "datum": "2027-01-01",
       "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.12.0-beta.4",
       "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0-beta.4/FileAtlas.dmg",
       "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0-beta.4/FileAtlas.zip"
+    },
+    "final": {
+      "version": "v1.11.0",
+      "datum": "2026-09-11",
+      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.11.0",
+      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.dmg",
+      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.zip"
     }
   },
   "skybreak-protocol": {
@@ -87,36 +87,36 @@
   },
   "budgetatlas": {},
   "healthatlas": {
-    "final": {
-      "version": "v2.0.0",
-      "datum": "2026-09-21",
-      "url": "https://github.com/Schrotty74/HealthAtlas/releases/tag/v2.0.0",
-      "dmg": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.dmg",
-      "zip": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.zip"
-    },
     "beta": {
       "version": "v2.1.0-beta",
       "datum": "2026-12-03",
       "url": "https://github.com/Schrotty74/HealthAtlas/releases/tag/v2.1.0-beta",
       "dmg": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.1.0-beta/HealthAtlas-Beta-2.1.0-macos.dmg",
       "zip": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.1.0-beta/HealthAtlas-Beta-2.1.0-macos.zip"
+    },
+    "final": {
+      "version": "v2.0.0",
+      "datum": "2026-09-21",
+      "url": "https://github.com/Schrotty74/HealthAtlas/releases/tag/v2.0.0",
+      "dmg": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.dmg",
+      "zip": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.zip"
     }
   },
   "chatgpt-pets": {},
   "nzbport-downloader": {
-    "final": {
-      "version": "v1.0.0",
-      "datum": "2026-12-26",
-      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.0.0",
-      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.dmg",
-      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.zip"
-    },
     "beta": {
       "version": "v1.1.0-beta.2",
       "datum": "2026-12-31",
       "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.1.0-beta.2",
       "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.dmg",
       "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.zip"
+    },
+    "final": {
+      "version": "v1.0.0",
+      "datum": "2026-12-26",
+      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.0.0",
+      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.zip"
     }
   },
   "tuneratlas": {
@@ -124,8 +124,8 @@
       "version": "v1.99.28",
       "datum": "2026-12-19",
       "url": "https://github.com/Schrotty74/TunerAtlas/releases/tag/v1.99.28",
-      "dmg": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/TunerAtlas_1.99.28_arm64.dmg",
-      "ipk": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/Homebrew-Channel_0.8.0_Catalog-Browser-Mod-1.2.1_all.ipk"
+      "ipk": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/Homebrew-Channel_0.8.0_Catalog-Browser-Mod-1.2.1_all.ipk",
+      "dmg": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/TunerAtlas_1.99.28_arm64.dmg"
     }
   },
   "shortcuts": {
@@ -173,7 +173,17 @@
     "final": {
       "version": "boxsysteminfo-v0.1.11",
       "datum": "2026-10-27",
-      "url": "https://github.com/Schrotty74/Enigma-Plugins/releases/tag/boxsysteminfo-v0.1.11"
+      "url": "https://github.com/Schrotty74/Enigma-Plugins/releases/tag/boxsysteminfo-v0.1.11",
+      "ipk": "https://github.com/Schrotty74/Enigma-Plugins/releases/download/boxsysteminfo-v0.1.11/enigma2-plugin-extensions-boxsysteminfo_0.1.11_armv7ahf-neon.ipk"
+    }
+  },
+  "taktatlas": {
+    "beta": {
+      "version": "v0.1.0-beta.1",
+      "datum": "2026-12-17",
+      "url": "https://github.com/Schrotty74/TaktAtlas/releases/tag/v0.1.0-beta.1",
+      "dmg": "https://github.com/Schrotty74/TaktAtlas/releases/download/v0.1.0-beta.1/TaktAtlas-0.1.0-beta.1-macOS-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/TaktAtlas/releases/download/v0.1.0-beta.1/TaktAtlas-0.1.0-beta.1-macOS-arm64.zip"
     }
   }
 }
