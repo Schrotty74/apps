@@ -64,7 +64,7 @@ Die Adresse der Website steht in `projekte.json` unter `adresse`.
 
 ## Suchmaschinen
 
-`suche.py` erzeugt die Sitemap, die Fehlerseite und die Angaben für Suchmaschinen und geteilte Links. Der Titel einer Projektseite besteht aus dem Namen und `suchtitel` in `projekte.json`. Dort gehört hinein, wonach jemand suchen würde, möglichst unter 60 Zeichen samt Namen. `kurz` ist die Beschreibung im Suchergebnis.
+`suche.py` erzeugt die Sitemap, die Fehlerseite und die Angaben für Suchmaschinen und geteilte Links. Der Titel einer Projektseite besteht aus dem Namen und `suchtitel` in `projekte.json`. Dort gehört hinein, wonach jemand suchen würde, möglichst unter 60 Zeichen samt Namen. `kurz` ist die Beschreibung im Suchergebnis. `google` oben in `projekte.json` ist die Bestätigung für die Google Search Console und muss bleiben.
 
 ## Hell und dunkel
 

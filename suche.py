@@ -28,6 +28,8 @@ def meta(seite, sprache, pfad, daten=None):
          f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{"de_AT" if sprache == "de" else "en_US"}">\n'
          f'<meta property="og:image" content="{bild}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
          '<meta name="twitter:card" content="summary_large_image">\n')
+    if not pfad and sprache == "de" and seite.get("google"):
+        t += f'<meta name="google-site-verification" content="{seite["google"]}">\n'
     if daten:
         daten = {"@context": "https://schema.org", **daten, "url": url, "image": bild, "inLanguage": sprache}
         t += '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
