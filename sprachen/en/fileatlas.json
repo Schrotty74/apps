@@ -15,7 +15,6 @@
  "Backups prüfen": "Check backups",
  "Stapel umbenennen": "Batch rename",
  "Das Hauptfenster": "The main window",
- "Die Felder oben öffnen jeweils das passende Bild aus der App. Gezeigt werden Beispieldateien.": "Each tile above opens the matching picture from the app. The files shown are examples.",
  "Hauptfenster mit Ordnern, Dateiliste und Bildvorschau": "Main window with folders, file list and image preview",
  "Speicheranalyse mit farbiger Karte": "Storage analysis with a coloured map",
  "Speicheranalyse": "Storage analysis",
@@ -37,5 +36,7 @@
  "Anleitung für MCP": "MCP guide",
  "Berichte exportierst du als Excel, PDF oder CSV. Ein deutsches": "Export reports as Excel, PDF or CSV. There is also an English",
  "Handbuch als PDF": "user guide as a PDF",
- "gibt es auch.": "."
+ "gibt es auch.": ".",
+ "Gezeigt werden Beispieldateien.": "The files shown are examples.",
+ "Bild ansehen": "View image"
 }
