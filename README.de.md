@@ -44,6 +44,8 @@ Deutsch liegt direkt unter der Adresse, Englisch unter `/en/`. Wer keinen deutsc
 
 Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bisherige Website bleibt dann online, bis der Satz übersetzt ist. In Skripten markiert `T('…')` einen Text, der übersetzt wird.
 
+**Impressum und Datenschutz:** Die Texte stehen in `seiten/_impressum.html` und `seiten/_datenschutz.html`. Name, Ort, E-Mail und Stand kommen aus `projekte.json`.
+
 Die Adresse der Website steht in `projekte.json` unter `adresse`.
 
 ## Platzhalter in den Seiten

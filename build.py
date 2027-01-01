@@ -233,7 +233,7 @@ def download(p, v, titel=None):
             f'<dt>{T("Mehr")}</dt><dd>{alle}</dd></dl>{hilfe}</section>')
 
 
-def fuss(p=None):
+def fuss(p=None, hoch="../"):
     n = ""
     if p:
         q = PROJEKTE[(PROJEKTE.index(p) + 1) % len(PROJEKTE)]
@@ -241,7 +241,7 @@ def fuss(p=None):
              f'<small>{T("Nächstes Projekt")}</small><b style="font-family:\'n-{q["slug"]}\',sans-serif;{q["namenstil"]}">{q["name"]}</b><span>{esc(T(q["kurz"]))}</span></a>')
     return (f'{n}<footer class="foot"><p>{T("Entwickelt von Schrotty74.")}</p><p>'
             f'<a href="{GH}">GitHub</a><a href="{SEITE["discord"]}">Discord</a>'
-            f'<a href="{L.link(SEITE["impressum"])}">{T("Impressum")}</a><a href="{L.link(SEITE["datenschutz"])}">{T("Datenschutz")}</a></p></footer>')
+            f'<a href="{hoch}impressum/index.html">{T("Impressum")}</a><a href="{hoch}datenschutz/index.html">{T("Datenschutz")}</a></p></footer>')
 
 
 def namensschrift(p):
@@ -281,6 +281,24 @@ def abschluss(text, tief):
     return text
 
 
+def baue_rechtliches(ziel):
+    """Impressum und Datenschutz. Name, Ort, E-Mail und Stand kommen aus projekte.json."""
+    for slug in ("impressum", "datenschutz"):
+        rumpf = L.seite((W / f"seiten/_{slug}.html").read_text("utf-8"), "_" + slug)
+        anders = f"../en/{slug}/index.html" if L.k == "de" else f"../../{slug}/index.html"
+        mail = f'<a href="mailto:{SEITE["email"]}">{SEITE["email"]}</a>'
+        for a, b in (("{{navi}}", f'<nav class="top" aria-label="{T("Seite")}"><a href="../index.html">{T("Alle Projekte")}</a><span></span>{sprachwahl(anders)}</nav>'),
+                     ("{{streifen}}", '<div class="streifen" aria-hidden="true">' + "".join(f'<i style="background:{p["farbe"]}"></i>' for p in PROJEKTE) + "</div>"),
+                     ("{{name}}", SEITE["name"]), ("{{ort}}", T(SEITE["ort"])), ("{{email}}", mail),
+                     ("{{stand}}", datum(SEITE["rechtliches_stand"])), ("{{fuss}}", fuss())):
+            rumpf = rumpf.replace(a, b)
+        titel = T({"impressum": "Impressum", "datenschutz": "Datenschutz"}[slug])
+        doc = (kopf(f"{titel}, Schrotty74", T("Angaben zur Website von Schrotty74."), "#ffffff", slug + "/", anders, '<link rel="icon" href="../assets/favicon.svg">\n')
+               + '<link rel="stylesheet" href="../assets/basis.css">\n<link rel="stylesheet" href="../assets/rechtliches.css">\n<style>' + schriftregel("archivo") + "</style>\n</head>\n<body>\n" + rumpf.strip() + "\n</body>\n</html>\n")
+        (ziel / slug).mkdir(parents=True)
+        (ziel / slug / "index.html").write_text(abschluss(doc, True), "utf-8")
+
+
 def baue_sprache(versionen):
     ziel = ZIEL if L.k == "de" else ZIEL / L.k
     for p in PROJEKTE:
@@ -299,6 +317,7 @@ def baue_sprache(versionen):
                + '\n<script src="../assets/basis.js" defer></script>\n</body>\n</html>\n')
         (ziel / p["slug"]).mkdir(parents=True)
         (ziel / p["slug"] / "index.html").write_text(abschluss(doc, True), "utf-8")
+    baue_rechtliches(ziel)
     start = (W / "seiten/_start.html").read_text("utf-8")
     stil, _, rumpf = start.partition("</style>")
     rumpf = L.seite(rumpf, "_start")
@@ -312,7 +331,7 @@ def baue_sprache(versionen):
                       f'style="--b:{p["farbe"]};--t:{p["text"]}"><span class="wort"><b style="font-family:\'n-{p["slug"]}\',sans-serif;{p["namenstil"]}">{p["name"]}</b>'
                       f'<span>{esc(T(p["kurz"]))}</span><small>{T(p["art"])}{" " + ver if ver else ""}</small></span><span class="pic">{b}</span></a></li>')
     anders = "en/index.html" if L.k == "de" else "../index.html"
-    for a, b in (("{{projekte}}", "\n".join(zeilen)), ("{{fuss}}", fuss()), ("{{anzahl}}", str(len(PROJEKTE))), ("{{sprache}}", sprachwahl(anders))):
+    for a, b in (("{{projekte}}", "\n".join(zeilen)), ("{{fuss}}", fuss(hoch="")), ("{{anzahl}}", str(len(PROJEKTE))), ("{{sprache}}", sprachwahl(anders))):
         rumpf = rumpf.replace(a, b)
     doc = (kopf(T("Schrotty74: Apps, Spiele und Werkzeuge"), T("Mac-Apps, Browserspiele und TV-Werkzeuge von Schrotty74. Quelloffen und ohne Registrierung."), "#ffffff", "", anders,
                 '<link rel="icon" href="../assets/favicon.svg">\n')

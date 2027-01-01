@@ -4,8 +4,10 @@
     "adresse": "https://schrotty74.github.io/apps",
     "github": "https://github.com/Schrotty74",
     "discord": "https://discord.gg/Zy93AaYFaj",
-    "impressum": "https://schrotty74.github.io/Portfolio/de/impressum/",
-    "datenschutz": "https://schrotty74.github.io/Portfolio/de/datenschutz/"
+    "name": "Bruno Martin Kurth",
+    "ort": "1100 Wien, Österreich",
+    "email": "bmk-github@posteo.eu",
+    "rechtliches_stand": "2027-01-01"
   },
   "projekte": [
     {"slug":"e2atlas","name":"e2Atlas","repo":"e2Atlas","kurz":"Live-TV vom Enigma2-Receiver auf dem Mac, mit Programmführer und bis zu vier Sendern gleichzeitig.","tags":["mac","tv"],"art":"Mac-App","braucht":"Mac mit Apple Silicon, macOS 26 oder neuer, Enigma2-Receiver mit OpenWebif","lizenz":"GPL v3","farbe":"#ff7a1a","text":"#1a0d04","schrift":"archivo","namenstil":"font-weight:800;font-stretch:125%","bild":"e2atlas/now-next"},

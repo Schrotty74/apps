@@ -1,0 +1,14 @@
+{
+ "Diese Website ist privat und nicht kommerziell.": "This is a private, non-commercial website.",
+ "Medieninhaber": "Media owner",
+ "Schrotty74 auf GitHub": "Schrotty74 on GitHub",
+ "Worum es hier geht": "What this site is about",
+ "Ich stelle meine eigenen, frei verfügbaren Softwareprojekte vor: Apps, Spiele und Werkzeuge. Redaktionelle Inhalte, die die öffentliche Meinung beeinflussen sollen, gibt es hier nicht.": "I present my own freely available software projects: apps, games and tools. There is no editorial content here intended to influence public opinion.",
+ "Links zu anderen Seiten": "Links to other sites",
+ "Manche Links führen zu Angeboten anderer, etwa zu GitHub oder Discord. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.": "Some links lead to services run by others, such as GitHub or Discord. Their operators are responsible for that content.",
+ "Hosting und Datenschutz": "Hosting and privacy",
+ "Die Website liegt bei GitHub Pages. Was mit deinen Daten geschieht, steht unter": "The website is hosted on GitHub Pages. To find out what happens to your data, see",
+ "Stand:": "Last updated:",
+ "Wie die Projekte entstehen": "How the projects are made",
+ "Ich entwickle die Projekte mit KI-Unterstützung. Je nach Projekt haben OpenAI Codex und teilweise Claude bei Konzept, Umsetzung, Tests und Dokumentation geholfen. Für Apple-Plattformen verwende ich Xcode. Die abschließende Prüfung und die Verantwortung liegen bei mir.": "I develop the projects with AI assistance. Depending on the project, OpenAI Codex and in some cases Claude helped with the concept, implementation, testing and documentation. I use Xcode for Apple platforms. The final review and the responsibility are mine."
+}

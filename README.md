@@ -44,6 +44,8 @@ German is at the main address, English is under `/en/`. Visitors without a Germa
 
 If a translation is missing, `build.py` stops and names the file and sentence. The current website stays online until the sentence is translated. In scripts, `T('…')` marks a text to translate.
 
+**Legal notice and privacy:** The texts are in `seiten/_impressum.html` and `seiten/_datenschutz.html`. Name, place, email and date come from `projekte.json`.
+
 The website address is stored in `projekte.json` under `adresse`.
 
 ## Placeholders in the pages
