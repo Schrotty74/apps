@@ -12,6 +12,7 @@ Eine Übersicht und 17 Projektseiten, jede mit eigenem Design, auf Deutsch und E
 | `seiten/` | Eine Datei pro Projekt mit Gestaltung und Text, dazu `_start.html` für die Übersicht |
 | `sprachen/en/` | Die englischen Texte, eine Datei pro Seite. `_allgemein.json` gilt überall, `_links.json` tauscht Links aus |
 | `assets/img/` | Bilder, nach Projekt sortiert |
+| `assets/audio/` | Die Musik zum Anhören auf der Skybreak-Seite |
 | `assets/fonts/` | Schriften samt Lizenz, lokal gespeichert |
 | `assets/basis.css` | Was alle Seiten teilen: Navigation, Download-Teil, Fußzeile |
 | `build.py` | Baut daraus die fertige Website in `_site/` |
@@ -62,4 +63,4 @@ open _site/index.html
 
 ## Lizenz
 
-Die Website steht unter der [GNU GPL v3](LICENSE). Die Schriften haben eigene Lizenzen, sie liegen in `assets/fonts/`. Bilder stammen aus den jeweiligen Projekten.
+Der Code der Website steht unter der [GNU GPL v3](LICENSE). Die Schriften haben eigene Lizenzen, sie liegen in `assets/fonts/`. Bilder, Logos und Musik sind davon ausgenommen. Für sie gelten die Lizenzen der jeweiligen Projekte.
