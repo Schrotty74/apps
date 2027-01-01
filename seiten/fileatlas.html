@@ -24,8 +24,6 @@ h2{font-size:clamp(36px,5.6vw,88px);font-weight:600;font-stretch:76%;letter-spac
 .bild{padding:clamp(48px,7vw,104px) var(--g)}
 .bild>p{margin:16px 0 28px;font-size:19px}
 .bild img{border-radius:10px}
-.klein{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(14px,2vw,28px);align-items:start}
-.klein .zoom{height:clamp(200px,24vw,380px);overflow:hidden;border-radius:10px;background:#16203a}
 .backup{background:#ffd400;padding:clamp(48px,7vw,104px) var(--g)}
 .backup ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:3px solid}
 .backup li{padding:18px 22px 0 0}
@@ -37,7 +35,7 @@ h2{font-size:clamp(36px,5.6vw,88px);font-weight:600;font-stretch:76%;letter-spac
 @media(max-width:760px){
 .karte{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:none}
 .karte button{grid-area:auto!important;height:300px}.karte .a{height:390px;grid-column:auto!important}.karte .q{height:172px}
-.klein{grid-template-columns:1fr 1fr}.klein .zoom{height:210px}.backup ol{grid-template-columns:1fr 1fr}}
+.backup ol{grid-template-columns:1fr 1fr}}
 </style>
 {{navi}}
 <main>
@@ -51,8 +49,7 @@ h2{font-size:clamp(36px,5.6vw,88px);font-weight:600;font-stretch:76%;letter-spac
 <button class="q" style="grid-area:f;--p:0 6%;--k:#158a3a" data-z="../assets/img/fileatlas/archiv.webp"><span class="txt"><b>Backups prüfen</b></span><i>{{bild:fileatlas/archiv|}}</i><em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>Bild ansehen</em></button>
 <button class="q" style="grid-area:g;--p:0 0;--k:#07222b" data-z="../assets/img/fileatlas/umbenennen.webp"><span class="txt"><b>Stapel umbenennen</b></span><i>{{bild:fileatlas/umbenennen|}}</i><em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>Bild ansehen</em></button>
 </section>
-<section class="bild"><h2>Das Hauptfenster</h2><p>Gezeigt werden Beispieldateien.</p>{{zoom:fileatlas/haupt|Hauptfenster mit Ordnern, Dateiliste und Bildvorschau}}
-<div class="klein">{{zoom:fileatlas/speicher|Speicheranalyse mit farbiger Karte|Speicheranalyse}}{{zoom:fileatlas/aehnlich|Liste ähnlicher Bilder|Ähnliche Bilder}}{{zoom:fileatlas/archiv|Archivprüfung mit Dateiliste|Archivprüfung}}</div></section>
+<section class="bild"><h2>Das Hauptfenster</h2><p>Gezeigt werden Beispieldateien.</p>{{zoom:fileatlas/haupt|Hauptfenster mit Ordnern, Dateiliste und Bildvorschau}}</section>
 <section class="backup"><h2>So entsteht ein Backup</h2><ol>
 <li><b>Umfang wählen</b>Nur der Index, alles, nur Neues oder ausgesuchte Dateien.</li><li><b>Verschlüsseln</b>Auf Wunsch mit AES-256.</li><li><b>Prüfen</b>FileAtlas vergleicht SHA-256-Summen.</li><li><b>Zurückholen</b>Einzelne Dateien reichen, es muss nicht das ganze Archiv sein.</li></ol></section>
 <section class="ki"><h2>Frag deine KI nach deinen Dateien</h2><div><p>Über MCP können Claude, Codex, Antigravity und andere KI-Apps deine Scans lesen. Ändern können sie darüber nichts.</p><p><a href="https://github.com/Schrotty74/FileAtlas/blob/main/MCP.de.md">Anleitung für MCP</a></p><p>Berichte exportierst du als Excel, PDF oder CSV. Ein deutsches <a href="https://github.com/Schrotty74/FileAtlas/blob/main/output/pdf/FileAtlas-Handbuch.pdf">Handbuch als PDF</a> gibt es auch.</p></div></section>
