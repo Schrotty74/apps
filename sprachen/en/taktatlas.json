@@ -1,0 +1,23 @@
+{
+ "TaktAtlas": "=",
+ "TaktAtlas stellt eine 3D-Uhr auf deinen Mac-Schreibtisch. Du drehst sie in alle Richtungen, bis du ihre Rückseite siehst.": "TaktAtlas puts a 3D clock on your Mac desktop. Turn it in any direction until you see its back.",
+ "Zwei Zifferblätter": "Two clock faces",
+ "Zifferblatt ohne Datum": "Clock face without a date",
+ "Original": "=",
+ "Zifferblatt mit Wochentag und Datum auf drei Uhr": "Clock face with weekday and date at three o’clock",
+ "Mit Wochentag und Datum": "With weekday and date",
+ "58,5 Sekunden, dann Pause": "58.5 seconds, then a pause",
+ "Im Schweizer Modus ist der Sekundenzeiger etwas zu schnell. Er erreicht die Zwölf nach 58,5 Sekunden und wartet dort 1,5 Sekunden. Dann springt der Minutenzeiger weiter. Die Uhr oben auf dieser Seite macht es genauso.": "In Swiss mode the second hand runs slightly fast. It reaches twelve after 58.5 seconds and waits there for 1.5 seconds. Then the minute hand jumps forward. The clock at the top of this page does the same.",
+ "läuft": "running",
+ "wartet ab 58,5": "waits from 58.5",
+ "Überall oder nirgends": "Anywhere or out of the way",
+ "Die Uhr liegt auf dem Schreibtisch, zwischen deinen Fenstern oder immer davor. Klicks lässt sie auf Wunsch durch.": "The clock sits on the desktop, among your windows or always in front. It can let clicks pass through.",
+ "So groß du willst": "As big as you like",
+ "Größe und Drehung stellst du frei ein, waagrecht und senkrecht um volle 360 Grad.": "Set the size freely and turn the clock a full 360 degrees, both horizontally and vertically.",
+ "Wecker": "Alarm",
+ "Er klingelt einmal oder täglich, solange TaktAtlas läuft. Aus dem Ruhezustand holt er den Mac nicht.": "It rings once or daily while TaktAtlas is running. It cannot wake your Mac from sleep.",
+ "Ohne Internet": "No internet needed",
+ "TaktAtlas nimmt die Uhrzeit deines Macs.": "TaktAtlas uses your Mac’s own time.",
+ "TaktAtlas ist kein Produkt der Schweizerischen Bundesbahnen (SBB).": "TaktAtlas is not a product of Swiss Federal Railways (SBB).",
+ "de-AT": "en-GB"
+}

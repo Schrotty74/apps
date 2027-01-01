@@ -1,0 +1,56 @@
+<style>
+/* Idee: Die Speicherkarte aus der App. Die Startfläche ist eine Treemap mit echten Größenverhältnissen. */
+:root{--bg:#fff;--fg:#07222b;--ac:#07222b;--on:#fff;--r:8px;--font:"instrument-sans",sans-serif;--dlbg:#00a08f;--dlfg:#fff}
+.dl .btn{--ac:#fff;--on:#00574e}
+.held{padding:clamp(4px,1vw,14px) var(--g) clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 60px;align-items:end}
+h1{font-size:clamp(62px,11vw,186px);font-weight:600;font-stretch:75%;letter-spacing:-.05em;line-height:.85;margin-left:-.03em}
+.held p{font-size:clamp(19px,1.7vw,24px);line-height:1.35;margin-bottom:20px}
+.karte{display:grid;height:clamp(560px,52vw,820px);padding:0 clamp(8px,1vw,14px);gap:6px;grid-template-columns:3.3fr 3.7fr 3fr;grid-template-rows:1.8fr 1fr .9fr;grid-template-areas:"a b c" "a d e" "a f g"}
+.karte button{border:0;border-radius:6px;background:var(--k);color:#fff;text-align:left;padding:clamp(14px,1.8vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden;transition:filter .2s}
+.karte button:hover{filter:brightness(1.12)}
+.karte b{font-size:clamp(22px,2.9vw,46px);font-weight:600;font-stretch:80%;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+.karte .a b{font-size:clamp(34px,5vw,84px)}
+.karte span{font-size:17px;line-height:1.35;max-width:38ch}
+h2{font-size:clamp(36px,5.6vw,88px);font-weight:600;font-stretch:76%;letter-spacing:-.04em;line-height:.95}
+.bild{padding:clamp(48px,7vw,104px) var(--g)}
+.bild>p{margin:16px 0 28px;font-size:19px}
+.bild img{border-radius:10px}
+.klein{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(14px,2vw,28px);align-items:start}
+.klein .zoom{height:clamp(200px,24vw,380px);overflow:hidden;border-radius:10px;background:#16203a}
+.backup{background:#ffd400;padding:clamp(48px,7vw,104px) var(--g)}
+.backup ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:3px solid}
+.backup li{padding:18px 22px 0 0}
+.backup li b{display:block;font-size:27px;font-weight:600;font-stretch:80%;margin-bottom:6px;line-height:1.1}
+.ki{padding:clamp(48px,7vw,104px) var(--g);background:#e01f4f;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 60px}
+.ki p{font-size:20px}.ki p+p{margin-top:14px}
+@media(max-width:760px){
+.karte{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"a a" "b b" "c d" "e e" "f g"}
+.karte button{min-height:150px}.karte .a{min-height:280px}
+.klein{grid-template-columns:1fr 1fr}.klein .zoom{height:210px}.backup ol{grid-template-columns:1fr 1fr}}
+</style>
+{{navi}}
+<main>
+<section class="held"><h1>FileAtlas</h1><div><p>Was liegt auf meinen Platten, was davon doppelt, und was ist seit letzter Woche dazugekommen? FileAtlas indiziert deine Ordner und beantwortet das.</p><p class="btns">{{knoepfe}}</p></div></section>
+<section class="karte" aria-label="Funktionen">
+<button class="a" style="grid-area:a;--k:#00a08f" data-z="../assets/img/fileatlas/haupt.webp"><b>Ordner einlesen</b><span>Mehrere Ordner, Live-Fortschritt, Suche, Filter, Tags und QuickLook-Vorschau. Der Index bleibt auf deinem Mac.</span></button>
+<button style="grid-area:b;--k:#0064d8" data-z="../assets/img/fileatlas/aehnlich.webp"><b>Doppelte Dateien finden</b><span>Auch ähnliche Bilder erkennt FileAtlas, mit Apples lokaler Bildanalyse.</span></button>
+<button style="grid-area:c;--k:#a024c4" data-z="../assets/img/fileatlas/ordner.webp"><b>Ordner vergleichen</b><span>Zwei Ordner nebeneinander.</span></button>
+<button style="grid-area:d;--k:#e01f4f" data-z="../assets/img/fileatlas/speicher.webp"><b>Speicher auswerten</b><span>Welche Dateitypen den Platz belegen.</span></button>
+<button style="grid-area:e;--k:#d9660a" data-z="../assets/img/fileatlas/aufraeumen.webp"><b>Aufräumen</b><span>Erst sammeln, dann prüfen, dann in den Papierkorb.</span></button>
+<button style="grid-area:f;--k:#158a3a" data-z="../assets/img/fileatlas/archiv.webp"><b>Backups prüfen</b></button>
+<button style="grid-area:g;--k:#07222b" data-z="../assets/img/fileatlas/umbenennen.webp"><b>Stapel umbenennen</b></button>
+</section>
+<section class="bild"><h2>Das Hauptfenster</h2><p>Die Felder oben öffnen jeweils das passende Bild aus der App. Gezeigt werden Beispieldateien.</p>{{zoom:fileatlas/haupt|Hauptfenster mit Ordnern, Dateiliste und Bildvorschau}}
+<div class="klein">{{zoom:fileatlas/speicher|Speicheranalyse mit farbiger Karte|Speicheranalyse}}{{zoom:fileatlas/aehnlich|Liste ähnlicher Bilder|Ähnliche Bilder}}{{zoom:fileatlas/archiv|Archivprüfung mit Dateiliste|Archivprüfung}}</div></section>
+<section class="backup"><h2>So entsteht ein Backup</h2><ol>
+<li><b>Umfang wählen</b>Nur der Index, alles, nur Neues oder ausgesuchte Dateien.</li><li><b>Verschlüsseln</b>Auf Wunsch mit AES-256.</li><li><b>Prüfen</b>FileAtlas vergleicht SHA-256-Summen.</li><li><b>Zurückholen</b>Einzelne Dateien reichen, es muss nicht das ganze Archiv sein.</li></ol></section>
+<section class="ki"><h2>Frag deine KI nach deinen Dateien</h2><div><p>Über MCP können Claude, Codex, Antigravity und andere KI-Apps deine Scans lesen. Ändern können sie darüber nichts.</p><p><a href="https://github.com/Schrotty74/FileAtlas/blob/main/MCP.de.md">Anleitung für MCP</a></p><p>Berichte exportierst du als Excel, PDF oder CSV. Ein deutsches <a href="https://github.com/Schrotty74/FileAtlas/blob/main/output/pdf/FileAtlas-Handbuch.pdf">Handbuch als PDF</a> gibt es auch.</p></div></section>
+{{download}}
+</main>
+{{fuss}}
+<script>
+document.querySelectorAll('.karte button').forEach(b => b.onclick = () => {
+  const d = document.querySelector('dialog.lupe'), i = d.firstChild;
+  i.src = b.dataset.z; i.alt = b.querySelector('b').textContent; d.showModal();
+});
+</script>

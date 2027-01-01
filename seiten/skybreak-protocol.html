@@ -1,0 +1,81 @@
+<style>
+/* Idee: Ein Turm. Die vierzehn Level liegen übereinander, oben das letzte, unten der Start. */
+:root{--bg:#050b18;--fg:#e9fbff;--ac:#27e5ff;--on:#02141c;--font:"tektur",sans-serif;--dlbg:#ff2f87;--dlfg:#fff}
+.dl .btn{--ac:#fff;--on:#7d0038}
+body{font-weight:450}
+.btn{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border:0;padding-inline:30px}
+.btn.zwei{background:#ffffff26}
+.held{position:relative;margin-top:-72px;min-height:min(900px,96svh);padding:110px var(--g) clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.held>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.held::after{content:"";position:absolute;inset:0;background:linear-gradient(#050b1899,transparent 30%,#050b18)}
+.held>div{position:relative;z-index:1}
+h1{font-size:clamp(54px,12vw,212px);font-weight:800;line-height:.84;letter-spacing:-.045em}
+.held p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;margin:20px 0 24px}
+h2{font-size:clamp(32px,5.2vw,84px);font-weight:750;letter-spacing:-.03em}
+.spiel{padding:clamp(44px,7vw,100px) var(--g);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center}
+.spiel p{font-size:19px;margin-top:16px}
+.spiel .zoom{border:2px solid #27e5ff}
+.turmkopf{padding:clamp(30px,5vw,70px) var(--g) 26px}
+.turmkopf p{margin-top:12px;font-size:19px}
+.turm li{position:relative;height:clamp(176px,17vw,270px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px var(--g);overflow:hidden;border-bottom:4px solid #050b18}
+.turm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.turm li::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050b18e0,#050b1833 70%,#050b18a0)}
+.turm div,.turm a{position:relative;z-index:1}
+.turm b{display:block;font-size:clamp(25px,4.4vw,70px);line-height:1;font-weight:750;letter-spacing:-.03em;margin-bottom:8px}
+.turm a{flex:none;display:flex;gap:12px;align-items:center;text-decoration:none;font-size:15px;line-height:1.3;font-weight:600;max-width:42%}
+.turm i{flex:none;width:54px;height:54px;background:#27e5ff;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);display:grid;place-items:center}
+.turm i::before{content:"";border-left:16px solid #02141c;border-block:10px solid transparent;margin-left:4px}
+.turm .spielt i{background:#ff2f87}
+.turm .spielt i::before{border:0;width:16px;height:18px;border-inline:5px solid #fff;margin:0}
+.turm .spielt b{animation:takt var(--bpm) infinite}
+@keyframes takt{0%{color:#27e5ff}60%{color:#fff}}
+.tast{padding:clamp(44px,7vw,100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 60px}
+.tast h2{grid-column:1/-1}
+.tast dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:19px}
+.tast dt{font-weight:750;color:#27e5ff}
+@media(max-width:760px){.spiel{grid-template-columns:1fr}.turm a span{display:none}.turm li{align-items:flex-end}}
+</style>
+{{navi}}
+<main>
+<section class="held">{{bild!:skybreak-protocol/level-01|Nächtliche Unterstadt in Cyan und Magenta}}<div><h1>Skybreak Protocol</h1><p>Vierzehn Level, und es geht nur nach oben. Du brichst Plattformen von unten durch, weichst Drohnen aus und schlägst dich mit dem Eispickel bis zum Wächter.</p><p class="btns">{{knoepfe}}</p></div></section>
+<section class="spiel">{{zoom:skybreak-protocol/desktop-gameplay-ultra|Spielszene: ein Roboter mit Eispickel zwischen Neonplattformen}}<div><h2>Jedes Level hat 15 Etagen</h2><p>Truhen geben dir eine von sieben Belohnungen. Zwischen den Leveln verbesserst du deinen Eispickel, entweder die Kraft oder das Aussehen.</p><p>Highscore, Fortschritt und Einstellungen bleiben auf deinem Gerät.</p></div></section>
+<section><div class="turmkopf"><h2>Der Turm</h2><p>Oben ist das Ziel, der Start liegt ganz unten. Jedes Level hat sein eigenes Musikstück zum Anhören.</p></div>
+<ol class="turm" id="turm" reversed>
+<li style="--bpm:0.600s">{{bild:skybreak-protocol/level-14|}}<div><b>Terra-Kernzitadelle</b><span>Mineralhöhle mit schwebenden Felsen und Erdbeben</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-14-terra-core-citadel.mp3" aria-label="Terra-Kernzitadelle anhören"><i></i><span>Terra-Kernzitadelle<br>100 BPM</span></a></li>
+<li style="--bpm:0.476s">{{bild:skybreak-protocol/level-13|}}<div><b>Stratosphären-Relais</b><span>Höhensturm mit Turbinen und Windböen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-13-stratosphere-relay.mp3" aria-label="Stratosphären-Relais anhören"><i></i><span>Stratosphären-Relais<br>126 BPM</span></a></li>
+<li style="--bpm:0.652s">{{bild:skybreak-protocol/level-12|}}<div><b>Abyssales Datenmeer</b><span>Tiefer Ozean mit Mantarochen und nassen Plattformen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-12-abyssal-data-ocean.mp3" aria-label="Abyssales Datenmeer anhören"><i></i><span>Abyssales Datenmeer<br>92 BPM</span></a></li>
+<li style="--bpm:0.517s">{{bild:skybreak-protocol/level-11|}}<div><b>Inferno-Schmiede</b><span>Lavahöhle mit Hitzeflimmern und Ausbrüchen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-11-inferno-foundry.mp3" aria-label="Inferno-Schmiede anhören"><i></i><span>Inferno-Schmiede<br>116 BPM</span></a></li>
+<li style="--bpm:0.385s">{{bild:skybreak-protocol/level-10|}}<div><b>Skybreak Apex</b><span>Gipfel unter rotierenden Sendestrahlen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-10-skybreak-apex.mp3" aria-label="Apex Ascension anhören"><i></i><span>Apex Ascension<br>156 BPM</span></a></li>
+<li style="--bpm:0.455s">{{bild:skybreak-protocol/level-09|}}<div><b>Quantum Rift</b><span>Violette Zone mit wanderndem Quantenpfad</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-09-quantum-rift.mp3" aria-label="Rift Runner anhören"><i></i><span>Rift Runner<br>132 BPM</span></a></li>
+<li style="--bpm:0.566s">{{bild:skybreak-protocol/level-08|}}<div><b>Ghost Network</b><span>Netzruinen mit blassen Lichtspuren</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-08-ghost-network.mp3" aria-label="Ghost Signal anhören"><i></i><span>Ghost Signal<br>106 BPM</span></a></li>
+<li style="--bpm:0.417s">{{bild:skybreak-protocol/level-07|}}<div><b>Solar Megagrid</b><span>Energienetz im Sonnenlicht</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-07-solar-megagrid.mp3" aria-label="Solar Sprint anhören"><i></i><span>Solar Sprint<br>144 BPM</span></a></li>
+<li style="--bpm:0.469s">{{bild:skybreak-protocol/level-06|}}<div><b>Violet Reactor</b><span>Energiekern mit wachsenden Reaktorringen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-06-violet-reactor.mp3" aria-label="Reactor Vector anhören"><i></i><span>Reactor Vector<br>128 BPM</span></a></li>
+<li style="--bpm:0.612s">{{bild:skybreak-protocol/level-05|}}<div><b>Azure Data Sea</b><span>Tiefblauer Datenbezirk voller Wellen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-05-azure-data-sea.mp3" aria-label="Data Current anhören"><i></i><span>Data Current<br>98 BPM</span></a></li>
+<li style="--bpm:0.405s">{{bild:skybreak-protocol/level-04|}}<div><b>Crimson Firewall</b><span>Sicherheitszone mit pulsierenden Säulen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-04-crimson-firewall.mp3" aria-label="Firewall Assault anhören"><i></i><span>Firewall Assault<br>148 BPM</span></a></li>
+<li style="--bpm:0.441s">{{bild:skybreak-protocol/level-03|}}<div><b>Toxic Transit</b><span>Giftgrüne Röhren, aus denen Energieblasen steigen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-03-toxic-transit.mp3" aria-label="Toxic Express anhören"><i></i><span>Toxic Express<br>136 BPM</span></a></li>
+<li style="--bpm:0.484s">{{bild:skybreak-protocol/level-02|}}<div><b>Chrome Bazaar</b><span>Pink, Mint und Chrom zwischen Hologrammrahmen</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-02-chrome-bazaar.mp3" aria-label="Bazaar Bounce anhören"><i></i><span>Bazaar Bounce<br>124 BPM</span></a></li>
+<li style="--bpm:0.536s">{{bild:skybreak-protocol/level-01|}}<div><b>Neon Undercity</b><span>Unterstadt in Cyan und Magenta, durch die Neonbalken wandern</span></div><a href="https://schrotty74.github.io/Skybreak-Protocol/audio/level-01-neon-undercity.mp3" aria-label="Neon Climber anhören"><i></i><span>Neon Climber<br>112 BPM</span></a></li>
+</ol></section>
+<section class="tast"><h2>Steuerung und Grafik</h2>
+<dl><dt>A / D</dt><dd>Bewegen</dd><dt>Leertaste</dt><dd>Springen</dd><dt>X</dt><dd>Eispickel</dd><dt>P / Esc</dt><dd>Pause</dd></dl>
+<p>Bewegen, Springen und Eispickel kannst du umbelegen. Am Handy steuerst du über Tasten auf dem Bildschirm.</p>
+<p>Es gibt vier Grafikstufen. Bei „Hoch“ und „Ultra“ kannst du die 3D-Grafik einschalten. Ultra rechnet bis 4K und kann Mobilgeräte erwärmen.</p></section>
+{{download:Offline spielen}}
+</main>
+{{fuss}}
+<script>
+{
+  const a = new Audio(); let an;
+  const aus = () => { an?.classList.remove('spielt'); an = null; };
+  a.onended = aus;
+  turm.onclick = e => {
+    const l = e.target.closest('a'); if (!l) return;
+    e.preventDefault();
+    const li = l.parentElement, war = an === li;
+    a.pause(); aus();
+    if (war) return;
+    an = li; li.classList.add('spielt'); a.src = l.href;
+    a.play().catch(f => { if (f.name !== 'AbortError') { aus(); location.href = l.href; } });
+  };
+}
+</script>

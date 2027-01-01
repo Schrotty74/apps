@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Funkenfuchs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a80"/><stop offset="1" stop-color="#1d1233"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf6e"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa254"/><stop offset="1" stop-color="#ff8b3d"/></linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0cf"/><stop offset="1" stop-color="#0fa3a3"/></linearGradient>
+    <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+    <clipPath id="head"><ellipse cx="4" cy="-39" rx="16.5" ry="13.5"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="262" r="196" fill="url(#sun)"/>
+    <g transform="translate(192 690) scale(10.4)">
+      <ellipse cx="0" cy="-15" rx="15" ry="13" fill="#ff8b3d"/>
+      <ellipse cx="5" cy="-13" rx="8" ry="9" fill="#fff1dc"/>
+      <path d="M-6-29Q-15-29-20-22L-15-16Q-12-21-4-22Z" fill="#0fa3a3"/>
+      <rect x="-9" y="-30" width="22" height="8.5" rx="4" fill="url(#scarf)"/>
+      <g transform="translate(-5 -47) rotate(-16)"><path d="M-7 6L-1-14L8 6Z" fill="#e85a24"/><path d="M-3.5 5L-.5-8L4.5 5Z" fill="#4a1f2e"/></g>
+      <g transform="translate(11 -49) rotate(12.6)"><path d="M-7 6L-1-14L8 6Z" fill="#e85a24"/><path d="M-3.5 5L-.5-8L4.5 5Z" fill="#4a1f2e"/></g>
+      <ellipse cx="4" cy="-39" rx="16.5" ry="13.5" fill="url(#fur)"/>
+      <g clip-path="url(#head)" fill="#fff1dc"><ellipse cx="12" cy="-29" rx="14" ry="8.5"/><ellipse cx="-6" cy="-28" rx="9" ry="6"/></g>
+      <ellipse cx="19" cy="-34.5" rx="7" ry="5" fill="#fff1dc"/>
+      <ellipse cx="24.6" cy="-37" rx="3" ry="2.5" fill="#26101c"/>
+      <ellipse cx="10" cy="-41" rx="3.6" ry="5" fill="#26101c"/>
+      <ellipse cx="11.2" cy="-43" rx="1.4" ry="1.7" fill="#fff"/>
+      <path d="M21.4-31.9A3.6 3.6 0 0 1 17.9-29.4" fill="none" stroke="#7a2f22" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

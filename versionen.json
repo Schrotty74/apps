@@ -1,0 +1,188 @@
+{
+  "e2atlas": {
+    "final": {
+      "version": "v1.0.0-final",
+      "datum": "2026-10-26",
+      "url": "https://github.com/Schrotty74/e2Atlas/releases/tag/v1.0.0-final",
+      "dmg": "https://github.com/Schrotty74/e2Atlas/releases/download/v1.0.0-final/e2Atlas-1.0.0-final-macos-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/e2Atlas/releases/download/v1.0.0-final/e2Atlas-1.0.0-final-macos-arm64.zip"
+    },
+    "beta": {
+      "version": "v0.5.0-beta",
+      "datum": "2026-10-25",
+      "url": "https://github.com/Schrotty74/e2Atlas/releases/tag/v0.5.0-beta",
+      "dmg": "https://github.com/Schrotty74/e2Atlas/releases/download/v0.5.0-beta/e2Atlas-Beta-0.5.0-beta-macos-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/e2Atlas/releases/download/v0.5.0-beta/e2Atlas-Beta-0.5.0-beta-macos-arm64.zip"
+    }
+  },
+  "funkenfuchs": {
+    "final": {
+      "version": "v1.2.0",
+      "datum": "2026-12-28",
+      "url": "https://github.com/Schrotty74/FunkenFuchs/releases/tag/v1.2.0",
+      "zip": "https://github.com/Schrotty74/FunkenFuchs/releases/download/v1.2.0/Funkenfuchs-offline-v1.2.0.zip"
+    }
+  },
+  "thermalatlas": {
+    "final": {
+      "version": "v1.3.0",
+      "datum": "2026-11-30",
+      "url": "https://github.com/Schrotty74/ThermalAtlas/releases/tag/v1.3.0",
+      "dmg": "https://github.com/Schrotty74/ThermalAtlas/releases/download/v1.3.0/ThermalAtlas-1.3.0-macos.dmg",
+      "zip": "https://github.com/Schrotty74/ThermalAtlas/releases/download/v1.3.0/ThermalAtlas-1.3.0-macos.zip"
+    },
+    "beta": {
+      "version": "v1.2.0-beta.7",
+      "datum": "2026-10-06",
+      "url": "https://github.com/Schrotty74/ThermalAtlas/releases/tag/v1.2.0-beta.7",
+      "dmg": "https://github.com/Schrotty74/ThermalAtlas/releases/download/v1.2.0-beta.7/ThermalAtlas-Beta-1.2.0-beta.7-macos.dmg",
+      "zip": "https://github.com/Schrotty74/ThermalAtlas/releases/download/v1.2.0-beta.7/ThermalAtlas-Beta-1.2.0-beta.7-macos.zip"
+    }
+  },
+  "appatlas": {
+    "final": {
+      "version": "v1.2.3",
+      "datum": "2026-08-10",
+      "url": "https://github.com/Schrotty74/AppAtlas/releases/tag/v1.2.3",
+      "dmg": "https://github.com/Schrotty74/AppAtlas/releases/download/v1.2.3/AppAtlas-1.2.3-macos.dmg",
+      "zip": "https://github.com/Schrotty74/AppAtlas/releases/download/v1.2.3/AppAtlas-1.2.3-macos.zip"
+    },
+    "beta": {
+      "version": "v1.2.2-beta.1",
+      "datum": "2026-07-18",
+      "url": "https://github.com/Schrotty74/AppAtlas/releases/tag/v1.2.2-beta.1",
+      "dmg": "https://github.com/Schrotty74/AppAtlas/releases/download/v1.2.2-beta.1/AppAtlas-1.2.2-beta.1-macos.dmg",
+      "zip": "https://github.com/Schrotty74/AppAtlas/releases/download/v1.2.2-beta.1/AppAtlas-1.2.2-beta.1-macos.zip"
+    }
+  },
+  "fileatlas": {
+    "final": {
+      "version": "v1.11.0",
+      "datum": "2026-09-11",
+      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.11.0",
+      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.dmg",
+      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.11.0/FileAtlas.zip"
+    },
+    "beta": {
+      "version": "v1.12.0-beta.4",
+      "datum": "2027-01-01",
+      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.12.0-beta.4",
+      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0-beta.4/FileAtlas.dmg",
+      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0-beta.4/FileAtlas.zip"
+    }
+  },
+  "skybreak-protocol": {
+    "final": {
+      "version": "v1.1.0",
+      "datum": "2026-11-28",
+      "url": "https://github.com/Schrotty74/Skybreak-Protocol/releases/tag/v1.1.0",
+      "zip": "https://github.com/Schrotty74/Skybreak-Protocol/releases/download/v1.1.0/Skybreak-Protocol-1.1.0-offline.zip"
+    },
+    "beta": {
+      "version": "v1.0.1-beta.8",
+      "datum": "2026-08-15",
+      "url": "https://github.com/Schrotty74/Skybreak-Protocol/releases/tag/v1.0.1-beta.8",
+      "zip": "https://github.com/Schrotty74/Skybreak-Protocol/releases/download/v1.0.1-beta.8/Skybreak-Protocol-1.0.1-beta.8-offline.zip"
+    }
+  },
+  "budgetatlas": {},
+  "healthatlas": {
+    "final": {
+      "version": "v2.0.0",
+      "datum": "2026-09-21",
+      "url": "https://github.com/Schrotty74/HealthAtlas/releases/tag/v2.0.0",
+      "dmg": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.dmg",
+      "zip": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.0.0/HealthAtlas-2.0.0-macos.zip"
+    },
+    "beta": {
+      "version": "v2.1.0-beta",
+      "datum": "2026-12-03",
+      "url": "https://github.com/Schrotty74/HealthAtlas/releases/tag/v2.1.0-beta",
+      "dmg": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.1.0-beta/HealthAtlas-Beta-2.1.0-macos.dmg",
+      "zip": "https://github.com/Schrotty74/HealthAtlas/releases/download/v2.1.0-beta/HealthAtlas-Beta-2.1.0-macos.zip"
+    }
+  },
+  "chatgpt-pets": {},
+  "taktatlas": {
+    "beta": {
+      "version": "v0.1.0-beta.1",
+      "datum": "2026-12-17",
+      "url": "https://github.com/Schrotty74/TaktAtlas/releases/tag/v0.1.0-beta.1",
+      "dmg": "https://github.com/Schrotty74/TaktAtlas/releases/download/v0.1.0-beta.1/TaktAtlas-0.1.0-beta.1-macOS-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/TaktAtlas/releases/download/v0.1.0-beta.1/TaktAtlas-0.1.0-beta.1-macOS-arm64.zip"
+    }
+  },
+  "nzbport-downloader": {
+    "final": {
+      "version": "v1.0.0",
+      "datum": "2026-12-26",
+      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.0.0",
+      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.zip"
+    },
+    "beta": {
+      "version": "v1.1.0-beta.2",
+      "datum": "2026-12-31",
+      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.1.0-beta.2",
+      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.zip"
+    }
+  },
+  "tuneratlas": {
+    "final": {
+      "version": "v1.99.28",
+      "datum": "2026-12-19",
+      "url": "https://github.com/Schrotty74/TunerAtlas/releases/tag/v1.99.28",
+      "dmg": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/TunerAtlas_1.99.28_arm64.dmg",
+      "ipk": "https://github.com/Schrotty74/TunerAtlas/releases/download/v1.99.28/Homebrew-Channel_0.8.0_Catalog-Browser-Mod-1.2.1_all.ipk"
+    }
+  },
+  "shortcuts": {
+    "final": {
+      "version": "v1.2.4",
+      "datum": "2026-11-03",
+      "url": "https://github.com/Schrotty74/Shortcuts/releases/tag/v1.2.4",
+      "zip": "https://github.com/Schrotty74/Shortcuts/releases/download/v1.2.4/weather-for-city-1.2.4.zip"
+    }
+  },
+  "urobilanz": {
+    "final": {
+      "version": "v1.7.4",
+      "datum": "2026-08-30",
+      "url": "https://github.com/Schrotty74/UroBilanz/releases/tag/v1.7.4",
+      "dmg": "https://github.com/Schrotty74/UroBilanz/releases/download/v1.7.4/UroBilanz-macOS-Swift-v1.7.4.dmg",
+      "zip": "https://github.com/Schrotty74/UroBilanz/releases/download/v1.7.4/UroBilanz-macOS-Swift-v1.7.4.zip"
+    },
+    "beta": {
+      "version": "v1.7.4-beta.2",
+      "datum": "2026-08-28",
+      "url": "https://github.com/Schrotty74/UroBilanz/releases/tag/v1.7.4-beta.2",
+      "dmg": "https://github.com/Schrotty74/UroBilanz/releases/download/v1.7.4-beta.2/UroBilanz-macOS-Swift-v1.7.4-beta.2.dmg",
+      "zip": "https://github.com/Schrotty74/UroBilanz/releases/download/v1.7.4-beta.2/UroBilanz-macOS-Swift-v1.7.4-beta.2.zip"
+    }
+  },
+  "agent-restore": {
+    "final": {
+      "version": "v1.3",
+      "datum": "2026-12-26",
+      "url": "https://github.com/Schrotty74/agent-restore/releases/tag/v1.3",
+      "dmg": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3/Agent-Restore-1.3-macOS-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3/Agent-Restore-1.3-macOS-arm64.zip"
+    },
+    "beta": {
+      "version": "v1.3-beta.7",
+      "datum": "2026-12-25",
+      "url": "https://github.com/Schrotty74/agent-restore/releases/tag/v1.3-beta.7",
+      "dmg": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3-beta.7/Agent-Restore-1.3-beta.7-macOS-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3-beta.7/Agent-Restore-1.3-beta.7-macOS-arm64.zip"
+    }
+  },
+  "lg-g5-apps": {},
+  "enigma-plugins": {
+    "final": {
+      "version": "boxsysteminfo-v0.1.11",
+      "datum": "2026-10-27",
+      "url": "https://github.com/Schrotty74/Enigma-Plugins/releases/tag/boxsysteminfo-v0.1.11"
+    }
+  }
+}

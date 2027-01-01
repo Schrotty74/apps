@@ -1,0 +1,51 @@
+<style>
+/* Idee: Ein Stickerbogen, auf dem alle Figuren leben. Bilder sind die echten Sprites: Zeile 1 ruhig, 2 laufen, 3 winken, 4 arbeiten. */
+:root{--bg:#ffcf24;--fg:#2a1a4f;--ac:#2a1a4f;--on:#ffcf24;--r:22px;--font:"dynapuff",sans-serif;--dlbg:#2a1a4f;--dlfg:#fff}
+.dl .btn{--ac:#ffcf24;--on:#2a1a4f}
+.pet{display:block;width:192px;height:208px;background-size:1536px 832px;background-position:0 0;animation:ruhe 1.5s steps(6) infinite;flex:none}
+@keyframes ruhe{to{background-position-x:-1152px}}
+@keyframes lauf{to{background-position-x:-1536px}}
+@keyframes wink{to{background-position-x:-768px}}
+@keyframes zug{to{translate:-50% 0}}
+.held{padding:clamp(4px,1vw,16px) var(--g) clamp(20px,3vw,40px)}
+h1{font-size:clamp(58px,15vw,250px);font-weight:700;letter-spacing:-.05em;line-height:.86}
+.held>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 60px;align-items:end;margin-top:20px}
+.held p{font-size:clamp(20px,1.9vw,27px);line-height:1.35}
+.strasse{background:#3fb56c;height:62px;margin-top:190px;position:relative;border-top:8px solid #2a1a4f}
+.zug{position:absolute;bottom:36px;left:0;display:flex;width:max-content;animation:zug 46s linear infinite}
+.zug .pet{background-position-y:-208px;animation:lauf .95s steps(8) infinite;margin-right:34px}
+.strasse{overflow:visible}.feld{overflow:hidden}
+.bogen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bogen li{background:var(--k);padding:22px clamp(14px,1.8vw,28px) 28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bogen button{border:0;background:none;padding:0;align-self:center;margin-bottom:8px;border-radius:22px}
+.bogen .pet{zoom:1.15}
+.bogen button:hover .pet,.bogen .hallo .pet{background-position-y:-416px;animation:wink .75s steps(4) infinite}
+.bogen h3{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.02em}
+.bogen p{hyphens:auto}
+.bogen p,.bogen a,.sz p{font-family:system-ui,sans-serif;line-height:1.45}
+.bogen a{margin-top:auto;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bogen .frei{background:#fff;justify-content:center;gap:12px}
+.bogen .frei h3{font-size:clamp(28px,2.9vw,44px)}
+.sz{background:#fff;padding:clamp(48px,7vw,100px) var(--g)}
+.sz h2{font-size:clamp(36px,6vw,92px);letter-spacing:-.04em}
+.sz ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin-top:34px;counter-reset:s}
+.sz li{counter-increment:s}
+.sz li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ff6fa5;font-size:32px;font-weight:700;margin-bottom:12px}
+@media(max-width:900px){.bogen{grid-template-columns:repeat(2,minmax(0,1fr))}.bogen .pet{zoom:.8}.sz ol{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.zug{zoom:.72}.strasse{margin-top:140px}}
+</style>
+{{navi}}
+<main>
+<div class="feld"><section class="held"><h1>ChatGPT Pets</h1><div><p>Elf Figuren, die dir in ChatGPT oder Codex beim Arbeiten zusehen. Manche helfen mit, andere machen nur Unsinn.</p><p class="btns"><a class="btn" href="#bogen">Figur aussuchen</a></p></div></section>
+<div class="strasse" aria-hidden="true"><div class="zug"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/inky.webp);animation-delay:-0.00s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/byte.webp);animation-delay:-0.13s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/woodi.webp);animation-delay:-0.26s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/nyx.webp);animation-delay:-0.39s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/biber.webp);animation-delay:-0.52s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/wondercube.webp);animation-delay:-0.65s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/spindle.webp);animation-delay:-0.78s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/mischiefduo.webp);animation-delay:-0.91s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/finderguy.webp);animation-delay:-1.04s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/delta.webp);animation-delay:-1.17s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/sarah.webp);animation-delay:-1.30s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/inky.webp);animation-delay:-0.00s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/byte.webp);animation-delay:-0.13s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/woodi.webp);animation-delay:-0.26s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/nyx.webp);animation-delay:-0.39s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/biber.webp);animation-delay:-0.52s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/wondercube.webp);animation-delay:-0.65s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/spindle.webp);animation-delay:-0.78s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/mischiefduo.webp);animation-delay:-0.91s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/finderguy.webp);animation-delay:-1.04s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/delta.webp);animation-delay:-1.17s"></i><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/sarah.webp);animation-delay:-1.30s"></i></div></div></div>
+<ul class="bogen" id="bogen"><li style="--k:#ff8fb8"><button aria-label="Inky zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/inky.webp)"></i></button><h3>Inky</h3><p>Ein Oktopus, der mit seinen Armen spielt und die Farbe wechselt.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Inky">Datei holen</a></li><li style="--k:#ffe9b0"><button aria-label="Byte zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/byte.webp)"></i></button><h3>Byte</h3><p>Ein Roboter, der konzentriert einen Turm baut.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Byte">Datei holen</a></li><li style="--k:#8fe3c0"><button aria-label="Woodi zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/woodi.webp)"></i></button><h3>Woodi</h3><p>Ein Otter mit einem kleinen Holzstück.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Woodi">Datei holen</a></li><li style="--k:#c3b1ff"><button aria-label="Nyx zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/nyx.webp)"></i></button><h3>Nyx</h3><p>Ein schwarzer Roboter mit cyanfarbenen Augen und Fledermausflügeln.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Nyx">Datei holen</a></li><li style="--k:#9fd8ff"><button aria-label="Biber mit Walnuss zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/biber.webp)"></i></button><h3>Biber mit Walnuss</h3><p>Liegt auf dem Rücken und spielt mit einer Walnuss.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Biber">Datei holen</a></li><li style="--k:#ff9d6b"><button aria-label="WonderCube zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/wondercube.webp)"></i></button><h3>WonderCube</h3><p>Ein Würfel, der sich beim Arbeiten löst.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/WonderCube">Datei holen</a></li><li style="--k:#ffc2e5"><button aria-label="Spindle zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/spindle.webp)"></i></button><h3>Spindle</h3><p>Ein Spinnenroboter, der einen Datenwürfel einspinnt.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Spindle">Datei holen</a></li><li style="--k:#b9f06b"><button aria-label="Whiskers &amp; Squeak zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/mischiefduo.webp)"></i></button><h3>Whiskers &amp; Squeak</h3><p>Katz und Maus. Zusammen machen sie nur Unsinn.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/MischiefDuo">Datei holen</a></li><li style="--k:#ffd9c2"><button aria-label="Finder Guy zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/finderguy.webp)"></i></button><h3>Finder Guy</h3><p>Ein blaues Maskottchen, das dir mit den Augen folgt.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/FinderGuy">Datei holen</a></li><li style="--k:#7fd0c9"><button aria-label="Delta zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/delta.webp)"></i></button><h3>Delta</h3><p>Ein winkendes Abzeichen am Kontrollpult.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Delta">Datei holen</a></li><li style="--k:#d5e4ff"><button aria-label="Sarah zum Winken bringen"><i class="pet" style="background-image:url(../assets/img/chatgpt-pets/sarah.webp)"></i></button><h3>Sarah</h3><p>Eine freundliche virtuelle Assistentin.</p><a href="https://github.com/Schrotty74/chatgpt-pets/tree/main/Sarah">Datei holen</a></li><li class="frei"><h3>Tipp eine an, dann winkt sie.</h3></li></ul>
+<section class="sz"><h2>So zieht ein Pet ein</h2><ol><li><p>Öffne oben die Figur, die du haben willst.</p></li><li><p>Lade aus ihrem Ordner die Sprite-Sheet-Datei herunter.</p></li><li><p>Geh in ChatGPT oder Codex zur Pet-Verwaltung.</p></li><li><p>Wähle „Importieren“, dann die Datei, und aktiviere das Pet.</p></li></ol></section>
+{{download:Alle Figuren auf GitHub}}
+</main>
+{{fuss}}
+<script>
+bogen.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.classList.add('hallo'); setTimeout(() => b.classList.remove('hallo'), 2250);
+};
+</script>

@@ -1,0 +1,62 @@
+<style>
+/* Idee: Die Seite ist das Wetter. Darunter liegt der Kurzbefehl als Stapel von Aktionen. */
+:root{--bg:#fff;--fg:#04173a;--ac:#04173a;--on:#fff;--r:16px;--font:"urbanist",sans-serif;--dlbg:#04173a;--dlfg:#fff}
+.dl .btn{--ac:#ffd23e;--on:#04173a}
+body{font-weight:500}
+.himmel{--a:#2d8cff;--b:#a6dcff;background:linear-gradient(var(--a),var(--b));color:#04173a;min-height:min(900px,100svh);position:relative;overflow:hidden;display:flex;flex-direction:column;transition:color .4s}
+.himmel.regen{--a:#3c5775;--b:#8ea6bb;color:#fff}.himmel.schnee{--a:#a9c4dc;--b:#f2f7fb}.himmel.nacht{--a:#050d33;--b:#33439c;color:#fff}
+.himmel>*{position:relative}
+.ball{position:absolute!important;width:clamp(210px,31vw,470px);aspect-ratio:1;border-radius:50%;background:#ffd23e;right:clamp(-60px,6vw,110px);top:clamp(64px,7vw,110px);transition:translate .7s,background .5s}
+.regen .ball,.schnee .ball{translate:30% -40%;background:#ffe9a3}.nacht .ball{background:#eef1ff;scale:.62}
+.wolke{position:absolute!important;right:clamp(10px,22vw,340px);top:clamp(190px,25vw,380px);width:clamp(210px,28vw,430px);height:clamp(60px,8vw,124px);background:#fff;border-radius:99px;transition:translate .7s,background .5s}
+.wolke::before,.wolke::after{content:"";position:absolute;background:inherit;border-radius:50%;aspect-ratio:1}
+.wolke::before{width:44%;left:14%;bottom:20%}.wolke::after{width:34%;right:16%;bottom:28%}
+.regen .wolke{background:#c9d5e0;translate:10% -50%}.nacht .wolke{translate:-60% 90%;background:#5262bd}.schnee .wolke{translate:10% -50%}
+.fall{position:absolute!important;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.regen .fall,.schnee .fall{opacity:1}
+.fall i{position:absolute;top:-8%;animation:fall var(--d) linear infinite;animation-delay:var(--v);left:var(--x)}
+.regen .fall i{width:3px;height:34px;background:#e6f2ff;border-radius:9px;rotate:10deg}
+.schnee .fall i{width:10px;height:10px;background:#fff;border-radius:50%;animation-duration:calc(var(--d)*6)}
+@keyframes fall{to{transform:translateY(118svh)}}
+.held{padding:clamp(4px,2vw,28px) var(--g) clamp(28px,4vw,56px);margin-top:auto;max-width:1000px;z-index:2}
+h1{font-size:clamp(66px,12.5vw,210px);font-weight:850;letter-spacing:-.055em;line-height:.86}
+.held p{font-size:clamp(20px,1.9vw,27px);line-height:1.35;margin:18px 0 22px;max-width:36ch}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.wahl button{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#ffffff59;font-weight:750}
+.wahl button[aria-pressed=true]{background:#fff;color:#04173a}
+h2{font-size:clamp(36px,5.6vw,88px);font-weight:820;letter-spacing:-.05em;line-height:.95}
+.ablauf{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px clamp(28px,6vw,100px)}
+.ablauf>div>p{font-size:20px;margin-top:18px}
+.ablauf ol{display:grid}
+.ablauf li{background:#eef3fb;border-radius:20px;padding:18px 22px;display:grid;grid-template-columns:46px 1fr;gap:2px 16px;align-items:center;font-size:18px}
+.ablauf li+li{margin-top:26px;position:relative}
+.ablauf li+li::before{content:"";position:absolute;left:43px;top:-26px;height:26px;width:4px;background:#c6d3e8}
+.ablauf li>i{grid-row:span 2;width:46px;height:46px;border-radius:13px;background:var(--k);display:grid;place-items:center}
+.ablauf li svg{width:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ablauf b{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.skala{background:#ffd23e;padding:clamp(48px,7vw,104px) var(--g)}
+.skala p{font-size:20px;margin:18px 0 30px}
+.skala div{height:clamp(60px,8vw,120px);border-radius:16px;background:linear-gradient(90deg,#2442ff,#25a7ff 23%,#31c46b 46%,#ff9d1f 69%,#e3122f)}
+.skala ul{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding-top:10px}
+.gut{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 56px}
+.gut h2{grid-column:1/-1}.gut h3{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+@media(max-width:760px){.ablauf{grid-template-columns:1fr}.wolke{top:230px;right:30px}}
+</style>
+<main>
+<section class="himmel" id="himmel"><i class="ball"></i><i class="wolke"></i><div class="fall" id="fall" aria-hidden="true"></div>{{navi}}
+<div class="held"><h1>Shortcuts</h1><p>Meine Kurzbefehle für Mac und iPhone. Der erste heißt „Weather for City“ und zeigt das Wetter für jeden Ort als animierte Karte.</p><p class="btns" style="margin:0;max-width:none">{{knoepfe}}</p><div class="wahl" id="wahl" role="group" aria-label="Wetter auf dieser Seite"><button data-w="" aria-pressed="true">Sonne</button><button data-w="regen" aria-pressed="false">Regen</button><button data-w="schnee" aria-pressed="false">Schnee</button><button data-w="nacht" aria-pressed="false">Nacht</button></div></div></section>
+<section class="ablauf"><div><h2>Was der Kurzbefehl macht</h2><p>Er merkt sich deinen Ort. Beim nächsten Mal kommt das Wetter ohne Rückfrage. Über „Stadt ändern“ wählst du einen anderen.</p><div style="margin-top:28px">{{zoom:shortcuts/preview|Wetterkarte für Wien mit 21,9 Grad und Wolken|So sieht die Karte aus}}</div></div>
+<ol><li style="--k:#2d8cff"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i><b>Ort suchen</b><span>Gibt es mehrere Treffer, etwa bei Columbia, wählst du aus.</span></li><li style="--k:#16b364"><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><b>Wetter laden</b><span>Die Daten kommen von Open-Meteo. Einen API-Schlüssel brauchst du nicht.</span></li><li style="--k:#ff7a2f"><i><svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg></i><b>Einheit wählen</b><span>Celsius oder Fahrenheit, je nach Land.</span></li><li style="--k:#8a3ffc"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 4-5 5 5"/></svg></i><b>Karte zeigen</b><span>Animiert, passend zum Wetter, am iPhone wie am Mac.</span></li></ol></section>
+<section class="skala"><h2>Die Zahl hat eine Farbe</h2><p>Von minus 15 bis plus 50 Grad färbt sich die Temperatur auf der Karte mit.</p><div></div><ul><li>−15 °C</li><li>0</li><li>+15</li><li>+30</li><li>+50 °C</li></ul></section>
+<section class="gut"><h2>Vor dem ersten Start</h2><div><h3>Apple fragt nach</h3><p>Die Kurzbefehle-App bittet um Erlaubnis für Open-Meteo, GitHub, Mitteilungen, die Vorschau und den Zugriff auf den gespeicherten Ort.</p></div><div><h3>Deutsch oder Englisch</h3><p>Steht dein Gerät auf Deutsch, ist der Kurzbefehl deutsch. Sonst spricht er Englisch.</p></div><div><h3>Alles nachlesbar</h3><p>Zu jedem Kurzbefehl gehören ein <a href="https://github.com/Schrotty74/Shortcuts/blob/main/shortcuts/weather-for-city/PRIVACY_REPORT.de.md">Datenschutzbericht</a>, Prüfsummen und eine signierte Datei.</p></div></section>
+{{download:Weather for City laden}}
+</main>
+{{fuss}}
+<script>
+fall.innerHTML = Array.from({length: 46}, (_, i) => `<i style="--x:${(i * 37.7) % 104 - 2}%;--d:${(.9 + (i * 13 % 7) / 10).toFixed(1)}s;--v:-${(i * 7 % 50) / 10}s"></i>`).join('');
+wahl.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  himmel.className = 'himmel ' + b.dataset.w;
+  for (const x of wahl.children) x.setAttribute('aria-pressed', x === b);
+};
+</script>

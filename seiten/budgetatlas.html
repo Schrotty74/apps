@@ -1,0 +1,72 @@
+<style>
+/* Idee: Erst rechnen, dann lesen. Der Ring ist ein kleines, funktionierendes Haushaltsbuch. */
+:root{--bg:#c6f135;--fg:#0c1f3f;--ac:#0c1f3f;--on:#c6f135;--r:12px;--font:"red-hat-display",sans-serif;--dlbg:#0c1f3f;--dlfg:#fff}
+.dl .btn{--ac:#c6f135;--on:#0c1f3f}
+body{font-weight:500}
+.held{padding:clamp(4px,1vw,16px) var(--g) clamp(36px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px)}
+h1{grid-column:1/-1;font-size:clamp(52px,13.6vw,236px);font-weight:900;letter-spacing:-.065em;line-height:.85;margin-left:-.04em}
+.held p{font-size:clamp(20px,1.9vw,27px);line-height:1.35;margin-bottom:24px}
+.regler label{display:grid;grid-template-columns:1fr auto;font-size:18px;font-weight:700;padding-top:10px}
+.regler output{font-variant-numeric:tabular-nums;font-weight:800}
+.regler input{grid-column:1/-1;appearance:none;background:none;width:100%;height:44px}
+.regler input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:#0c1f3f26}
+.regler input::-moz-range-track{height:12px;border-radius:9px;background:#0c1f3f26}
+.regler input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;border-radius:50%;background:var(--k);border:5px solid #fff;margin-top:-12px}
+.regler input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--k);border:5px solid #fff}
+.ring{position:relative;align-self:center;max-width:560px;width:100%;justify-self:center}
+.ring svg{width:100%;rotate:-90deg}
+.ring circle{fill:none;stroke-width:17;transition:stroke-dasharray .3s,stroke-dashoffset .3s}
+.ring p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;font-size:18px;font-weight:700;max-width:none}
+.ring b{display:block;font-size:clamp(40px,5.4vw,80px);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.minus b{color:#c4122f}
+h2{font-size:clamp(34px,5.8vw,92px);font-weight:900;letter-spacing:-.055em;line-height:.92}
+.fenster{background:#1557ff;color:#fff;padding:clamp(48px,7vw,104px) 0 0 var(--g);overflow:hidden}
+.fenster p{margin:16px 0 32px;font-size:20px;padding-right:var(--g)}
+.fenster>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,36px);align-items:start;padding-right:var(--g)}
+.fenster img{border-radius:14px 14px 0 0}
+.fenster .zoom{max-height:min(62vw,820px);overflow:hidden}
+.kann{background:#fff;padding:clamp(48px,7vw,104px) var(--g)}
+.kann dl{margin-top:34px;border-top:4px solid #0c1f3f}
+.kann dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 40px;padding:18px 0;border-bottom:1px solid #0c1f3f55}
+.kann dt{font-size:clamp(23px,2.5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.kann dd{font-size:19px;max-width:60ch}
+.handy{background:#12c5e8;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 56px}
+.handy h2{grid-column:1/-1}.handy h3{font-size:25px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
+@media(max-width:760px){.held{grid-template-columns:1fr}.ring{grid-row:2;max-width:340px}.kann dl div{grid-template-columns:1fr}.fenster>div{grid-template-columns:2.2fr 1fr}.fenster .zoom{max-height:64vw}.fenster figure:first-child img{width:165%;max-width:none}}
+</style>
+{{navi}}
+<main>
+<section class="held">
+<h1>BudgetAtlas</h1>
+<div class="regler"><p>Was bleibt am Monatsende übrig? Schieb die Regler, der Ring rechnet mit. Im richtigen BudgetAtlas trägst du deine eigenen Posten ein.</p>
+<form id="f"><label style="--k:#0c1f3f">Einnahmen<output></output><input type="range" id="ein" min="800" max="5000" step="50" value="2600"></label>
+<label style="--k:#1557ff">Wohnen<output></output><input type="range" id="w" min="0" max="2000" step="10" value="850"></label>
+<label style="--k:#12a9cf">Essen<output></output><input type="range" id="e" min="0" max="1200" step="10" value="420"></label>
+<label style="--k:#ff5a36">Unterwegs<output></output><input type="range" id="u" min="0" max="800" step="10" value="180"></label></form>
+<div class="btns" style="margin-top:22px">{{knoepfe}}</div></div>
+<div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#fff"/><circle cx="60" cy="60" r="50" pathLength="100" stroke="#1557ff"/><circle cx="60" cy="60" r="50" pathLength="100" stroke="#12c5e8"/><circle cx="60" cy="60" r="50" pathLength="100" stroke="#ff5a36"/></svg><p aria-live="polite"><b id="rest">1.150 €</b><span id="wort">bleiben übrig</span></p></div>
+</section>
+<section class="fenster"><h2>Der ganze Monat auf einer Seite</h2><p>Puffer, Einnahmen, Ausgaben und der Ausgabenmix. Gezeigt werden erfundene Beträge.</p><div>{{zoom:budgetatlas/desktop-light|BudgetAtlas am Desktop mit Monatspuffer, Ring und Listen}}{{zoom:budgetatlas/mobile-dark|BudgetAtlas am Handy im dunklen Modus}}</div></section>
+<section class="kann"><h2>Was du damit machst</h2><dl>
+<div><dt>Eintragen und zurücknehmen</dt><dd>Einnahmen und Ausgaben anlegen, ändern, löschen. Vertippt? Den letzten Schritt machst du rückgängig.</dd></div>
+<div><dt>Jährliches monatlich sehen</dt><dd>Zahlst du etwas alle zwei Monate, im Quartal oder einmal im Jahr, zeigt BudgetAtlas den echten Betrag und den Anteil pro Monat.</dd></div>
+<div><dt>Excel hinein und heraus</dt><dd>Vor dem Import siehst du eine Vorschau mit fehlerhaften Zeilen. Exportieren kannst du Excel, PDF und PNG.</dd></div>
+<div><dt>Selbst sichern</dt><dd>Deine Daten liegen nur im Speicher deines Browsers. Mit der JSON-Sicherung nimmst du sie mit oder holst sie zurück.</dd></div></dl></section>
+<section class="handy"><h2>Als App installieren</h2><div><h3>iPhone und iPad</h3><p>Öffne BudgetAtlas in Safari, tippe auf „Teilen“, dann auf „Zum Home-Bildschirm“ und „Hinzufügen“.</p></div><div><h3>Mac und Windows</h3><p>Öffne BudgetAtlas in Chrome oder Edge und wähle im Browser die Installation der Web-App.</p></div></section>
+{{download:BudgetAtlas öffnen}}
+</main>
+{{fuss}}
+<script>
+{
+  const c = [...document.querySelectorAll('.ring circle')].slice(1), eur = n => n.toLocaleString(T('de-AT'), {useGrouping: true}).replace(/\s/g, '.') + ' €';
+  f.oninput = () => {
+    const [a, ...k] = [ein, w, e, u].map(x => +x.value), sum = k.reduce((x, y) => x + y, 0), ganz = Math.max(a, sum) || 1;
+    let pos = 0;
+    k.forEach((v, i) => { const p = v / ganz * 100; c[i].style.strokeDasharray = p + ' ' + (100 - p); c[i].style.strokeDashoffset = -pos; pos += p; });
+    f.querySelectorAll('label').forEach(l => l.querySelector('output').textContent = eur(+l.querySelector('input').value));
+    rest.textContent = eur(Math.abs(a - sum)); wort.textContent = a < sum ? T('fehlen dir') : T('bleiben übrig');
+    ring.classList.toggle('minus', a < sum);
+  };
+  f.oninput();
+}
+</script>

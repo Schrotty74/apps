@@ -1,0 +1,50 @@
+<style>
+/* Idee: Ein Fernseher bei Nacht. Die Leiste bedienst du mit den Pfeiltasten, wie mit der Fernbedienung. */
+:root{--bg:#0d1280;--fg:#fff;--ac:#fff;--on:#0d1280;--r:18px;--font:"sora",sans-serif;--dlbg:#ff5fa2;--dlfg:#2a0016}
+.dl .btn{--ac:#2a0016;--on:#fff}
+.held{min-height:min(940px,100svh);margin-top:-72px;padding:96px var(--g) clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;position:relative;overflow:hidden;background:linear-gradient(#070a52,#1a22c9 62%,#3b46ff)}
+.held>*{position:relative}
+.held>svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font-size:clamp(50px,10.6vw,182px);font-weight:750;letter-spacing:-.07em;line-height:.88}
+.held>p{font-size:clamp(19px,1.8vw,26px);line-height:1.4;max-width:40ch}
+.dock{display:flex;gap:clamp(8px,1vw,16px);margin-top:10px}
+.dock button{flex:1;border:0;border-radius:clamp(14px,1.5vw,24px);background:var(--k);min-height:clamp(92px,10vw,150px);padding:14px clamp(10px,1.2vw,20px);display:flex;align-items:flex-end;text-align:left;font-weight:700;font-size:clamp(15px,1.35vw,21px);line-height:1.15;color:#fff;transition:flex .3s,translate .3s}
+.dock button[aria-pressed=true]{flex:1.7;outline:5px solid #fff;outline-offset:4px;translate:0 -6px}
+.sagt{background:#ffffff1f;border-radius:18px;padding:16px 22px;font-size:18px;min-height:88px;max-width:none}
+h2{font-size:clamp(34px,5.4vw,86px);font-weight:730;letter-spacing:-.06em;line-height:.98}
+.app{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px clamp(28px,5vw,80px);align-items:center}
+.app p{font-size:19px;margin-top:18px}
+.app img{border-radius:16px}
+.app.b{background:#5ce0ff;color:#06164a;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.app .btn{margin-top:24px}
+.app.b .btn{--ac:#06164a;--on:#fff}
+.paar{padding:0 var(--g) clamp(48px,7vw,104px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px)}
+.paar img{border-radius:16px}
+.rein{background:#fff;color:#0d1280;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 60px}
+.rein h2{grid-column:1/-1}.rein h3{font-size:25px;letter-spacing:-.04em;margin-bottom:12px}
+.rein li{padding:12px 0;border-top:1px solid #0d128044}
+.rein code{font:600 15px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:#e6e8ff;padding:2px 6px;border-radius:6px}
+@media(max-width:820px){.app,.app.b{grid-template-columns:1fr}.dock{overflow-x:auto;padding:12px 6px;margin-inline:-6px;scroll-snap-type:x proximity}.dock button{flex:0 0 118px;scroll-snap-align:center}.dock button[aria-pressed=true]{flex:0 0 168px}.sagt{min-height:122px}}
+</style>
+{{navi}}
+<main>
+<section class="held"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff"><circle cx="180" cy="170" r="3"/><circle cx="420" cy="110" r="2"/><circle cx="640" cy="220" r="3"/><circle cx="880" cy="130" r="2"/><circle cx="760" cy="330" r="2"/><circle cx="1340" cy="330" r="3"/><circle cx="300" cy="320" r="2"/><circle cx="980" cy="290" r="3"/></g><path d="M1210 130a110 110 0 1 0 92 170a130 130 0 0 1-92-170z" fill="#ffe08a"/><path d="M0 620L260 420l210 170 250-230 300 250 190-150 230 190v250H0z" fill="#1016a3"/><path d="M0 760L340 560l280 190 320-170 260 150 240-120v290H0z" fill="#0a0e78"/></svg>
+<h1>LG-G5-Apps</h1><p>Eigene Apps für den LG G5: ein Launcher mit deinen Favoriten und ein Monitor für Technikwerte.</p>
+<div class="dock" id="dock" role="group" aria-label="Funktionen des Launchers"></div><p class="sagt" id="sagt" aria-live="polite"></p></section>
+<section class="app"><div><h2>G5 TV Launcher</h2><p>Deine Apps, Favoriten und Eingänge auf einer Oberfläche. Auf Wunsch ersetzt der Launcher den Homescreen von LG. Umgestellt wird nichts, bevor du es einschaltest.</p><a class="btn" href="https://github.com/Schrotty74/LG-G5-Apps/blob/main/apps/g5-tv-launcher/README.de.md">Launcher holen</a></div>{{zoom:lg-g5-apps/overview|Foto eines Fernsehers mit der Übersicht des G5 TV Launchers}}</section>
+<section class="paar">{{zoom:lg-g5-apps/favorites|Foto der Favoritenleiste am Fernseher|Favoriten}}{{zoom:lg-g5-apps/inputs|Foto der Seite mit HDMI-Eingängen|Eingänge}}</section>
+<section class="app b">{{zoom:lg-g5-apps/system-monitor|Vorschau des G5 System Monitors mit CPU, RAM und Netzwerk|Nachgebaute Vorschau mit Demodaten}}<div><h2>G5 System Monitor</h2><p>CPU und RAM mit Verlauf, dazu Laufzeit, Speicherplatz, Netzwerk und laufende Prozesse. Die App liest nur und verändert nichts.</p><p>Temperaturen fehlen, weil sich am G5 kein Sensor auslesen ließ.</p><a class="btn" href="https://github.com/Schrotty74/LG-G5-Apps/blob/main/apps/system-monitor/README.de.md">Monitor holen</a></div></section>
+<section class="rein"><h2>So kommen die Apps auf den TV</h2><div><h3>Mit dem Homebrew Channel</h3><ol><li>Öffne am TV „Settings“ und dann „Add repository“.</li><li>Gib diese Adresse ein: <code>https://raw.githubusercontent.com/Schrotty74/LG-G5-Apps/main/repo.json</code></li><li>Wähle die App im Katalog und installiere sie.</li></ol></div><div><h3>Mit Glasshouse</h3><ol><li>Geh zu „Apps“ und dann „Other app catalogs“.</li><li>Füge diese Adresse hinzu: <code>https://github.com/Schrotty74/LG-G5-Apps</code></li><li>Beide Apps stehen danach zur Auswahl.</li></ol><p style="margin-top:12px">Für Glasshouse gibt es auch zwei Bildschirmschoner: Retro-Gaming und Jahreszeiten.</p></div></section>
+{{download:Die Sammlung auf GitHub}}
+</main>
+{{fuss}}
+<script>
+{
+  const d = [[T('Favoriten'), '#ff4f6d', T('Hefte Apps in die Leiste, sortiere sie und wähle aus drei Symbolgrößen.')], [T('Eingänge'), '#1f8fff', T('HDMI 1 bis 4 und Live-TV öffnen. Die Namen kommen vom Fernseher oder von dir.')], [T('Szenen'), '#ff9a1f', T('Acht gezeichnete Hintergründe, dazu Halloween, Weihnachten und Cyberpunk.')], [T('Wetter'), '#12b886', T('Uhr und Wetter blendest du getrennt ein. Die Daten kommen von Open-Meteo oder GeoSphere Austria.')], [T('Suche'), '#a34bff', T('Finde eine installierte App über ihren Namen.')], [T('Themes'), '#ff5fa2', T('Bau eigene Themes, auch mit bewegten Bildern.')]];
+  dock.innerHTML = d.map(x => `<button style="--k:${x[1]}">${x[0]}</button>`).join('');
+  const k = [...dock.children], an = (i, f) => { k.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); sagt.textContent = d[i][2]; if (f) k[i].focus(); };
+  dock.onclick = e => { const i = k.indexOf(e.target.closest('button')); if (i >= 0) an(i); };
+  dock.onkeydown = e => { const r = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (r) { e.preventDefault(); an((k.indexOf(document.activeElement) + r + k.length) % k.length, true); } };
+  an(1);
+}
+</script>

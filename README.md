@@ -1,0 +1,65 @@
+# Website von Schrotty74
+
+Online: <https://schrotty74.github.io/apps/>
+
+Eine Übersicht und 17 Projektseiten, jede mit eigenem Design, auf Deutsch und Englisch. Statisches HTML, ohne Framework, ohne Tracking und ohne fremde Server beim Laden.
+
+## Wo was liegt
+
+| Datei oder Ordner | Inhalt |
+|---|---|
+| `projekte.json` | Alle Projekte: Name, Kurztext, Farbe, Schrift, Bild, Voraussetzungen, Links |
+| `seiten/` | Eine Datei pro Projekt mit Gestaltung und Text, dazu `_start.html` für die Übersicht |
+| `sprachen/en/` | Die englischen Texte, eine Datei pro Seite. `_allgemein.json` gilt überall, `_links.json` tauscht Links aus |
+| `assets/img/` | Bilder, nach Projekt sortiert |
+| `assets/fonts/` | Schriften samt Lizenz, lokal gespeichert |
+| `assets/basis.css` | Was alle Seiten teilen: Navigation, Download-Teil, Fußzeile |
+| `build.py` | Baut daraus die fertige Website in `_site/` |
+| `versionen.json` | Zuletzt bekannte Versionen, falls GitHub nicht antwortet |
+
+## Was von selbst passiert
+
+GitHub baut die Website nach jeder Änderung auf `main` und einmal am Morgen neu. Dabei holt es die neuesten Versionsnummern und Download-Links aus den Releases. Nach einem Release musst du hier nichts ändern.
+
+Gibt es in diesem Repository 60 Tage lang keine Änderung, schaltet GitHub den morgendlichen Lauf ab. Du schaltest ihn unter **Actions → Website veröffentlichen → Enable workflow** wieder ein.
+
+## Häufige Änderungen
+
+**Text auf einer Projektseite ändern:** Deutschen Satz in `seiten/` ändern. Danach in `sprachen/en/` den alten deutschen Satz links durch den neuen ersetzen und rechts das Englische anpassen. Ein `=` rechts heißt: in beiden Sprachen gleich.
+
+**Kurztext in der Übersicht ändern:** `kurz` in `projekte.json` bearbeiten, Übersetzung in `sprachen/en/_allgemein.json`.
+
+**Bild austauschen:** Neue WebP-Datei unter demselben Namen in `assets/img/<projekt>/` ablegen. Ein englisches Bild kommt mit gleichem Namen in den Unterordner `en/` und wird dann automatisch verwendet.
+
+**Reihenfolge ändern:** Einträge in `projekte.json` umsortieren. Die Übersicht und „Nächstes Projekt“ folgen.
+
+**Neues Projekt:** Eintrag in `projekte.json` anlegen, eine Datei in `seiten/` mit dem gleichen Namen wie `slug` erstellen und Bilder ablegen.
+
+## Zwei Sprachen
+
+Deutsch liegt direkt unter der Adresse, Englisch unter `/en/`. Wer keinen deutschen Browser hat, landet beim ersten Besuch auf Englisch. Die Wahl über „DE / EN“ bleibt im Browser gespeichert.
+
+Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bisherige Website bleibt dann online, bis der Satz übersetzt ist. In Skripten markiert `T('…')` einen Text, der übersetzt wird.
+
+Die Adresse der Website steht in `projekte.json` unter `adresse`.
+
+## Platzhalter in den Seiten
+
+| Platzhalter | Ergebnis |
+|---|---|
+| `{{navi}}`, `{{fuss}}` | Navigation und Fußzeile |
+| `{{knoepfe}}` | Download-Knöpfe mit aktuellen Links |
+| `{{download:Überschrift}}` | Download-Teil mit Version, Voraussetzungen und Lizenz |
+| `{{zoom:ordner/bild\|Beschreibung\|Unterschrift}}` | Bild, das sich groß öffnet |
+| `{{bild:ordner/bild\|Beschreibung}}` | Einfaches Bild |
+
+## Am eigenen Rechner ansehen
+
+```sh
+python3 build.py
+open _site/index.html
+```
+
+## Lizenz
+
+Die Website steht unter der [GNU GPL v3](LICENSE). Die Schriften haben eigene Lizenzen, sie liegen in `assets/fonts/`. Bilder stammen aus den jeweiligen Projekten.

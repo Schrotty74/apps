@@ -1,0 +1,55 @@
+<style>
+/* Idee: Tag und Nacht aus dem App-Icon. Der Tag läuft als Achse quer über die Seite, Wasser oben, Urin unten. */
+:root{--bg:#ffc53d;--fg:#0a2350;--ac:#0a2350;--on:#fff;--r:14px;--font:"albert-sans",sans-serif;--dlbg:#0a2350;--dlfg:#fff}
+.dl .btn{--ac:#ffc53d;--on:#0a2350}
+body{font-size:18px}
+.held{background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%);margin-top:-72px;padding:96px var(--g) clamp(30px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:22px 0;position:relative}
+.held>img{position:absolute;left:50%;translate:-50% 0;top:clamp(84px,7vw,110px);width:clamp(150px,21vw,310px)}
+.held h1{font-size:clamp(50px,7.8vw,128px);font-weight:850;letter-spacing:-.055em;padding-top:clamp(190px,24vw,350px)}
+.held .btn{--ac:#ffc53d;--on:#0a2350}
+.held div{color:#fff;padding:clamp(200px,24.6vw,360px) 0 0 clamp(20px,4vw,64px)}
+.held p{font-size:clamp(19px,1.7vw,24px);line-height:1.4;margin-bottom:20px}
+.top>a:nth-of-type(n+2),.top .spr{color:#fff}
+h2{font-size:clamp(32px,4.9vw,76px);font-weight:820;letter-spacing:-.045em}
+.tag{background:#fff;padding:clamp(44px,7vw,100px) var(--g)}
+.tag>p{margin:14px 0 30px}
+.achse{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));height:clamp(330px,36vw,480px);position:relative}
+.achse::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;background:#0a2350}
+.achse button{border:0;background:none;padding:0 10%;position:relative;height:100%}
+.achse button::before{content:"";position:absolute;left:12%;right:12%;border-radius:8px}
+.achse .w::before{bottom:calc(50% + 2px);height:calc(var(--h)*1%);background:#1c4fc4}
+.achse .u::before{top:calc(50% + 2px);height:calc(var(--h)*1%);background:#ffc53d}
+.achse button[aria-pressed=true]::before{outline:4px solid #0a2350}
+.std{display:flex;justify-content:space-between;font-weight:700;padding-top:10px}
+.wahl{margin-top:20px;font-size:clamp(22px,2.3vw,34px);font-weight:750;letter-spacing:-.02em;min-height:1.6em}
+.blick{background:#1c4fc4;color:#fff;padding:clamp(44px,7vw,100px) var(--g)}
+.blick>p{margin:14px 0 30px}
+.blick>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+.blick img{border-radius:12px}
+.arzt{padding:clamp(44px,7vw,100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 64px}
+.arzt p+p{margin-top:14px}.arzt p{font-size:20px}
+.fkt{background:#fff;padding:clamp(44px,7vw,100px) var(--g)}
+.fkt ul{columns:2 330px;column-gap:64px;margin-top:26px}
+.fkt li{break-inside:avoid;padding:16px 0;border-top:3px solid #0a2350}
+.fkt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:760px){.top>a:nth-of-type(n+2),.top .spr{background:#0a2350;border-radius:10px;padding:0 12px}.top{gap:6px 8px}.held{grid-template-columns:1fr;background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%) 0 0/100% 330px no-repeat,#1c4fc4}.held h1{padding-top:200px;grid-row:auto;background:none}.held h1{color:#0a2350;padding-bottom:0;margin-top:58px;margin-inline:calc(var(--g)*-1);padding:22px var(--g) 18px;background:#ffc53d;margin-top:188px}.held div{padding:0}.blick>div{grid-template-columns:1fr}.achse button{padding:0}}
+</style>
+{{navi}}
+<main>
+<section class="held">{{bild!:urobilanz/icon|App-Icon: ein Wassertropfenkreis, halb Tag und halb Nacht}}<h1>UroBilanz</h1><div><p>Wie viel getrunken, wie viel gelassen, und wann? UroBilanz wertet dein Protokoll aus und macht daraus einen Bericht für den Arzttermin.</p><p class="btns">{{knoepfe}}</p></div></section>
+<section class="tag"><h2>Ein Tag auf einen Blick</h2><p>Blau ist Wasser, Gelb ist Urin. Tippe auf einen Balken. Die Werte sind erfunden.</p><div class="achse" id="achse"></div><div class="std"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div><p class="wahl" id="was" aria-live="polite"></p></section>
+<section class="blick"><h2>Die Web-App</h2><p>Gezeigt werden Demo-Daten. Am besten passt die Ansicht derzeit auf größere Bildschirme.</p><div>{{zoom:urobilanz/web-dashboard|Dashboard mit Summen, Tagesverlauf und Monatsvergleich|Dashboard}}{{zoom:urobilanz/web-day|Tagesansicht mit einzelnen Mengen und Hinweisen|Tagesansicht}}</div></section>
+<section class="arzt"><h2>Ein Bericht statt loser Zettel</h2><div><p>Du wählst den Zeitraum. Der Bericht enthält Zusammenfassung, Tagesverlauf, Tagesdetails und deine Hinweise. Die Bewertungsregeln stehen dabei.</p><p>UroBilanz protokolliert und rechnet. Es stellt keine Diagnose und gibt keine medizinischen Empfehlungen.</p></div></section>
+<section class="fkt"><h2>Was noch geht</h2><ul><li><b>Importieren</b>CSV-Dateien aus Urinote einlesen, zusammenführen und von Hand ergänzen.</li><li><b>Zeiträume</b>Tag, Woche, Monat und Jahr mit Summen und Durchschnitt.</li><li><b>Suchen und filtern</b>In der Tagesansicht nach Menge, Uhrzeit oder Hinweis suchen.</li><li><b>Exportieren</b>Komplettes Backup, Tagesdaten als CSV oder JSON.</li><li><b>Installieren</b>Der Browser richtet die Web-App auf Wunsch wie ein Programm ein. Danach startet sie auch offline.</li><li><b>Bei dir</b>Deine Daten bleiben im Browser auf deinem Gerät.</li></ul></section>
+{{download:UroBilanz nutzen}}
+</main>
+{{fuss}}
+<script>
+{
+  const d = {1: ['u', 210], 6: ['u', 320], 7: ['w', 300], 9: ['u', 180], 10: ['w', 250], 11: ['w', 200], 12: ['u', 240], 14: ['w', 350], 15: ['u', 260], 17: ['w', 300], 18: ['u', 230], 20: ['w', 200], 22: ['u', 190]};
+  achse.innerHTML = Array.from({length: 24}, (_, i) => d[i] ? `<button class="${d[i][0]}" style="--h:${d[i][1] / 7.6}" data-h="${i}" aria-label="${T('# Uhr').replace('#', i)}"></button>` : '<span></span>').join('');
+  const an = b => { const h = b.dataset.h, [a, m] = d[h]; achse.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); was.textContent = `${T('# Uhr').replace('#', h)}: ${m} ml ${a === 'w' ? T('Wasser getrunken') : T('Urin')}`; };
+  achse.onclick = e => { const b = e.target.closest('button'); if (b) an(b); };
+  an(achse.querySelector('[data-h="14"]'));
+}
+</script>

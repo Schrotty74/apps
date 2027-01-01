@@ -1,0 +1,60 @@
+<style>
+/* Idee: Ein Download besteht aus hunderten Teilen. Hier setzt er sich vor deinen Augen zusammen. */
+/* schrift: chivo-mono */
+:root{--bg:#3d1d12;--fg:#ffc894;--ac:#ffc894;--on:#3d1d12;--r:10px;--font:"chivo",sans-serif;--dlbg:#ffc894;--dlfg:#3d1d12}
+.dl .btn{--ac:#3d1d12;--on:#ffc894}
+.held{padding:clamp(4px,1vw,16px) var(--g) clamp(28px,4vw,52px)}
+h1{font-size:clamp(50px,11.6vw,200px);font-weight:900;letter-spacing:-.055em;line-height:.85;margin-left:-.03em}
+.held>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 60px;margin-top:26px;align-items:end}
+.held p{font-size:clamp(19px,1.8vw,25px);line-height:1.36}
+.teile{background:#260f08;padding:clamp(22px,3vw,40px) var(--g)}
+#gitter{display:grid;grid-template-columns:repeat(40,1fr);gap:4px}
+#gitter i{aspect-ratio:1;background:#4f2a1b;border-radius:2px}
+#gitter .da{background:#ffc894}#gitter .lad{background:#ff7a3c}#gitter .weg{background:#e0344b}
+.stat{display:flex;flex-wrap:wrap;gap:8px 30px;font:600 16px/1.4 "chivo-mono",monospace;margin-top:18px;justify-content:space-between;align-items:center}
+.stat button{min-height:46px;padding:0 18px;border:2px solid #ffc894;border-radius:10px;background:none;font-weight:700}
+h2{font-size:clamp(34px,5.6vw,88px);font-weight:900;letter-spacing:-.05em;line-height:.93}
+.weg2{background:#ffc894;color:#3d1d12;padding:clamp(48px,7vw,104px) var(--g)}
+.weg2 ol{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.weg2 li{background:#ffe2c4;padding:clamp(18px,2.2vw,34px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.weg2 li:nth-child(2){background:#ffab61}.weg2 li:nth-child(3){background:#f4733a}
+.weg2 b{font-size:clamp(28px,3.4vw,54px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.handy{background:#2f7a66;color:#eafff6;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 64px}
+.handy p{font-size:20px}.handy p+p{margin-top:14px}
+.fenster{padding:clamp(48px,7vw,104px) var(--g)}
+.fenster>p{font-size:19px;margin:14px 0 30px}
+.fenster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);align-items:start}
+.mehr{background:#260f08;padding:clamp(48px,7vw,104px) var(--g)}
+.mehr ul{columns:2 320px;column-gap:60px;margin-top:28px;font-size:19px}
+.mehr li{break-inside:avoid;padding:14px 0;border-top:1px solid #ffc89455}
+@media(max-width:760px){#gitter{grid-template-columns:repeat(20,1fr);gap:3px}.weg2 ol,.fenster>div{grid-template-columns:1fr}.weg2 li{min-height:150px}}
+</style>
+{{navi}}
+<main>
+<section class="held"><h1>NZBPort Downloader</h1><div><p>Öffne eine NZB-Datei oder einen NZBlnk-Link, den Rest macht dein Mac. Die Downloads laufen verschlüsselt und direkt vom Usenet-Server.</p><p class="btns">{{knoepfe}}</p></div></section>
+<section class="teile" aria-label="Nachgestellter Download"><div id="gitter" aria-hidden="true"></div><div class="stat"><span id="st">Nachgestellter Download: 0 %</span><button id="knopf">Anhalten</button></div></section>
+<section class="weg2"><h2>Laden, entpacken, einsortieren</h2><ol><li><b>Laden</b><span>Bis zu 15 Verbindungen pro Server. Fehlt ein Teil, fragt die App bei deinen anderen Servern nach.</span></li><li><b>Entpacken</b><span>Mit 7-Zip oder UnRAR. Mit UnRAR geht es auf Wunsch schon los, während der Download noch läuft.</span></li><li><b>Einsortieren</b><span>Filme, Serien und Spiele landen in ihren Ordnern. Die Regeln dafür kannst du ändern.</span></li></ol></section>
+<section class="handy"><h2>Vom Sofa aus laden</h2><div><p>Im selben Heimnetz öffnest du die Weboberfläche am Handy. Dort fügst du Links ein, lädst NZB-Dateien hoch und steuerst die Warteschlange.</p><p>Fürs iPhone gibt es einen Kurzbefehl, der Links und Dateien aus dem Teilen-Menü übernimmt. <a href="https://github.com/Schrotty74/NZBPort-Downloader/blob/main/docs/MOBILE.de.md">Handy einrichten</a></p></div></section>
+<section class="fenster"><h2>In der App</h2><p>Die Beispiele zeigen Linux-Abbilder.</p><div>{{zoom:nzbport-downloader/direct-downloads|Hauptfenster mit drei angehaltenen Downloads|Direktdownloads}}{{zoom:nzbport-downloader/download-history|Verlauf fertiger Downloads|Verlauf}}{{zoom:nzbport-downloader/search-providers|Liste der Suchdienste|Suchdienste}}{{zoom:nzbport-downloader/categories|Kategorien mit Ordnern|Kategorien}}</div></section>
+<section class="mehr"><h2>Was noch dabei ist</h2><ul><li>Unterbrochene Downloads laufen weiter. Beschädigte Teile holt die App noch einmal.</li><li>Das Tempo lässt sich begrenzen, auch nach Tageszeit.</li><li>Ein Server mit Volumenpaket kann als Reserve dienen und springt nur bei Lücken ein.</li><li>Ein überwachter Ordner nimmt neue NZB-Dateien von selbst auf.</li><li>Aus dem Verlauf lädst du einen Auftrag erneut.</li><li>Die Reihenfolge der Suchdienste legst du fest.</li></ul></section>
+{{download}}
+</main>
+{{fuss}}
+<script>
+{
+  const n = 320, z = []; gitter.innerHTML = '<i></i>'.repeat(n);
+  const k = [...gitter.children]; let an = !matchMedia('(prefers-reduced-motion:reduce)').matches, t = 0;
+  const neu = () => { z.length = 0; k.forEach((x, i) => { x.className = ''; z.push(i); }); z.sort((a, b) => a - b + (Math.random() - .5) * 60); t = 0; };
+  const schritt = () => {
+    document.querySelectorAll('#gitter .lad').forEach(x => x.className = Math.random() < .03 ? 'weg' : 'da');
+    if (!z.length) { const w = [...document.querySelectorAll('#gitter .weg')]; if (w.length) w.slice(0, 6).forEach(x => x.className = 'lad'); else if (++t > 22) neu(); }
+    else z.splice(0, 5).forEach(i => k[i].className = 'lad');
+    const d = document.querySelectorAll('#gitter .da').length, f = document.querySelectorAll('#gitter .weg').length;
+    st.textContent = d === n ? T('Nachgestellter Download: fertig') : T('Nachgestellter Download: # %').replace('#', Math.round(d / n * 100)) + (f ? T(', # Teile werden neu geholt').replace('#', f) : '');
+  };
+  neu(); for (let i = 0; i < 30; i++) schritt();
+  knopf.textContent = an ? T('Anhalten') : T('Fortsetzen');
+  knopf.onclick = () => { an = !an; knopf.textContent = an ? T('Anhalten') : T('Fortsetzen'); };
+  setInterval(() => an && !document.hidden && schritt(), 160);
+}
+</script>
