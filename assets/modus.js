@@ -5,7 +5,10 @@ function modus() {
   let w; try { w = localStorage.modus; } catch {}
   const d = w ? w === 'dunkel' : nacht.matches;
   wurzel.dataset.modus = d ? 'dunkel' : 'hell';
-  wurzel.style.colorScheme = d ? 'dark' : 'light';
+  // „only light“ verhindert, dass Safari (Adaptive Dark Mode) eine hell gestellte Seite selbst abdunkelt
+  const schema = d ? 'dark' : 'only light';
+  wurzel.style.colorScheme = schema;
+  document.querySelector('meta[name=color-scheme]')?.setAttribute('content', schema);
   document.querySelectorAll('[data-nur]').forEach(e => e.media = (e.dataset.nur === 'dunkel') === d ? 'all' : 'not all');
 }
 function modusWechsel() {
