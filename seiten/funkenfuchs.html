@@ -1,34 +1,40 @@
 <style>
-/* Idee: Ein Spielplakat. Die Weltauswahl taucht die ganze Seite in eine andere Welt. */
+/* Idee: Ein Spielplakat. In der Weltauswahl zeigt die Bühne die angetippte Welt, der Hintergrund nimmt ihre Farbe an. */
 /* schrift: nunito */
 :root{--bg:#0a6fae;--fg:#fff;--ac:#ffb52e;--on:#3a1700;--r:16px;--font:"nunito",sans-serif;--dlbg:#2a1550;--dlfg:#fff}
-body{font-weight:600;transition:background-color .6s}
+body{font-weight:600}
 h1,h2,h3,.btn{font-family:"lilita-one",sans-serif;font-weight:400;letter-spacing:0}
 .btn{font-size:20px;box-shadow:0 5px 0 #b86a00;border:0}
 .btn.zwei{background:#fff;color:#2a1550;box-shadow:0 5px 0 #a9a0c4}
 .btn:active{translate:0 4px;box-shadow:0 1px 0 #b86a00}
 .held{position:relative;min-height:min(860px,92svh);margin-top:-72px;padding:100px var(--g) clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.held>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 100%;scale:1.52;transform-origin:30% 100%;opacity:0;transition:opacity .6s}
-.held>img.an{opacity:1}
+.held>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 100%;scale:1.3;transform-origin:30% 100%}
 .held::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 22%,transparent 42%,#1a0c38e6)}
 .held>div{position:relative;z-index:1}
 h1{font-size:clamp(66px,13.5vw,220px);line-height:.88;text-shadow:0 .045em 0 #2a1550}
 .held p{font-size:clamp(19px,1.8vw,25px);line-height:1.35;margin:14px 0 22px}
-.welten{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px var(--g);background:#2a1550}
-.welten button{flex:1 0 176px;scroll-snap-align:start;border:4px solid transparent;border-radius:16px;padding:0;overflow:hidden;background:#45288a;font-family:"lilita-one";font-size:17px}
-.welten img{width:100%;aspect-ratio:16/8;object-fit:cover}
-.welten span{display:block;padding:8px}
-.welten button[aria-pressed=true]{border-color:#ffb52e}
+.welten{background:var(--wc);padding:clamp(40px,6vw,88px) var(--g);transition:background-color .5s}
+.welten h2{margin-bottom:clamp(18px,2.4vw,34px)}
+.wahl{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.buehne{position:relative;border:6px solid #fff;border-radius:24px;overflow:hidden;background:#1a0c38;aspect-ratio:16/10}
+.buehne img{width:100%;height:100%;object-fit:cover;object-position:28% 100%}
+.buehne>div{position:absolute;inset:auto 0 0;padding:70px clamp(16px,2vw,30px) clamp(14px,1.6vw,24px);background:linear-gradient(transparent,#1a0c38e6);display:flex;align-items:flex-end;gap:14px}
+.buehne p{flex:1;line-height:1.35}
+.buehne b{display:block;font:400 clamp(28px,3.6vw,56px)/1 "lilita-one";margin-bottom:6px}
+.buehne button{flex:none;width:52px;height:52px;border:0;border-radius:16px;background:#ffb52e;color:#3a1700;box-shadow:0 5px 0 #b86a00;display:grid;place-items:center}
+.buehne svg{width:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.streifen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.streifen button{border:3px solid transparent;border-radius:12px;padding:0;overflow:hidden;background:#1a0c38;color:#fff;font:700 13px/1.1 "nunito"}
+.streifen img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.streifen span{display:block;padding:5px 3px 6px;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:10 6 5}
+.streifen button[aria-pressed=true]{border-color:#ffb52e}
+@media(max-width:900px){.wahl{grid-template-columns:minmax(0,1fr)}.buehne{aspect-ratio:4/3}.streifen{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding:var(--g)}.streifen button{flex:0 0 132px;scroll-snap-align:start;font-size:15px}}
+@media(max-width:560px){.buehne{aspect-ratio:auto}.buehne img{aspect-ratio:4/3;height:auto}.buehne>div{position:static;background:none;padding:14px 14px 18px;align-items:center;min-height:118px}}
 .zahlen{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
 h2{font-size:clamp(38px,5.6vw,84px)}
 .zahlen p{margin-top:16px;font-size:20px}
 .zahlen figure{border-radius:24px;overflow:hidden;border:6px solid #fff;rotate:1.4deg}
 .zahlen figure:nth-of-type(even){rotate:-1.4deg}
-.liste{background:#fff3dc;color:#2a1550;padding:clamp(48px,7vw,104px) var(--g)}
-.liste ol{margin-top:28px;columns:4 240px;column-gap:40px;counter-reset:w}
-.liste li{counter-increment:w;break-inside:avoid;padding:10px 0 10px 46px;position:relative;border-bottom:2px dotted #c9b48b;line-height:1.3}
-.liste li::before{content:counter(w);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--c,#ff7a2e);color:#fff;display:grid;place-items:center;font-family:"lilita-one"}
-.liste b{display:block;font:400 21px/1.15 "lilita-one"}
 .tasten{padding:clamp(48px,7vw,104px) var(--g);background:#0fa39b}
 .tasten div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 40px;margin-top:30px}
 .tasten h3{font-size:26px;margin-bottom:10px}
@@ -37,26 +43,42 @@ kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;paddin
 </style>
 {{navi}}
 <main>
-<section class="held" id="held">
-<img class="an" src="../assets/img/funkenfuchs/coral-reef.webp" alt="Fips, der kleine Fuchs, läuft durch das Korallenriff">
-<img src="../assets/img/funkenfuchs/blossom-garden.webp" alt="" loading="lazy"><img src="../assets/img/funkenfuchs/neon-city.webp" alt="" loading="lazy"><img src="../assets/img/funkenfuchs/treasure-chamber.webp" alt="" loading="lazy"><img src="../assets/img/funkenfuchs/boss-nox.webp" alt="" loading="lazy">
+<section class="held">
+{{bild!:funkenfuchs/welt-06|Fips, der kleine Fuchs, läuft durch das Korallenriff}}
 <div><h1>Funkenfuchs</h1><p>Du bist Fips, ein kleiner Fuchs mit türkisem Schal. Renn, spring und wirf Feuerbälle, bis zwanzig Welten wieder leuchten.</p><p class="btns">{{knoepfe}}</p></div>
 </section>
-<div class="welten" id="welten" role="group" aria-label="Welt ansehen">
-<button aria-pressed="true" data-c="#0a6fae">{{bild:funkenfuchs/coral-reef|}}<span>Korallenriff</span></button>
-<button aria-pressed="false" data-c="#c2417f">{{bild:funkenfuchs/blossom-garden|}}<span>Kirschblütengarten</span></button>
-<button aria-pressed="false" data-c="#5a1fa8">{{bild:funkenfuchs/neon-city|}}<span>Neonstadt</span></button>
-<button aria-pressed="false" data-c="#0b6b5f">{{bild:funkenfuchs/treasure-chamber|}}<span>Schatzkammer</span></button>
-<button aria-pressed="false" data-c="#3b2391">{{bild:funkenfuchs/boss-nox|}}<span>Endgegner Nox</span></button>
-</div>
+<section class="welten" id="welten" style="--wc:#106250"><h2>Zwanzig Welten</h2>
+<div class="wahl"><div class="buehne"><img id="gross" src="../assets/img/funkenfuchs/welt-01.webp" width="1600" height="900" alt="Smaragddschungel"><div><p aria-live="polite"><b id="wn">Smaragddschungel</b><span id="wi">Dschungel</span><br>Endgegner: <span id="wb">Dornax</span></p><button id="vor" aria-label="Vorige Welt"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="nach" aria-label="Nächste Welt"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+<div class="streifen" id="streifen" role="group" aria-label="Welt auswählen">
+<button aria-pressed="true" data-c="#106250" data-b="Dornax" data-i="Dschungel" data-z="../assets/img/funkenfuchs/welt-01.webp">{{bild:funkenfuchs/klein-01|}}<span>Smaragddschungel</span></button>
+<button aria-pressed="false" data-c="#1b143c" data-b="Kristok" data-i="Höhle mit leuchtenden Kristallen" data-z="../assets/img/funkenfuchs/welt-02.webp">{{bild:funkenfuchs/klein-02|}}<span>Kristallhöhle</span></button>
+<button aria-pressed="false" data-c="#6f401a" data-b="Skarabos" data-i="Ruinen in der Wüste" data-z="../assets/img/funkenfuchs/welt-03.webp">{{bild:funkenfuchs/klein-03|}}<span>Sonnenruinen</span></button>
+<button aria-pressed="false" data-c="#142c5f" data-b="Frostor" data-i="Verschneite Berge unter Polarlichtern" data-z="../assets/img/funkenfuchs/welt-04.webp">{{bild:funkenfuchs/klein-04|}}<span>Polarlichtgipfel</span></button>
+<button aria-pressed="false" data-c="#410f1d" data-b="Magmor" data-i="Vulkan mit Lava" data-z="../assets/img/funkenfuchs/welt-05.webp">{{bild:funkenfuchs/klein-05|}}<span>Glutkrater</span></button>
+<button aria-pressed="false" data-c="#115878" data-b="Tentako" data-i="Unter Wasser, hier schwimmt Fips" data-z="../assets/img/funkenfuchs/welt-06.webp">{{bild:funkenfuchs/klein-06|}}<span>Korallenriff</span></button>
+<button aria-pressed="false" data-c="#154375" data-b="Nimbor" data-i="Schloss über den Wolken" data-z="../assets/img/funkenfuchs/welt-07.webp">{{bild:funkenfuchs/klein-07|}}<span>Wolkenschloss</span></button>
+<button aria-pressed="false" data-c="#78113c" data-b="Karamello" data-i="Landschaft aus Süßigkeiten" data-z="../assets/img/funkenfuchs/welt-08.webp">{{bild:funkenfuchs/klein-08|}}<span>Bonbontal</span></button>
+<button aria-pressed="false" data-c="#2f1d45" data-b="Pumpor" data-i="Wald mit Geistern und Kürbissen" data-z="../assets/img/funkenfuchs/welt-09.webp">{{bild:funkenfuchs/klein-09|}}<span>Spukwald</span></button>
+<button aria-pressed="false" data-c="#0c0927" data-b="Nox" data-i="Raumstation mit geringer Schwerkraft" data-z="../assets/img/funkenfuchs/welt-10.webp">{{bild:funkenfuchs/klein-10|}}<span>Sternenstation</span></button>
+<button aria-pressed="false" data-c="#2a365f" data-b="Oniro" data-i="Kirschbäume, Pagoden und rote Tore" data-z="../assets/img/funkenfuchs/welt-11.webp">{{bild:funkenfuchs/klein-11|}}<span>Kirschblütengarten</span></button>
+<button aria-pressed="false" data-c="#6b3c1f" data-b="Borkan" data-i="Birken und fallendes Laub" data-z="../assets/img/funkenfuchs/welt-12.webp">{{bild:funkenfuchs/klein-12|}}<span>Herbstwald</span></button>
+<button aria-pressed="false" data-c="#1d2b5c" data-b="Fungor" data-i="Riesenpilze bei Nacht" data-z="../assets/img/funkenfuchs/welt-13.webp">{{bild:funkenfuchs/klein-13|}}<span>Pilztal</span></button>
+<button aria-pressed="false" data-c="#5d382d" data-b="Tikkor" data-i="Zahnräder, Dampf und Uhrtürme" data-z="../assets/img/funkenfuchs/welt-14.webp">{{bild:funkenfuchs/klein-14|}}<span>Uhrwerkstadt</span></button>
+<button aria-pressed="false" data-c="#1c566e" data-b="Krall" data-i="Strand mit Piratenschiffen" data-z="../assets/img/funkenfuchs/welt-15.webp">{{bild:funkenfuchs/klein-15|}}<span>Piratenbucht</span></button>
+<button aria-pressed="false" data-c="#12092f" data-b="Voltaro" data-i="Dächer im Regen, von Neonschildern beleuchtet" data-z="../assets/img/funkenfuchs/welt-16.webp">{{bild:funkenfuchs/klein-16|}}<span>Neonstadt</span></button>
+<button aria-pressed="false" data-c="#2e1933" data-b="Grimoor" data-i="Bücherregale, Kerzen und fliegende Bücher" data-z="../assets/img/funkenfuchs/welt-17.webp">{{bild:funkenfuchs/klein-17|}}<span>Zauberbibliothek</span></button>
+<button aria-pressed="false" data-c="#115578" data-b="Boxo" data-i="Bauklötze und eine Spielzeugeisenbahn" data-z="../assets/img/funkenfuchs/welt-18.webp">{{bild:funkenfuchs/klein-18|}}<span>Spielzeugland</span></button>
+<button aria-pressed="false" data-c="#1e2d42" data-b="Tempestor" data-i="Schwebende Inseln im Gewitter" data-z="../assets/img/funkenfuchs/welt-19.webp">{{bild:funkenfuchs/klein-19|}}<span>Sturmgipfel</span></button>
+<button aria-pressed="false" data-c="#784e11" data-b="Umbra" data-i="Goldener Palast unter einer Sonnenfinsternis" data-z="../assets/img/funkenfuchs/welt-20.webp">{{bild:funkenfuchs/klein-20|}}<span>Sonnenpalast</span></button>
+</div></div></section>
 <section class="zahlen">
 <div><h2>Am Ende wartet immer ein anderer</h2><p>Jede Welt hat ihren eigenen Endgegner mit eigenen Angriffen. Kreisen Sterne über seinem Kopf, ist er kurz erschöpft. Dann springst du ihm auf den Kopf.</p></div>
 {{zoom:funkenfuchs/boss-umbra|Endgegner Umbra im Sonnenpalast}}
 {{zoom:funkenfuchs/menu|Hauptmenü mit Levelkarten und Schwierigkeitsgraden}}
-<div><h2>Alle Level sind von Anfang an offen</h2><p>Wähle Leicht, Mittel oder Schwer. Auf Leicht hast du fünf Herzen und neun Leben, auf Schwer zwei Herzen, drei Leben und drei Minuten pro Level.</p><p>In jedem Level führt ein Erdloch in eine Schatzkammer voller Diamanten.</p></div>
+<div><h2>Alle Level sind von Anfang an offen</h2><p>Wähle Leicht, Mittel oder Schwer. Auf Leicht hast du fünf Herzen und neun Leben, auf Schwer zwei Herzen, drei Leben und drei Minuten pro Level.</p></div>
+<div><h2>Unter jeder Welt liegt ein Schatz</h2><p>In jedem Level führt ein Erdloch in eine Schatzkammer voller Diamanten.</p></div>
+{{zoom:funkenfuchs/treasure-chamber|Schatzkammer mit vielen bunten Diamanten}}
 </section>
-<section class="liste"><h2>Zwanzig Welten</h2>
-<ol><li><b>Smaragddschungel</b>Dornax<li><b>Kristallhöhle</b>Kristok<li><b>Sonnenruinen</b>Skarabos<li><b>Polarlichtgipfel</b>Frostor<li><b>Glutkrater</b>Magmor<li><b>Korallenriff</b>Tentako<li><b>Wolkenschloss</b>Nimbor<li><b>Bonbontal</b>Karamello<li><b>Spukwald</b>Pumpor<li><b>Sternenstation</b>Nox<li><b>Kirschblütengarten</b>Oniro<li><b>Herbstwald</b>Borkan<li><b>Pilztal</b>Fungor<li><b>Uhrwerkstadt</b>Tikkor<li><b>Piratenbucht</b>Krall<li><b>Neonstadt</b>Voltaro<li><b>Zauberbibliothek</b>Grimoor<li><b>Spielzeugland</b>Boxo<li><b>Sturmgipfel</b>Tempestor<li><b>Sonnenpalast</b>Umbra</ol></section>
 <section class="tasten"><h2>So steuerst du Fips</h2>
 <div><p><b>Laufen</b><br><kbd>A</kbd><kbd>D</kbd></p><p><b>Springen</b><br><kbd>Leertaste</kbd></p><p><b>Feuerball</b><br><kbd>F</kbd><kbd>X</kbd></p><p><b>Pause</b><br><kbd>P</kbd><kbd>Esc</kbd></p></div>
 <p style="margin-top:20px">Touch und Gamepad gehen auch. Die Tasten für Laufen, Springen und Feuerball kannst du selbst belegen. Das Spiel startet auf Englisch, Deutsch stellst du im Menü oder in der Pause ein.</p></section>
@@ -64,11 +86,21 @@ kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;paddin
 </main>
 {{fuss}}
 <script>
-welten.onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const k = [...welten.children];
-  k.forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('#held>img').forEach((x, i) => x.classList.toggle('an', i === k.indexOf(b)));
-  document.body.style.backgroundColor = b.dataset.c;
-};
+{
+  const k = [...streifen.children];
+  let i = 0;
+  const zeige = n => {
+    i = (n + k.length) % k.length;
+    const b = k[i];
+    k.forEach(x => x.setAttribute('aria-pressed', x === b));
+    gross.src = b.dataset.z; gross.alt = wn.textContent = b.textContent.trim();
+    wi.textContent = b.dataset.i; wb.textContent = b.dataset.b;
+    welten.style.setProperty('--wc', b.dataset.c);
+    // Nur die Leiste bewegen, nicht die ganze Seite
+    streifen.scrollTo({left: b.offsetLeft - streifen.offsetLeft - (streifen.clientWidth - b.offsetWidth) / 2, behavior: 'smooth'});
+  };
+  streifen.onclick = e => { const b = e.target.closest('button'); if (b) zeige(k.indexOf(b)); };
+  vor.onclick = () => zeige(i - 1);
+  nach.onclick = () => zeige(i + 1);
+}
 </script>
