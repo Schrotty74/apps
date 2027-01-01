@@ -3,7 +3,6 @@
  "Funkenfuchs": "=",
  "Du bist Fips, ein kleiner Fuchs mit türkisem Schal. Renn, spring und wirf Feuerbälle, bis zwanzig Welten wieder leuchten.": "You are Fips, a little fox with a turquoise scarf. Run, jump and throw fireballs until twenty worlds glow again.",
  "Korallenriff": "Coral Reef",
- "Kirschblütengarten": "Blossom Garden",
  "Neonstadt": "Neon City",
  "Am Ende wartet immer ein anderer": "There is a different boss every time",
  "Jede Welt hat ihren eigenen Endgegner mit eigenen Angriffen. Kreisen Sterne über seinem Kopf, ist er kurz erschöpft. Dann springst du ihm auf den Kopf.": "Each world has its own boss with its own attacks. When stars circle its head, it is worn out for a moment. That is when you jump on it.",
@@ -16,7 +15,6 @@
  "Smaragddschungel": "Emerald Jungle",
  "Kristallhöhle": "Crystal Cave",
  "Sonnenruinen": "Sun Ruins",
- "Polarlichtgipfel": "Aurora Peaks",
  "Glutkrater": "Ember Crater",
  "Wolkenschloss": "Cloud Castle",
  "Bonbontal": "Candy Valley",
@@ -26,7 +24,6 @@
  "Pilztal": "Mushroom Vale",
  "Uhrwerkstadt": "Clockwork City",
  "Piratenbucht": "Pirate Cove",
- "Zauberbibliothek": "Magic Library",
  "Spielzeugland": "Toyland",
  "Sturmgipfel": "Storm Peaks",
  "Sonnenpalast": "Sun Palace",
@@ -70,5 +67,9 @@
  "Nächste Welt": "Next world",
  "Welt auswählen": "Choose a world",
  "Unter jeder Welt liegt ein Schatz": "There is treasure beneath every world",
- "Schatzkammer mit vielen bunten Diamanten": "Treasure chamber with lots of colourful diamonds"
+ "Schatzkammer mit vielen bunten Diamanten": "Treasure chamber with lots of colourful diamonds",
+ "Smaragd­dschungel": "Emerald Jungle",
+ "Zauber­bibliothek": "Magic Library",
+ "Kirschblüten­garten": "Blossom Garden",
+ "Polarlicht­gipfel": "Aurora Peaks"
 }

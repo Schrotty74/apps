@@ -26,7 +26,7 @@ h1{font-size:clamp(66px,13.5vw,220px);line-height:.88;text-shadow:0 .045em 0 #2a
 .streifen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .streifen button{border:3px solid transparent;border-radius:12px;padding:0;overflow:hidden;background:#1a0c38;color:#fff;font:700 13px/1.1 "nunito"}
 .streifen img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.streifen span{display:block;padding:5px 3px 6px;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:10 6 5}
+.streifen span{display:block;padding:5px 3px 6px;overflow-wrap:anywhere;hyphens:manual}
 .streifen button[aria-pressed=true]{border-color:#ffb52e}
 @media(max-width:900px){.wahl{grid-template-columns:minmax(0,1fr)}.buehne{aspect-ratio:4/3}.streifen{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding:var(--g)}.streifen button{flex:0 0 132px;scroll-snap-align:start;font-size:15px}}
 @media(max-width:560px){.buehne{aspect-ratio:auto}.buehne img{aspect-ratio:4/3;height:auto}.buehne>div{position:static;background:none;padding:14px 14px 18px;align-items:center;min-height:118px}}
@@ -50,23 +50,23 @@ kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;paddin
 <section class="welten" id="welten" style="--wc:#106250"><h2>Zwanzig Welten</h2>
 <div class="wahl"><div class="buehne"><img id="gross" src="../assets/img/funkenfuchs/welt-01.webp" width="1600" height="900" alt="Smaragddschungel"><div><p aria-live="polite"><b id="wn">Smaragddschungel</b><span id="wi">Dschungel</span><br>Endgegner: <span id="wb">Dornax</span></p><button id="vor" aria-label="Vorige Welt"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="nach" aria-label="Nächste Welt"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
 <div class="streifen" id="streifen" role="group" aria-label="Welt auswählen">
-<button aria-pressed="true" data-c="#106250" data-b="Dornax" data-i="Dschungel" data-z="../assets/img/funkenfuchs/welt-01.webp">{{bild:funkenfuchs/klein-01|}}<span>Smaragddschungel</span></button>
+<button aria-pressed="true" data-c="#106250" data-b="Dornax" data-i="Dschungel" data-z="../assets/img/funkenfuchs/welt-01.webp">{{bild:funkenfuchs/klein-01|}}<span>Smaragd­dschungel</span></button>
 <button aria-pressed="false" data-c="#1b143c" data-b="Kristok" data-i="Höhle mit leuchtenden Kristallen" data-z="../assets/img/funkenfuchs/welt-02.webp">{{bild:funkenfuchs/klein-02|}}<span>Kristallhöhle</span></button>
 <button aria-pressed="false" data-c="#6f401a" data-b="Skarabos" data-i="Ruinen in der Wüste" data-z="../assets/img/funkenfuchs/welt-03.webp">{{bild:funkenfuchs/klein-03|}}<span>Sonnenruinen</span></button>
-<button aria-pressed="false" data-c="#142c5f" data-b="Frostor" data-i="Verschneite Berge unter Polarlichtern" data-z="../assets/img/funkenfuchs/welt-04.webp">{{bild:funkenfuchs/klein-04|}}<span>Polarlichtgipfel</span></button>
+<button aria-pressed="false" data-c="#142c5f" data-b="Frostor" data-i="Verschneite Berge unter Polarlichtern" data-z="../assets/img/funkenfuchs/welt-04.webp">{{bild:funkenfuchs/klein-04|}}<span>Polarlicht­gipfel</span></button>
 <button aria-pressed="false" data-c="#410f1d" data-b="Magmor" data-i="Vulkan mit Lava" data-z="../assets/img/funkenfuchs/welt-05.webp">{{bild:funkenfuchs/klein-05|}}<span>Glutkrater</span></button>
 <button aria-pressed="false" data-c="#115878" data-b="Tentako" data-i="Unter Wasser, hier schwimmt Fips" data-z="../assets/img/funkenfuchs/welt-06.webp">{{bild:funkenfuchs/klein-06|}}<span>Korallenriff</span></button>
 <button aria-pressed="false" data-c="#154375" data-b="Nimbor" data-i="Schloss über den Wolken" data-z="../assets/img/funkenfuchs/welt-07.webp">{{bild:funkenfuchs/klein-07|}}<span>Wolkenschloss</span></button>
 <button aria-pressed="false" data-c="#78113c" data-b="Karamello" data-i="Landschaft aus Süßigkeiten" data-z="../assets/img/funkenfuchs/welt-08.webp">{{bild:funkenfuchs/klein-08|}}<span>Bonbontal</span></button>
 <button aria-pressed="false" data-c="#2f1d45" data-b="Pumpor" data-i="Wald mit Geistern und Kürbissen" data-z="../assets/img/funkenfuchs/welt-09.webp">{{bild:funkenfuchs/klein-09|}}<span>Spukwald</span></button>
 <button aria-pressed="false" data-c="#0c0927" data-b="Nox" data-i="Raumstation mit geringer Schwerkraft" data-z="../assets/img/funkenfuchs/welt-10.webp">{{bild:funkenfuchs/klein-10|}}<span>Sternenstation</span></button>
-<button aria-pressed="false" data-c="#2a365f" data-b="Oniro" data-i="Kirschbäume, Pagoden und rote Tore" data-z="../assets/img/funkenfuchs/welt-11.webp">{{bild:funkenfuchs/klein-11|}}<span>Kirschblütengarten</span></button>
+<button aria-pressed="false" data-c="#2a365f" data-b="Oniro" data-i="Kirschbäume, Pagoden und rote Tore" data-z="../assets/img/funkenfuchs/welt-11.webp">{{bild:funkenfuchs/klein-11|}}<span>Kirschblüten­garten</span></button>
 <button aria-pressed="false" data-c="#6b3c1f" data-b="Borkan" data-i="Birken und fallendes Laub" data-z="../assets/img/funkenfuchs/welt-12.webp">{{bild:funkenfuchs/klein-12|}}<span>Herbstwald</span></button>
 <button aria-pressed="false" data-c="#1d2b5c" data-b="Fungor" data-i="Riesenpilze bei Nacht" data-z="../assets/img/funkenfuchs/welt-13.webp">{{bild:funkenfuchs/klein-13|}}<span>Pilztal</span></button>
 <button aria-pressed="false" data-c="#5d382d" data-b="Tikkor" data-i="Zahnräder, Dampf und Uhrtürme" data-z="../assets/img/funkenfuchs/welt-14.webp">{{bild:funkenfuchs/klein-14|}}<span>Uhrwerkstadt</span></button>
 <button aria-pressed="false" data-c="#1c566e" data-b="Krall" data-i="Strand mit Piratenschiffen" data-z="../assets/img/funkenfuchs/welt-15.webp">{{bild:funkenfuchs/klein-15|}}<span>Piratenbucht</span></button>
 <button aria-pressed="false" data-c="#12092f" data-b="Voltaro" data-i="Dächer im Regen, von Neonschildern beleuchtet" data-z="../assets/img/funkenfuchs/welt-16.webp">{{bild:funkenfuchs/klein-16|}}<span>Neonstadt</span></button>
-<button aria-pressed="false" data-c="#2e1933" data-b="Grimoor" data-i="Bücherregale, Kerzen und fliegende Bücher" data-z="../assets/img/funkenfuchs/welt-17.webp">{{bild:funkenfuchs/klein-17|}}<span>Zauberbibliothek</span></button>
+<button aria-pressed="false" data-c="#2e1933" data-b="Grimoor" data-i="Bücherregale, Kerzen und fliegende Bücher" data-z="../assets/img/funkenfuchs/welt-17.webp">{{bild:funkenfuchs/klein-17|}}<span>Zauber­bibliothek</span></button>
 <button aria-pressed="false" data-c="#115578" data-b="Boxo" data-i="Bauklötze und eine Spielzeugeisenbahn" data-z="../assets/img/funkenfuchs/welt-18.webp">{{bild:funkenfuchs/klein-18|}}<span>Spielzeugland</span></button>
 <button aria-pressed="false" data-c="#1e2d42" data-b="Tempestor" data-i="Schwebende Inseln im Gewitter" data-z="../assets/img/funkenfuchs/welt-19.webp">{{bild:funkenfuchs/klein-19|}}<span>Sturmgipfel</span></button>
 <button aria-pressed="false" data-c="#784e11" data-b="Umbra" data-i="Goldener Palast unter einer Sonnenfinsternis" data-z="../assets/img/funkenfuchs/welt-20.webp">{{bild:funkenfuchs/klein-20|}}<span>Sonnenpalast</span></button>
