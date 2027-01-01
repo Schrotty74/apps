@@ -1,66 +1,68 @@
-# Website von Schrotty74
+# Schrotty74 website
+
+[Deutsch](README.de.md)
 
 Online: <https://schrotty74.github.io/apps/>
 
-Eine Übersicht und 17 Projektseiten, jede mit eigenem Design, auf Deutsch und Englisch. Statisches HTML, ohne Framework, ohne Tracking und ohne fremde Server beim Laden.
+An overview and 17 project pages in English and German, each with its own design. It is static HTML with no framework and no tracking, and it loads nothing from third-party servers.
 
-## Wo was liegt
+## Where things are
 
-| Datei oder Ordner | Inhalt |
+| File or folder | Contents |
 |---|---|
-| `projekte.json` | Alle Projekte: Name, Kurztext, Farbe, Schrift, Bild, Voraussetzungen, Links |
-| `seiten/` | Eine Datei pro Projekt mit Gestaltung und Text, dazu `_start.html` für die Übersicht |
-| `sprachen/en/` | Die englischen Texte, eine Datei pro Seite. `_allgemein.json` gilt überall, `_links.json` tauscht Links aus |
-| `assets/img/` | Bilder, nach Projekt sortiert |
-| `assets/audio/` | Die Musik zum Anhören auf der Skybreak-Seite |
-| `assets/fonts/` | Schriften samt Lizenz, lokal gespeichert |
-| `assets/basis.css` | Was alle Seiten teilen: Navigation, Download-Teil, Fußzeile |
-| `build.py` | Baut daraus die fertige Website in `_site/` |
-| `versionen.json` | Zuletzt bekannte Versionen, falls GitHub nicht antwortet |
+| `projekte.json` | All projects: name, short text, colour, font, image, requirements, links |
+| `seiten/` | One file per project with its design and German text, plus `_start.html` for the overview |
+| `sprachen/en/` | The English texts, one file per page. `_allgemein.json` applies everywhere, `_links.json` swaps links |
+| `assets/img/` | Images, sorted by project |
+| `assets/audio/` | The music you can play on the Skybreak page |
+| `assets/fonts/` | Fonts with their licences, stored locally |
+| `assets/basis.css` | What all pages share: navigation, download section, footer |
+| `build.py` | Builds the finished website in `_site/` |
+| `versionen.json` | Last known versions, used if GitHub does not respond |
 
-## Was von selbst passiert
+## What happens by itself
 
-GitHub baut die Website nach jeder Änderung auf `main` und einmal am Morgen neu. Dabei holt es die neuesten Versionsnummern und Download-Links aus den Releases. Nach einem Release musst du hier nichts ändern.
+GitHub rebuilds the website after every change to `main` and once every morning. It reads the latest version numbers and download links from the releases, so you do not need to change anything here after a release.
 
-Gibt es in diesem Repository 60 Tage lang keine Änderung, schaltet GitHub den morgendlichen Lauf ab. Du schaltest ihn unter **Actions → Website veröffentlichen → Enable workflow** wieder ein.
+If this repository goes 60 days without a change, GitHub turns off the morning run. You can turn it back on under **Actions → Website veröffentlichen → Enable workflow**.
 
-## Häufige Änderungen
+## Common changes
 
-**Text auf einer Projektseite ändern:** Deutschen Satz in `seiten/` ändern. Danach in `sprachen/en/` den alten deutschen Satz links durch den neuen ersetzen und rechts das Englische anpassen. Ein `=` rechts heißt: in beiden Sprachen gleich.
+**Change text on a project page:** Edit the German sentence in `seiten/`. Then open the matching file in `sprachen/en/`, replace the old German sentence on the left with the new one and update the English on the right. A `=` on the right means the text is the same in both languages.
 
-**Kurztext in der Übersicht ändern:** `kurz` in `projekte.json` bearbeiten, Übersetzung in `sprachen/en/_allgemein.json`.
+**Change the short text in the overview:** Edit `kurz` in `projekte.json` and its translation in `sprachen/en/_allgemein.json`.
 
-**Bild austauschen:** Neue WebP-Datei unter demselben Namen in `assets/img/<projekt>/` ablegen. Ein englisches Bild kommt mit gleichem Namen in den Unterordner `en/` und wird dann automatisch verwendet.
+**Replace an image:** Save the new WebP file under the same name in `assets/img/<project>/`. An English version goes into the `en/` subfolder under the same name and is then used automatically.
 
-**Reihenfolge ändern:** Einträge in `projekte.json` umsortieren. Die Übersicht und „Nächstes Projekt“ folgen.
+**Change the order:** Move the entries in `projekte.json`. The overview and “Next project” follow.
 
-**Neues Projekt:** Eintrag in `projekte.json` anlegen, eine Datei in `seiten/` mit dem gleichen Namen wie `slug` erstellen und Bilder ablegen.
+**Add a project:** Add an entry to `projekte.json`, create a file in `seiten/` with the same name as its `slug`, and add the images and the English texts.
 
-## Zwei Sprachen
+## Two languages
 
-Deutsch liegt direkt unter der Adresse, Englisch unter `/en/`. Wer keinen deutschen Browser hat, landet beim ersten Besuch auf Englisch. Die Wahl über „DE / EN“ bleibt im Browser gespeichert.
+German is at the main address, English is under `/en/`. Visitors without a German browser are sent to English on their first visit. The choice made with “DE / EN” is stored in the browser.
 
-Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bisherige Website bleibt dann online, bis der Satz übersetzt ist. In Skripten markiert `T('…')` einen Text, der übersetzt wird.
+If a translation is missing, `build.py` stops and names the file and sentence. The current website stays online until the sentence is translated. In scripts, `T('…')` marks a text to translate.
 
-Die Adresse der Website steht in `projekte.json` unter `adresse`.
+The website address is stored in `projekte.json` under `adresse`.
 
-## Platzhalter in den Seiten
+## Placeholders in the pages
 
-| Platzhalter | Ergebnis |
+| Placeholder | Result |
 |---|---|
-| `{{navi}}`, `{{fuss}}` | Navigation und Fußzeile |
-| `{{knoepfe}}` | Download-Knöpfe mit aktuellen Links |
-| `{{download:Überschrift}}` | Download-Teil mit Version, Voraussetzungen und Lizenz |
-| `{{zoom:ordner/bild\|Beschreibung\|Unterschrift}}` | Bild, das sich groß öffnet |
-| `{{bild:ordner/bild\|Beschreibung}}` | Einfaches Bild |
+| `{{navi}}`, `{{fuss}}` | Navigation and footer |
+| `{{knoepfe}}` | Download buttons with current links |
+| `{{download:Heading}}` | Download section with version, requirements and licence |
+| `{{zoom:folder/image\|Description\|Caption}}` | Image that opens in full size |
+| `{{bild:folder/image\|Description}}` | Plain image |
 
-## Am eigenen Rechner ansehen
+## View it on your own computer
 
 ```sh
 python3 build.py
 open _site/index.html
 ```
 
-## Lizenz
+## Licence
 
-Der Code der Website steht unter der [GNU GPL v3](LICENSE). Die Schriften haben eigene Lizenzen, sie liegen in `assets/fonts/`. Bilder, Logos und Musik sind davon ausgenommen. Für sie gelten die Lizenzen der jeweiligen Projekte.
+The website code is licensed under the [GNU GPL v3](LICENSE). The fonts have their own licences in `assets/fonts/`. Images, logos and music are not covered by the GPL. The licences of the individual projects apply to them.
