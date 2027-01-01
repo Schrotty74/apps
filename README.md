@@ -48,6 +48,10 @@ If a translation is missing, `build.py` stops and names the file and sentence. T
 
 The website address is stored in `projekte.json` under `adresse`.
 
+## Light and dark
+
+The website follows the device setting. The icon at the top switches manually (`assets/modus.js`). Each page keeps its dark colours in the block `/* Dunkelmodus */` at the end of its style in `seiten/`. In `projekte.json`, `dunkel` and `dunkeltext` set the colours for the overview. If an image has a second version named `<name>-dunkel.webp`, it is used in dark mode.
+
 ## Placeholders in the pages
 
 | Placeholder | Result |

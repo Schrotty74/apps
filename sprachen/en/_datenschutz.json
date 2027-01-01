@@ -7,12 +7,10 @@
  "Mehr dazu in der": "Read more in the",
  "Datenschutzerklärung von GitHub": "GitHub Privacy Statement",
  "Was dein Browser speichert": "What your browser stores",
- "Wählst du oben „DE“ oder „EN“, merkt sich dein Browser diese Wahl unter dem Namen „sprache“. Sie bleibt auf deinem Gerät und wird nicht an mich übertragen. Du löschst sie, indem du die Websitedaten in deinem Browser löschst.": "If you choose “DE” or “EN” at the top, your browser remembers that choice under the name “sprache”. It stays on your device and is not sent to me. To delete it, clear the website data in your browser.",
- "Beim ersten Besuch liest die Website außerdem die Spracheinstellung deines Browsers, um Deutsch oder Englisch zu zeigen. Dieser Wert wird nicht gespeichert.": "On your first visit the website also reads your browser’s language setting to show German or English. That value is not stored.",
  "Was es hier nicht gibt": "What you will not find here",
  "Die Website setzt keine Cookies und verwendet weder Statistik noch Werbung. Konten, Formulare und Kommentare gibt es nicht. Auch ein Chatbot oder ein anderes KI-System ist nicht eingebaut. Schriften, Bilder und Musik liegen auf der Website selbst und werden nicht von anderen Anbietern geladen.": "The website sets no cookies and uses neither analytics nor advertising. It has no accounts, forms or comments, and no chatbot or other AI system is built in. Fonts, images and music are stored on the website itself and are not loaded from other providers.",
  "Links und Downloads": "Links and downloads",
- "Erst wenn du einen Link anklickst, verbindet sich dein Browser mit der anderen Seite, zum Beispiel mit GitHub, Discord oder iCloud. Dort gelten die Datenschutzregeln des jeweiligen Anbieters. Auch die Downloads kommen von GitHub.": "Your browser only connects to another site, such as GitHub, Discord or iCloud, when you click a link. That provider’s privacy rules apply there. Downloads also come from GitHub.",
+ "Erst wenn du einen Link anklickst, verbindet sich dein Browser mit der anderen Seite, zum Beispiel mit GitHub oder iCloud. Dort gelten die Datenschutzregeln des jeweiligen Anbieters. Auch die Downloads kommen von GitHub.": "Your browser only connects to another site, such as GitHub or iCloud, when you click a link. That provider’s privacy rules apply there. Downloads also come from GitHub.",
  "Die vorgestellten Apps und Spiele sind eigene Projekte. Was sie speichern, steht in der Dokumentation des jeweiligen Projekts.": "The apps and games presented here are separate projects. Each project’s documentation explains what it stores.",
  "Wenn du mir schreibst": "If you write to me",
  "Schreibst du mir eine E-Mail, verwende ich deine Angaben nur, um dir zu antworten.": "If you send me an email, I only use your details to reply.",
@@ -21,5 +19,7 @@
  "Du kannst dich auch bei einer Aufsichtsbehörde beschweren. In Österreich ist das die": "You can also complain to a supervisory authority. In Austria this is the",
  "Datenschutzbehörde": "Austrian Data Protection Authority",
  "Stand": "Last updated",
- ". Ändert sich an der Website etwas, das deine Daten betrifft, passe ich diesen Text an.": ". If something on the website changes that affects your data, I will update this text."
+ ". Ändert sich an der Website etwas, das deine Daten betrifft, passe ich diesen Text an.": ". If something on the website changes that affects your data, I will update this text.",
+ "Wählst du oben „DE“ oder „EN“, merkt sich dein Browser diese Wahl unter dem Namen „sprache“. Stellst du selbst auf Hell oder Dunkel um, speichert er das unter „modus“. Beides bleibt auf deinem Gerät und wird nicht an mich übertragen. Du löschst es, indem du die Websitedaten in deinem Browser löschst.": "If you choose “DE” or “EN” at the top, your browser remembers that choice under the name “sprache”. If you switch to light or dark yourself, it stores that under “modus”. Both stay on your device and are not sent to me. To delete them, clear the website data in your browser.",
+ "Ohne eigene Wahl richtet sich die Website nach der Sprache deines Browsers und nach der hellen oder dunklen Darstellung deines Geräts. Diese Werte werden nicht gespeichert.": "If you have not chosen anything, the website follows your browser’s language and your device’s light or dark setting. Those values are not stored."
 }

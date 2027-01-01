@@ -32,6 +32,15 @@ input::placeholder{color:#6f5fb0}
 .privat p{font-size:20px}.privat p+p{margin-top:14px}
 @media(max-width:860px){.bretter{grid-template-columns:repeat(3,minmax(0,1fr))}.karte{grid-template-columns:1fr;min-height:220px;align-content:start}}
 @media(max-width:620px){.held{grid-template-columns:1fr}.held img{width:58%;grid-row:1}.bilder div{grid-template-columns:1fr}.bretter button{font-size:14px;padding-top:26px}.bretter button span{min-height:78px}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#1f1070;--dlbg:#0f0630;--dlfg:#fff}
+.dl .btn{--ac:#ffd54a;--on:#24106f}
+body{background:linear-gradient(#2f1a96,#1a0d5c 1700px)}
+input,.karte{background:#3522a0;color:#fff}input::placeholder{color:#c9befc}
+.bretter button span::before{background:linear-gradient(#8d7ad9,#5a46b0)}
+.privat{background:#4d3a00;color:#ffe38a}
+}
 </style>
 {{navi}}
 <main>

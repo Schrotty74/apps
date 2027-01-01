@@ -33,6 +33,17 @@ h2{font-size:clamp(32px,4.9vw,76px);font-weight:820;letter-spacing:-.045em}
 .fkt li{break-inside:avoid;padding:16px 0;border-top:3px solid #0a2350}
 .fkt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
 @media(max-width:760px){.top>a:nth-of-type(n+2),.top .spr{background:#0a2350;border-radius:10px;padding:0 12px}.top{gap:6px 8px}.held{grid-template-columns:1fr;background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%) 0 0/100% 330px no-repeat,#1c4fc4}.held h1{padding-top:200px;grid-row:auto;background:none}.held h1{color:#0a2350;padding-bottom:0;margin-top:58px;margin-inline:calc(var(--g)*-1);padding:22px var(--g) 18px;background:#ffc53d;margin-top:188px}.held div{padding:0}.blick>div{grid-template-columns:1fr}.achse button{padding:0}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#6b4800;--fg:#ffe7b0;--dlbg:#060f22}
+.held{background:linear-gradient(90deg,#7a5200 50%,#0d2c78 50%)}
+.tag,.fkt{background:#0c1526;color:#e4ecff}
+.achse::before{background:#e4ecff}.achse .w::before{background:#5b8cff}
+.achse button[aria-pressed=true]::before{outline-color:#fff}
+.blick{background:#0d2c78}
+.fkt li{border-color:#e4ecff66}
+@media(max-width:760px){.held{background:linear-gradient(90deg,#7a5200 50%,#0d2c78 50%) 0 0/100% 330px no-repeat,#0d2c78}.held h1{color:#ffe7b0;background:#7a5200}}
+}
 </style>
 {{navi}}
 <main>

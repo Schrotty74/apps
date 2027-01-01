@@ -41,6 +41,15 @@ h2{font-size:clamp(36px,5.6vw,88px);font-weight:820;letter-spacing:-.05em;line-h
 .gut{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 56px}
 .gut h2{grid-column:1/-1}.gut h3{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.ablauf{grid-template-columns:1fr}.wolke{top:230px;right:30px}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#07122b;--fg:#dce9ff;--ac:#dce9ff;--on:#04173a;--dlbg:#020a1c}
+.himmel{--a:#0b3f8a;--b:#2a6bb0;color:#fff}
+.himmel.regen{--a:#1e2d40;--b:#46596d}.himmel.schnee{--a:#31455c;--b:#6f8499}
+.wahl button{background:#ffffff2e}
+.ablauf li{background:#11244a}.ablauf li+li::before{background:#2c4a80}
+.skala{background:#544000;color:#ffe9a3}
+}
 </style>
 <main>
 <section class="himmel" id="himmel"><i class="ball"></i><i class="wolke"></i><div class="fall" id="fall" aria-hidden="true"></div>{{navi}}
@@ -59,4 +68,6 @@ wahl.onclick = e => {
   himmel.className = 'himmel ' + b.dataset.w;
   for (const x of wahl.children) x.setAttribute('aria-pressed', x === b);
 };
+// Im Dunkelmodus beginnt die Seite mit der Nacht
+if (document.documentElement.dataset.modus === 'dunkel') wahl.lastElementChild.click();
 </script>

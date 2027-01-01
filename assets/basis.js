@@ -10,7 +10,7 @@
     e.preventDefault();
     const i = d.firstChild;
     const b = a.querySelector('img');
-    i.src = b.src;
+    i.src = b.currentSrc || b.src;
     i.alt = b.alt;
     d.showModal();
   });

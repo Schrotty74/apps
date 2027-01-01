@@ -22,6 +22,12 @@ h2{font-size:clamp(36px,5.8vw,92px);font-weight:830;font-stretch:75%;letter-spac
 .kurz{background:#fff;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 60px}
 .kurz p{font-size:20px}.kurz p+p{margin-top:14px}
 @media(max-width:820px){.held{grid-template-columns:1fr}.held img{justify-self:center;grid-row:2;width:78%}.werte dl{grid-template-columns:1fr 1fr}.tasten{grid-template-columns:1fr 1fr}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#06402b;--fg:#c9ffe6;--ac:#6ff0b4;--on:#06271b;--dlbg:#03150e}
+.tv{background:#041a12}
+.kurz{background:#0a231a}
+}
 </style>
 {{navi}}
 <main>

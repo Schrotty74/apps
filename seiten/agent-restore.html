@@ -26,6 +26,14 @@ h2{font-size:clamp(34px,5.4vw,84px);font-weight:640;letter-spacing:-.055em;line-
 .chats{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 56px}
 .chats h2{grid-column:1/-1}
 @media(max-width:820px){.held,.platte,.was>div{grid-template-columns:1fr}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#0b1b22;--fg:#d9f7fd;--ac:#48d7f1;--on:#10262f;--dlbg:#050e12}
+.vor{background:#17343f}.wer button:not([aria-pressed=true]){background:#28505f}
+.was{background:#0d5a6a}.was li{border-color:#d9f7fd66}
+.platte{background:#10262f}
+.platte svg>path{stroke:#d9f7fd}.platte svg>rect{fill:#d9f7fd}.platte svg>text:first-of-type{fill:#10262f}
+}
 </style>
 {{navi}}
 <main>

@@ -29,10 +29,18 @@ h2{font-size:clamp(34px,5.6vw,88px);font-weight:600;letter-spacing:-.055em;line-
 .klein{padding:20px var(--g);font-size:16px}
 @media(max-width:820px){.text>p:first-child{grid-column:1/-1}.fein{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.fein{grid-template-columns:1fr}.uhr time{bottom:auto;top:80px}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#1b1c1e;--fg:#fff;--ac:#fff;--on:#000}
+.uhr,.uhr h1,.uhr time,.top a,.top .spr{background:#0c0d0e}
+#sek{stroke:#ff2a3f}
+.zwei2{background:#9c0012}
+.balken span{background:#fff;color:#000}
+}
 </style>
 {{navi}}
 <main>
-<section class="uhr"><svg id="svg" aria-hidden="true"><g id="str"></g><g stroke="#000"><line id="std"/><line id="min"/></g><line id="sek"/></svg><h1>TaktAtlas</h1><time id="zt"></time></section>
+<section class="uhr"><svg id="svg" aria-hidden="true"><g id="str"></g><g stroke="currentColor"><line id="std"/><line id="min"/></g><line id="sek"/></svg><h1>TaktAtlas</h1><time id="zt"></time></section>
 <section class="text"><p>TaktAtlas stellt eine 3D-Uhr auf deinen Mac-Schreibtisch. Du drehst sie in alle Richtungen, bis du ihre Rückseite siehst.</p><p class="btns">{{knoepfe}}</p></section>
 <section class="zwei2"><h2>Zwei Zifferblätter</h2>{{zoom:taktatlas/original|Zifferblatt ohne Datum|Original}}{{zoom:taktatlas/date|Zifferblatt mit Wochentag und Datum auf drei Uhr|Mit Wochentag und Datum}}</section>
 <section class="sprung"><h2>58,5 Sekunden, dann Pause</h2><p>Im Schweizer Modus ist der Sekundenzeiger etwas zu schnell. Er erreicht die Zwölf nach 58,5 Sekunden und wartet dort 1,5 Sekunden. Dann springt der Minutenzeiger weiter. Die Uhr oben auf dieser Seite macht es genauso.</p><div class="balken"><span>läuft</span><i></i></div><div class="skala"><span>0</span><span>wartet ab 58,5</span></div></section>
@@ -50,7 +58,7 @@ h2{font-size:clamp(34px,5.6vw,88px);font-weight:600;letter-spacing:-.055em;line-
     str.innerHTML = '';
     for (let i = 0; i < 60; i++) {
       const w = i * Math.PI / 30, s = Math.abs(Math.sin(w)), k = Math.abs(Math.cos(w)), rand = Math.min(s ? X / s : 1e9, k ? Y / k : 1e9), gr = i % 5 === 0;
-      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', '#000');
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', 'currentColor');
       const in_ = gr ? Math.max(R * .74, rand * .74) : Math.max(R * .9, rand * .93);
       q(l, w, in_, rand + 40, gr ? R * .085 : R * .025); str.append(l);
     }

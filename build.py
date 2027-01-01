@@ -84,6 +84,9 @@ def sprachwahl(ziel):
             o.append(f'<b aria-current="true" aria-label="{name}">{k.upper()}</b>')
         else:
             o.append(f'<a href="{ziel}" lang="{k}" hreflang="{k}" aria-label="{name}" onclick="try{{localStorage.sprache=\'{k}\'}}catch{{}}">{k.upper()}</a>')
+    sonne = '<svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8L7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    mond = '<svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 9.4 3.5a7.2 7.2 0 0 0 11.1 11.1z"/></svg>'
+    o.append(f'<button type="button" onclick="modusWechsel()" aria-label="{T("Hell oder dunkel umschalten")}" title="{T("Hell oder dunkel")}">{sonne}{mond}</button>')
     return f'<div class="spr">{"".join(o)}</div>'
 
 
@@ -157,8 +160,12 @@ def bild(name, alt, klasse="", sofort=False):
     if not pfad.exists():
         sys.exit(f"Bild fehlt: {pfad}")
     masse = "" if datei.endswith("svg") else ' width="%d" height="%d"' % groesse(pfad)
-    return (f'<img src="../assets/img/{datei}" alt="{esc(alt)}"{masse}'
-            f'{" class=" + chr(34) + klasse + chr(34) if klasse else ""}{"" if sofort else " loading=" + chr(34) + "lazy" + chr(34)}>')
+    nacht = datei.rsplit(".", 1)[0] + "-dunkel.webp"  # eigenes Bild für den Dunkelmodus, wenn vorhanden
+    vor, nach = "", ""
+    if (W / "assets/img" / nacht).exists():
+        vor, nach = f'<picture><source srcset="../assets/img/{nacht}" media="(prefers-color-scheme:dark)" data-nur="dunkel">', "</picture>"
+    return (f'{vor}<img src="../assets/img/{datei}" alt="{esc(alt)}"{masse}'
+            f'{" class=" + chr(34) + klasse + chr(34) if klasse else ""}{"" if sofort else " loading=" + chr(34) + "lazy" + chr(34)}>{nach}')
 
 
 def zoom(name, alt, unterschrift=""):
@@ -174,7 +181,7 @@ def schriftregel(name, familie=None, datei=None):
             f"font-weight:{gewicht};{breite}font-display:swap}}")
 
 
-def kopf(titel, beschreibung, farbe, pfad, anders, extra=""):
+def kopf(titel, beschreibung, farbe, pfad, anders, extra="", dunkel="#0e0f11"):
     a = SEITE["adresse"]
     extra += "".join(f'<link rel="alternate" hreflang="{h}" href="{a}/{"en/" if h == "en" else ""}{pfad}">\n' for h in ("de", "en", "x-default"))
     if L.k == "de":  # Wer keinen deutschen Browser hat, landet auf Englisch. Die eigene Wahl geht vor.
@@ -182,7 +189,7 @@ def kopf(titel, beschreibung, farbe, pfad, anders, extra=""):
                   f"location.replace('{anders}'+location.hash)}}catch{{}}</script>\n")
     return (f'<!DOCTYPE html>\n<html lang="{L.k}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{esc(titel)}</title>\n'
-            f'<meta name="description" content="{esc(beschreibung)}">\n<meta name="theme-color" content="{farbe}">\n'
+            f'<meta name="description" content="{esc(beschreibung)}">\n<meta name="color-scheme" content="light dark">\n<meta name="theme-color" content="{farbe}" media="(prefers-color-scheme:light)" data-nur="hell">\n<meta name="theme-color" content="{dunkel}" media="(prefers-color-scheme:dark)" data-nur="dunkel">\n'
             f'<meta property="og:title" content="{esc(titel)}">\n<meta property="og:description" content="{esc(beschreibung)}">\n'
             f"{extra}")
 
@@ -237,10 +244,10 @@ def fuss(p=None, hoch="../"):
     n = ""
     if p:
         q = PROJEKTE[(PROJEKTE.index(p) + 1) % len(PROJEKTE)]
-        n = (f'<a class="next" href="../{q["slug"]}/index.html" style="--nb:{q["farbe"]};--nt:{q["text"]}">'
+        n = (f'<a class="next" href="../{q["slug"]}/index.html" style="--nb:{q["farbe"]};--nt:{q["text"]};--nbd:{q["dunkel"]};--ntd:{q["dunkeltext"]}">'
              f'<small>{T("Nächstes Projekt")}</small><b style="font-family:\'n-{q["slug"]}\',sans-serif;{q["namenstil"]}">{q["name"]}</b><span>{esc(T(q["kurz"]))}</span></a>')
     return (f'{n}<footer class="foot"><p>{T("Entwickelt von Schrotty74.")}</p><p>'
-            f'<a href="{GH}">GitHub</a><a href="{SEITE["discord"]}">Discord</a>'
+            f'<a href="{GH}">GitHub</a>'
             f'<a href="{hoch}impressum/index.html">{T("Impressum")}</a><a href="{hoch}datenschutz/index.html">{T("Datenschutz")}</a></p></footer>')
 
 
@@ -269,6 +276,15 @@ def fuelle(text, p, v):
 
 
 def abschluss(text, tief):
+    # Dunkle Farben in ein eigenes <style> legen, damit der Schalter sie an- und ausschalten kann
+    dunkel = ".next{background:var(--nbd);color:var(--ntd)}"
+    if "rechtliches.css" in text:
+        dunkel += ":root{--bg:#0e0f11;--fg:#f3f3f1}"
+    m = re.search(r"/\* Dunkelmodus \*/\n@media\(prefers-color-scheme:dark\)\{\n(.*?)\n\}\n(?=</style>)", text, re.S)
+    if m:
+        dunkel += "\n" + m[1]
+        text = text.replace(m[0], "")
+    text = text.replace("</head>", f'<style media="(prefers-color-scheme:dark)" data-nur="dunkel">{dunkel}</style>\n<script>\n{(W / "assets/modus.js").read_text("utf-8")}</script>\n</head>', 1)
     """Wählt Bilder der Sprache, wo es sie gibt, und setzt die Wege zu den gemeinsamen Dateien."""
     if L.k != "de":
         def b(m):
@@ -311,7 +327,7 @@ def baue_sprache(versionen):
         ic = next((f"{p['slug']}/icon.{e}" for e in ("webp", "svg") if (W / f"assets/img/{p['slug']}/icon.{e}").exists()), None)
         extra = f'<link rel="icon" href="../assets/img/{ic}">\n' if ic else '<link rel="icon" href="../assets/favicon.svg">\n'
         extra += f'<link rel="preload" href="../assets/fonts/{p["schrift"]}.woff2" as="font" type="font/woff2" crossorigin>\n'
-        doc = (kopf(T("# von Schrotty74").replace("#", p["name"]), T(p["kurz"]), p["farbe"], p["slug"] + "/", anderswo(p), extra)
+        doc = (kopf(T("# von Schrotty74").replace("#", p["name"]), T(p["kurz"]), p["farbe"], p["slug"] + "/", anderswo(p), extra, p["dunkel"])
                + f'<link rel="stylesheet" href="../assets/basis.css">\n<style>{schriften}</style>\n'
                + fuelle(stil, p, {}) + "</style>\n</head>\n<body>\n" + fuelle(rumpf.strip(), p, versionen.get(p["slug"], {}))
                + '\n<script src="../assets/basis.js" defer></script>\n</body>\n</html>\n')
@@ -328,7 +344,7 @@ def baue_sprache(versionen):
         b = (f'<i class="sprite" style="background-image:url(../assets/img/{p["bild"]}.webp)"></i>' if p.get("sprite")
              else bild(p["bild"], "", sofort=i < 3))
         zeilen.append(f'<li data-t="{" ".join(p["tags"])}"><a class="band{" gross" if p.get("gross") else " lang" if len(p["name"]) > 14 else ""}" href="{p["slug"]}/index.html" '
-                      f'style="--b:{p["farbe"]};--t:{p["text"]}"><span class="wort"><b style="font-family:\'n-{p["slug"]}\',sans-serif;{p["namenstil"]}">{p["name"]}</b>'
+                      f'style="--b:{p["farbe"]};--t:{p["text"]};--bd:{p["dunkel"]};--td:{p["dunkeltext"]}"><span class="wort"><b style="font-family:\'n-{p["slug"]}\',sans-serif;{p["namenstil"]}">{p["name"]}</b>'
                       f'<span>{esc(T(p["kurz"]))}</span><small>{T(p["art"])}{" " + ver if ver else ""}</small></span><span class="pic">{b}</span></a></li>')
     anders = "en/index.html" if L.k == "de" else "../index.html"
     for a, b in (("{{projekte}}", "\n".join(zeilen)), ("{{fuss}}", fuss(hoch="")), ("{{anzahl}}", str(len(PROJEKTE))), ("{{sprache}}", sprachwahl(anders))):

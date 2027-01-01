@@ -48,6 +48,10 @@ Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bish
 
 Die Adresse der Website steht in `projekte.json` unter `adresse`.
 
+## Hell und dunkel
+
+Die Website richtet sich nach der Einstellung am Gerät. Mit dem Symbol oben stellt man selbst um (`assets/modus.js`). Jede Seite hat ihre dunklen Farben im Block `/* Dunkelmodus */` am Ende ihres Stils in `seiten/`. In `projekte.json` bestimmen `dunkel` und `dunkeltext` die Farben für die Übersicht. Gibt es zu einem Bild eine zweite Fassung mit dem Namen `<name>-dunkel.webp`, erscheint sie im Dunkelmodus.
+
 ## Platzhalter in den Seiten
 
 | Platzhalter | Ergebnis |

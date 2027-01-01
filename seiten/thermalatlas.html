@@ -30,6 +30,12 @@ h2{font-size:clamp(40px,6.4vw,100px);font-weight:600;font-stretch:65%;letter-spa
 .mehr h2{grid-column:1/-1}
 .mehr h3{font-size:29px;font-weight:600;font-stretch:75%;margin-bottom:8px}
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div>img{margin:26px auto 0;width:min(78%,300px)}.werte li{grid-template-columns:1fr}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#7d1c10}
+.warm{background:hsl(var(--hue,8) 76% 25%)}
+.themen{background:#241a16;color:#f4efe9}
+}
 </style>
 <div class="warm" id="warm">
 {{navi}}

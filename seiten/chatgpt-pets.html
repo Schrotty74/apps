@@ -33,6 +33,15 @@ h1{font-size:clamp(58px,15vw,250px);font-weight:700;letter-spacing:-.05em;line-h
 .sz li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ff6fa5;font-size:32px;font-weight:700;margin-bottom:12px}
 @media(max-width:900px){.bogen{grid-template-columns:repeat(2,minmax(0,1fr))}.bogen .pet{zoom:.8}.sz ol{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.zug{zoom:.72}.strasse{margin-top:140px}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#2a1a4f;--fg:#ffe9a0;--ac:#ffcf24;--on:#2a1a4f;--dlbg:#120a26}
+h1{color:#ffcf24}
+.strasse{background:#1f6b3e;border-color:#120a26}
+.bogen li{background:color-mix(in srgb,var(--k) 42%,#1a1033);color:#fff}
+.bogen .frei,.sz{background:#1a1033;color:#ffe9a0}
+.sz li::before{color:#2a1a4f}
+}
 </style>
 {{navi}}
 <main>

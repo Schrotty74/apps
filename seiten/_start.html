@@ -49,6 +49,14 @@ li[hidden]{display:none}
 .ende{padding:clamp(40px,7vw,100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 64px}
 .ende h2{font-size:clamp(30px,4.4vw,64px);font-weight:800;font-stretch:110%;letter-spacing:-.03em}
 .ende p+p{margin-top:14px}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#0e0f11;--fg:#f3f3f1}
+.filter button{border-color:#f3f3f1;background:none}
+.filter button[aria-pressed=true]{background:#f3f3f1;color:#0e0f11}
+.band{background:var(--bd);color:var(--td)}
+.gross .pic::after{background:linear-gradient(transparent,color-mix(in srgb,var(--bd) 88%,#000))}
+}
 </style>
 <header>
 {{sprache}}
@@ -65,7 +73,7 @@ li[hidden]{display:none}
 </ul>
 <section class="ende">
 <h2>Was alle Projekte gemeinsam haben</h2>
-<div><p>Persönliche Daten bleiben auf deinem Gerät, soweit das technisch sinnvoll ist. Ein Konto oder eine Cloud brauchst du nur, wenn die Aufgabe es verlangt. Getrackt wirst du nicht.</p><p>Der Quellcode liegt auf GitHub. Dort kannst du nachlesen, was ein Programm tut, und Fehler melden. Fragen beantworte ich auch auf <a href="https://discord.gg/Zy93AaYFaj">Discord</a>.</p></div>
+<div><p>Persönliche Daten bleiben auf deinem Gerät, soweit das technisch sinnvoll ist. Ein Konto oder eine Cloud brauchst du nur, wenn die Aufgabe es verlangt. Getrackt wirst du nicht.</p><p>Der Quellcode liegt auf GitHub. Dort kannst du nachlesen, was ein Programm tut, und Fehler melden.</p></div>
 </section>
 </main>
 {{fuss}}

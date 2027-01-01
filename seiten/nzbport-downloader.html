@@ -28,6 +28,15 @@ h2{font-size:clamp(34px,5.6vw,88px);font-weight:900;letter-spacing:-.05em;line-h
 .mehr ul{columns:2 320px;column-gap:60px;margin-top:28px;font-size:19px}
 .mehr li{break-inside:avoid;padding:14px 0;border-top:1px solid #ffc89455}
 @media(max-width:760px){#gitter{grid-template-columns:repeat(20,1fr);gap:3px}.weg2 ol,.fenster>div{grid-template-columns:1fr}.weg2 li{min-height:150px}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#2a120a;--dlbg:#5a2c18;--dlfg:#ffdcb8}
+.dl .btn{--ac:#ffc894;--on:#3d1d12}
+.teile,.mehr{background:#190a05}
+.weg2{background:#5a2c18;color:#ffdcb8}
+.weg2 li{background:#703a20}.weg2 li:nth-child(2){background:#8a4516}.weg2 li:nth-child(3){background:#a5451b}
+.handy{background:#1c4d40}
+}
 </style>
 {{navi}}
 <main>

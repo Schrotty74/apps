@@ -33,6 +33,16 @@ h2{font-size:clamp(34px,5.8vw,92px);font-weight:900;letter-spacing:-.055em;line-
 .handy{background:#12c5e8;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 56px}
 .handy h2{grid-column:1/-1}.handy h3{font-size:25px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
 @media(max-width:760px){.held{grid-template-columns:1fr}.ring{grid-row:2;max-width:340px}.kann dl div{grid-template-columns:1fr}.fenster>div{grid-template-columns:2.2fr 1fr}.fenster .zoom{max-height:64vw}.fenster figure:first-child img{width:165%;max-width:none}}
+/* Dunkelmodus */
+@media(prefers-color-scheme:dark){
+:root{--bg:#34460a;--fg:#ecffb8;--ac:#c6f135;--on:#1b2604;--dlbg:#081428}
+.regler input::-webkit-slider-runnable-track{background:#ffffff33}
+.regler input::-moz-range-track{background:#ffffff33}
+.minus b{color:#ff9aab}
+.fenster{background:#0d3399}
+.kann{background:#141c05}.kann dl{border-color:#ecffb8}.kann dl div{border-color:#ecffb855}
+.handy{background:#07505f;color:#d6f8ff}
+}
 </style>
 {{navi}}
 <main>
