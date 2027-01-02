@@ -38,7 +38,6 @@ h1{font-size:clamp(40px,calc(13.3*var(--vb)),320px);font-weight:900;font-stretch
 .gross .wort{justify-content:flex-end;padding-bottom:clamp(20px,calc(3*var(--vb)),40px);padding-right:var(--g)}
 .gross .wort b{font-size:clamp(50px,calc(10.5*var(--vb)),176px)}
 .gross .pic::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--b) 88%,#000))}
-@media(min-width:1500px){.gross{height:430px}.gross[href*=funken] .pic img{scale:1;object-position:50% calc(150px - 38.48vw)}}
 li[hidden]{display:none}
 @media(max-width:620px){
  .gross[href*=funken] .pic img{scale:1.75;transform-origin:38% 100%}
@@ -50,6 +49,40 @@ li[hidden]{display:none}
 .ende{padding:clamp(40px,calc(7*var(--vb)),100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 64px}
 .ende h2{font-size:clamp(30px,calc(4.4*var(--vb)),64px);font-weight:800;font-stretch:110%;letter-spacing:-.03em}
 .ende p+p{margin-top:14px}
+/* Ab 820 px Breite: Kacheln statt Bänder, damit man viele Projekte auf einmal sieht */
+@media(min-width:820px){
+ :root{--g:28px}
+ header{grid-template-columns:auto 1fr;gap:10px 40px;align-items:end;padding:22px 28px 20px}
+ header .spr{grid-column:2;grid-row:1;margin:0;align-self:start}
+ h1{grid-column:1;grid-row:1;font-size:clamp(54px,5vw,84px);line-height:.95}
+ .intro{grid-column:1/-1;grid-template-columns:1fr auto}
+ .intro p{font-size:18px;max-width:none}
+ .filter button{min-height:40px;padding:0 15px;font-size:15px}
+ #liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;grid-auto-rows:clamp(236px,calc((100svh - 160px)/4),310px)}
+ #liste li:first-child,#liste li:has(.gross){grid-column:span 2}
+ .band,.gross{height:100%;grid-template-columns:minmax(0,1fr);padding:0}
+ .wort,.gross .wort{justify-content:flex-start;padding:20px 24px;gap:7px}
+ .wort b,.lang .wort b{font-size:clamp(30px,2.1vw,46px)}
+ .gross .wort{justify-content:flex-end}
+ .gross .wort b,li:first-child .wort b{font-size:clamp(38px,2.9vw,64px)}
+ .wort>span{font-size:16px;max-width:31ch}
+ .wort small{margin-top:auto;font-size:14px}
+ .gross .wort small{margin-top:0}
+ .band:not(.gross) .pic{position:absolute;right:0;bottom:0;width:46%;height:56%}
+ .band:not(.gross) .pic img{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+ li:first-child .band .pic{width:56%;height:80%}
+ .band[href*=thermal]:not(.gross) .pic img{width:72%;left:14%}
+ .band:is([href*=appatlas],[href*=tuner],[href*=uro],[href*=agent]):not(.gross) .pic img{width:auto;height:112%;left:auto;right:20px}
+ .band[href*=takt]:not(.gross) .pic img{width:auto;height:165%;left:auto;right:20px}
+ .band:is([href*=enigma],[href*=shortcuts]):not(.gross) .pic img{width:94%;object-fit:contain}
+ .band .sprite{right:34px;scale:.86}
+ .gross[href*=funken] .pic img{scale:1.5;transform-origin:0 66%;object-position:50% 78%}
+ .gross .pic::after{inset:30% 0 0}
+}
+@media(min-width:820px) and (max-width:1199px){#liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px) and (max-width:1499px){#liste li:last-child{grid-column:span 2}}
+@media(min-width:1500px){#liste{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:2100px){#liste{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#0e0f11;--fg:#f3f3f1}

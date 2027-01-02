@@ -33,6 +33,7 @@ h2{font-size:clamp(34px,calc(5.8*var(--vb)),92px);font-weight:900;letter-spacing
 .handy{background:#12c5e8;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 56px}
 .handy h2{grid-column:1/-1}.handy h3{font-size:25px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
 @media(max-width:760px){.held{grid-template-columns:1fr}.ring{grid-row:2;max-width:340px}.kann dl div{grid-template-columns:1fr}.fenster>div{grid-template-columns:2.2fr 1fr}.fenster .zoom{max-height:calc(64*var(--vb))}.fenster figure:first-child img{width:165%;max-width:none}}
+.fenster>p{max-width:calc(66ch + 2*var(--g))}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#34460a;--fg:#ecffb8;--ac:#c6f135;--on:#1b2604;--dlbg:#081428}
