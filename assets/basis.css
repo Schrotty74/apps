@@ -1,7 +1,8 @@
 /* Gemeinsame Grundlage. Farben und Schrift setzt jede Seite selbst über die Variablen. */
 /* Hell und dunkel: richtet sich nach dem Gerät. Der Schalter oben übersteuert das (assets/modus.js). Jede Seite hat ihre dunklen Farben am Ende ihres Stils. */
-/* --vb ersetzt vw: wächst ab 1000 px nicht mehr mit. --g hält den Inhalt auf höchstens 1240 px, --rand gilt für Flächen, die sonst bis an den Rand gehen. Die Übersicht hat eigene Maße in seiten/_start.html. */
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--ac:var(--fg);--on:var(--bg);--r:0;--vb:min(1vw,10px);--rand:max(0px,50vw - 620px);--g:max(5vw,18px,50vw - 620px);--dlbg:transparent;--dlfg:var(--fg)}
+/* --vb ersetzt vw: wächst ab 1000 px nicht mehr mit. --g hält den Inhalt auf höchstens 1560 px, --rand gilt für Flächen, die sonst bis an den Rand gehen. Die Übersicht hat eigene Maße in seiten/_start.html. */
+:root{color-scheme:light dark;--bg:#fff;--fg:#111;--ac:var(--fg);--on:var(--bg);--r:0;--vb:min(1vw,10px);--rand:0px;--g:max(5vw,18px,50vw - 780px);--dlbg:transparent;--dlfg:var(--fg)}
+@media(min-width:1300px){:root{--rand:var(--g)}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
 body{background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--font,sans-serif);overflow-x:clip}

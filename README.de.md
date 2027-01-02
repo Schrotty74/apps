@@ -64,7 +64,7 @@ Die Adresse der Website steht in `projekte.json` unter `adresse`.
 
 ## Breite Bildschirme
 
-Auf den Projektseiten ist der Inhalt höchstens 1240 Pixel breit und steht in der Mitte, nur einfarbige Flächen gehen bis an den Rand. Große Bilder und Animationen bleiben ebenfalls in der Mitte. Die Übersicht ist samt Kacheln höchstens 1380 Pixel breit. Unter 820 Pixel zeigt sie Bänder statt Kacheln. In den Stilen steht deshalb `calc(5*var(--vb))` statt `5vw`, sonst wachsen Schrift und Bilder auf großen Monitoren immer weiter. Abschnitte bekommen links und rechts `var(--g)` als Abstand. Beides steht in `assets/basis.css`. Hinter die Namen der CSS- und JS-Dateien setzt `build.py` einen Prüfwert, damit Browser nach einer Änderung nicht alte und neue Dateien mischen.
+Auf den Projektseiten ist der Inhalt höchstens 1560 Pixel breit und steht in der Mitte, nur einfarbige Flächen gehen bis an den Rand. Große Bilder und Animationen bleiben ebenfalls in der Mitte. Die Übersicht ist samt Kacheln höchstens 1640 Pixel breit. Unter 820 Pixel zeigt sie Bänder statt Kacheln. In den Stilen steht deshalb `calc(5*var(--vb))` statt `5vw`, sonst wachsen Schrift und Bilder auf großen Monitoren immer weiter. Abschnitte bekommen links und rechts `var(--g)` als Abstand. Beides steht in `assets/basis.css`. Hinter die Namen der CSS- und JS-Dateien setzt `build.py` einen Prüfwert, damit Browser nach einer Änderung nicht alte und neue Dateien mischen.
 
 ## Suchmaschinen
 
