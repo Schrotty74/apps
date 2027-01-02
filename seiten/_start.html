@@ -38,8 +38,7 @@ h1{font-size:clamp(40px,calc(13.3*var(--vb)),320px);font-weight:900;font-stretch
 .gross .wort{justify-content:flex-end;padding-bottom:clamp(20px,calc(3*var(--vb)),40px);padding-right:var(--g)}
 .gross .wort b{font-size:clamp(50px,calc(10.5*var(--vb)),176px)}
 .gross .pic::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--b) 88%,#000))}
-@media(min-width:1500px){.gross{height:500px}.gross[href*=funken] .pic img{scale:1;object-position:50% 90%}}
-@media(min-width:2500px){.gross[href*=funken] .pic img{object-position:50% 79%}}
+@media(min-width:1500px){.gross{height:430px}.gross[href*=funken] .pic img{scale:1;object-position:50% calc(150px - 38.48vw)}}
 li[hidden]{display:none}
 @media(max-width:620px){
  .gross[href*=funken] .pic img{scale:1.75;transform-origin:38% 100%}
