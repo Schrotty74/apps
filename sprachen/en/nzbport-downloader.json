@@ -28,13 +28,11 @@
  "Was noch dabei ist": "What else is included",
  "Unterbrochene Downloads laufen weiter. Beschädigte Teile holt die App noch einmal.": "Interrupted downloads pick up where they stopped. The app fetches damaged parts again.",
  "Ein überwachter Ordner nimmt neue NZB-Dateien von selbst auf.": "A watched folder picks up new NZB files by itself.",
- "Aus dem Verlauf lädst du einen Auftrag erneut.": "You can download a job again from the history.",
  "Die Reihenfolge der Suchdienste legst du fest.": "You decide the order of the search providers.",
  "Nachgestellter Download: fertig": "Simulated download: finished",
  "Nachgestellter Download: # %": "Simulated download: #%",
  ", # Teile werden neu geholt": ", fetching # parts again",
  "Fortsetzen": "Resume",
- "Der Mac bleibt wach, solange geladen wird. Der Bildschirm darf ausgehen.": "The Mac stays awake while downloading. The display may turn off.",
  "Beim ersten Start": "On first start",
  "Die Einführung kannst du überspringen und alles später in den Einstellungen eintragen.": "You can skip the introduction and enter everything later in the settings.",
  "Server eintragen": "Add a server",
@@ -89,5 +87,9 @@
  "Kann ich auch von unterwegs laden?": "Can I download while I am out?",
  "Die Weboberfläche ist für dein Heimnetz gedacht. Der Mac muss wach sein und die App laufen, das Fenster darf zu sein.": "The web interface is meant for your home network. The Mac has to be awake and the app running; the window may be closed.",
  "Was muss ich bei der Sicherung beachten?": "What should I know about backups?",
- "Die Sicherungsdatei kann deine Zugangsdaten im Klartext enthalten. Heb sie so auf, dass nur du drankommst.": "The backup file can contain your logins in plain text. Keep it where only you can get at it."
+ "Die Sicherungsdatei kann deine Zugangsdaten im Klartext enthalten. Heb sie so auf, dass nur du drankommst.": "The backup file can contain your logins in plain text. Keep it where only you can get at it.",
+ "Wach bleiben": "Stay awake",
+ "Solange geladen wird, schläft der Mac nicht ein. Der Bildschirm darf ausgehen.": "The Mac doesn’t go to sleep while downloading. The display may turn off.",
+ "Noch einmal laden": "Download again",
+ "Einen fertigen Auftrag startest du direkt aus dem Verlauf neu.": "Restart a finished job straight from the history."
 }
