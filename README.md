@@ -64,6 +64,8 @@ The website address is stored in `projekte.json` under `adresse`.
 
 ## Wide screens
 
+`assets/basis.css` has ready-made blocks for the longer sections: `.alles` (features in groups), `.schritte` (numbered steps), `.bilder2` (text next to an image) and `.fragen` (common questions). Each page sets their colours in its own style, including dark mode.
+
 On project pages the content is at most 1560 pixels wide and centered; only plain colored areas reach the edges. Large images and animations stay in the center as well. The overview, tiles included, is at most 1640 pixels wide. Below 820 pixels it shows bands instead of tiles. Styles therefore use `calc(5*var(--vb))` instead of `5vw`, because text and images would otherwise keep growing on large monitors. Sections use `var(--g)` as left and right padding. Both are defined in `assets/basis.css`. `build.py` adds a checksum to the names of CSS and JS files so that browsers never mix old and new files after a change.
 
 ## Search engines

@@ -73,5 +73,14 @@
  "Jede Ansicht und jeden Knopf erklärt das Handbuch:": "The manual explains every view and every button:",
  "Deutsch (PDF)": "German (PDF)",
  "Englisch (PDF)": "English (PDF)",
- "Mac-App mit Seitenleiste, Summen, Tagesverlauf und Auffälligkeiten": "Mac app with sidebar, totals, daily chart and flagged days"
+ "Mac-App mit Seitenleiste, Summen, Tagesverlauf und Auffälligkeiten": "Mac app with sidebar, totals, daily chart and flagged days",
+ "Häufige Fragen": "Common questions",
+ "Brauche ich die App Urinote?": "Do I need the Urinote app?",
+ "Nein. Du kannst alle Werte direkt in UroBilanz eintragen. Hast du schon ein Protokoll in Urinote, übernimmst du es als CSV-Datei.": "No. You can enter all values directly in UroBilanz. If you already have a log in Urinote, bring it in as a CSV file.",
+ "Wer bekommt meine Werte zu sehen?": "Who gets to see my values?",
+ "Niemand, solange du nichts weitergibst. UroBilanz lädt keine Gesundheitsdaten hoch.": "Nobody, unless you pass them on. UroBilanz doesn’t upload any health data.",
+ "Kann ich die Web-App am Handy benutzen?": "Can I use the web app on my phone?",
+ "Ja, sie läuft auch dort. Lange Tabellen und Diagramme sind am Computer aber bequemer.": "Yes, it runs there too. Long tables and charts are easier to use on a computer, though.",
+ "Was mache ich, wenn mir ein Wert komisch vorkommt?": "What should I do if a value looks odd?",
+ "Besprich ihn mit deiner Ärztin oder deinem Arzt. UroBilanz kann ihn nur anzeigen, nicht beurteilen.": "Talk to your doctor about it. UroBilanz can only show it, not judge it."
 }

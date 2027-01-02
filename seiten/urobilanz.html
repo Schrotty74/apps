@@ -51,10 +51,12 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 .fkt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
 @media(max-width:900px){.arzt,.mac{grid-template-columns:minmax(0,1fr)}.arzt figure{justify-self:start}}
 @media(max-width:760px){.top>a:nth-of-type(n+2),.top .spr{background:#0a2350;border-radius:10px;padding:0 12px}.top{gap:6px 8px}.held{grid-template-columns:1fr;background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%) 0 0/100% 330px no-repeat,#1c4fc4}.held h1{padding-top:200px;grid-row:auto;background:none}.held h1{color:#0a2350;padding-bottom:0;margin-top:58px;margin-inline:calc(var(--g)*-1);padding:22px var(--g) 18px;background:#ffc53d;margin-top:188px}.held div{padding:0}.blick>div{grid-template-columns:1fr}.achse button{padding:0}}
+.fragen{background:#fff}.fragen h2{font-size:clamp(32px,calc(4.9*var(--vb)),60px)}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand) 48px;--g:44px;border-radius:28px}.top>a:nth-of-type(n+2),.top .spr{color:inherit}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.fragen{background:#0c1526;color:#e4ecff}
 :root{--bg:#6b4800;--fg:#ffe7b0;--dlbg:#060f22}
 .held{background:linear-gradient(90deg,#7a5200 50%,#0d2c78 50%)}
 .tag,.fkt,.regeln{background:#0c1526;color:#e4ecff}
@@ -75,6 +77,11 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 <section class="arzt"><div><h2>Der Bericht für den Arzttermin</h2><p>Du wählst den Zeitraum. Darin steht:</p><ul><li>wie viele Tage ausgewertet wurden und wie viele davon niedrig waren</li><li>Urin und Wasser gesamt, dazu der Durchschnitt pro Tag</li><li>jeder Tag als Balken und als Tabelle</li><li>auf Wunsch alle einzelnen Werte und deine Hinweise</li><li>die Regeln, nach denen gerechnet wurde</li></ul><p>UroBilanz protokolliert und rechnet. Es stellt keine Diagnose und gibt keine medizinischen Empfehlungen.</p></div>{{zoom:urobilanz/bericht|Arztbericht mit Zusammenfassung, Balken für sieben Tage und Tagestabelle|Echter Bericht aus der Web-App, mit Demo-Daten}}</section>
 <section class="fkt"><h2>Was noch geht</h2><ul><li><b>Ergänzen</b>Kommt eine neue Datei aus Urinote dazu, übernimmt UroBilanz nur die Einträge, die noch fehlen.</li><li><b>Korrigieren</b>Einzelne Einträge ändern oder löschen, bei Bedarf einen ganzen Tag.</li><li><b>Suchen und filtern</b>In der Tagesansicht nach Menge, Uhrzeit oder Hinweis suchen.</li><li><b>Dranbleiben</b>Die App zählt, wie viele Tage in Folge du etwas eingetragen hast.</li><li><b>Trends</b>Kleine Kurven in der Wochen- und Monatsliste zeigen, wohin es geht.</li><li><b>Sichern</b>Komplettes Backup als CSV, dazu Tagesdaten als CSV oder alle Einträge als JSON.</li><li><b>Aussehen</b>Acht Farbschemas, eigene kannst du importieren. Die App spricht Deutsch und Englisch.</li><li><b>Installieren</b>Der Browser richtet die Web-App auf Wunsch wie ein Programm ein. Danach startet sie auch offline.</li><li><b>Bei dir</b>Kein Konto, keine Cloud. Deine Werte bleiben auf deinem Gerät.</li><li><b>Daten merken</b>Schalte „Daten beim nächsten Start merken“ ein, sonst sind die Werte nach dem Schließen weg. Mach trotzdem ab und zu ein Backup.</li></ul></section>
 <section class="mac"><div><h2>Auch als Mac-App</h2><p>Die Mac-App kann im Kern dasselbe und sichert den Arztbericht direkt als PDF. Sie funktioniert, neue Funktionen bekommt aber nur noch die Web-App.</p><p><a href="https://github.com/Schrotty74/UroBilanz/releases/latest">Mac-App laden</a></p><p>Jede Ansicht und jeden Knopf erklärt das Handbuch:</p><p><a href="https://github.com/Schrotty74/UroBilanz/blob/main/docs/output/pdf/UroBilanz-Handbuch-DE.pdf">Deutsch (PDF)</a><a href="https://github.com/Schrotty74/UroBilanz/blob/main/docs/output/pdf/UroBilanz-User-Manual-EN.pdf">Englisch (PDF)</a></p></div>{{zoom:urobilanz/swift-dashboard|Mac-App mit Seitenleiste, Summen, Tagesverlauf und Auffälligkeiten}}</section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Brauche ich die App Urinote?</summary><p>Nein. Du kannst alle Werte direkt in UroBilanz eintragen. Hast du schon ein Protokoll in Urinote, übernimmst du es als CSV-Datei.</p></details>
+<details><summary>Wer bekommt meine Werte zu sehen?</summary><p>Niemand, solange du nichts weitergibst. UroBilanz lädt keine Gesundheitsdaten hoch.</p></details>
+<details><summary>Kann ich die Web-App am Handy benutzen?</summary><p>Ja, sie läuft auch dort. Lange Tabellen und Diagramme sind am Computer aber bequemer.</p></details>
+<details><summary>Was mache ich, wenn mir ein Wert komisch vorkommt?</summary><p>Besprich ihn mit deiner Ärztin oder deinem Arzt. UroBilanz kann ihn nur anzeigen, nicht beurteilen.</p></details>
+</section>
 {{download:UroBilanz nutzen}}
 </main>
 {{fuss}}
