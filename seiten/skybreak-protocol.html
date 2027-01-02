@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,calc(5.2*var(--vb)),84px);font-weight:750;letter-spacing
 .tast dt{font-weight:750;color:#27e5ff}
 @media(max-width:760px){.spiel{grid-template-columns:1fr}.turm a span{display:none}.turm li{align-items:flex-end}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
-@media(min-width:1300px){.held{margin:0 var(--rand);--g:44px;border-radius:28px}.turm{margin:0 var(--rand);--g:28px;border-radius:22px;overflow:clip}.held{min-height:580px;padding-top:60px}.held>img{object-position:50% 42%}}
+@media(min-width:1300px){.held{margin:0 var(--rand);--g:0px}.turm{margin:0 var(--rand);--g:28px;border-radius:22px;overflow:clip}.held{min-height:580px;padding-top:60px}.held>img{object-position:50% 42%;left:-60px;width:calc(100% + 120px);max-width:none;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 16%);mask-composite:intersect}.held{overflow:visible}.held::after{inset:0 -60px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--dlbg:#8a0f45}
