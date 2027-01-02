@@ -9,7 +9,6 @@
  "Was ins Backup kommt": "What goes into the backup",
  "Skills und Plugins": "Skills and plugins",
  "Einstellungen und Anweisungen": "Settings and instructions",
- "Hooks": "=",
  "Konfiguration von Desktop und Code": "Desktop and Code configuration",
  "Skills, Agents, Commands, Plugins": "=",
  "Projekt-Memory und geplante Aufgaben": "Project memory and scheduled tasks",
@@ -87,5 +86,6 @@
  "Ist der Umzug auf einen neuen Mac getestet?": "Has moving to a new Mac been tested?",
  "Sichern und Zurückholen sind für alle drei Anbieter getestet. Ein kompletter Umzug auf einen frisch eingerichteten Mac steht noch aus.": "Saving and restoring have been tested for all three providers. A complete move to a freshly set-up Mac has not been tested yet.",
  "Was brauche ich dafür?": "What do I need?",
- "Einen Mac mit Apple Silicon, macOS 14 und für die Skripte Python 3.10 oder neuer.": "A Mac with Apple Silicon, macOS 14 and, for the scripts, Python 3.10 or later."
+ "Einen Mac mit Apple Silicon, macOS 14 und für die Skripte Python 3.10 oder neuer.": "A Mac with Apple Silicon, macOS 14 and, for the scripts, Python 3.10 or later.",
+ "Hooks und geplante Aufgaben": "Hooks and scheduled tasks"
 }

@@ -51,7 +51,6 @@
  "Smart Collections": "Smart collections",
  "Sammlungen, die sich nach Typ, Größe, Datum, Tag oder Ort selbst füllen.": "Collections that fill themselves by type, size, date, tag or location.",
  "Liste oder Tabelle": "List or table",
- "Mit drei Zeilenhöhen und Spalten, die du umsortierst.": "With three row heights and columns you can rearrange.",
  "Laufwerk nicht da?": "Drive not connected?",
  "Der Ort bleibt gespeichert und kommt wieder, sobald du die Platte ansteckst und FileAtlas neu startest.": "The location stays saved and returns once you plug the drive in and restart FileAtlas.",
  "Vergleichen": "Comparing",
@@ -89,5 +88,16 @@
  "Namen, Pfade, Größen und Datumsangaben aus gespeicherten Scans. Dateiinhalte nicht. Nutzt du eine KI in der Cloud, bekommt ihr Anbieter diese Angaben.": "Names, paths, sizes and dates from saved scans. Not the contents of files. If you use a cloud AI, its provider receives this information.",
  "Was kann ich die KI fragen?": "What can I ask the AI?",
  "Zum Beispiel „Zeig mir die größten doppelten Dateien in Downloads“ oder „Was hat sich in Dokumente seit dem vorigen Scan geändert?“": "For example “Show me the largest duplicate files in Downloads” or “What has changed in Documents since the previous scan?”",
- "Tipp „&gt; 10 MB“ oder „&lt; 500 KB“ ins Suchfeld.": "Type “&gt; 10 MB” or “&lt; 500 KB” into the search field."
+ "Tipp „&gt; 10 MB“ oder „&lt; 500 KB“ ins Suchfeld.": "Type “&gt; 10 MB” or “&lt; 500 KB” into the search field.",
+ "Mit drei Zeilenhöhen und Spalten, die du umsortierst. Ein Klick auf Name, Typ, Größe oder Geändert sortiert die Dateien.": "With three row heights and columns you can rearrange. Click Name, Kind, Size or Modified to sort the files.",
+ "Von selbst neu scannen": "Rescan automatically",
+ "Auf Wunsch liest FileAtlas einen Ordner neu ein, sobald sich darin etwas ändert.": "If you like, FileAtlas scans a folder again as soon as something in it changes.",
+ "iCloud bleibt in iCloud": "iCloud files stay in iCloud",
+ "Dateien, die nur dort liegen, lädt die Suche nach Duplikaten nicht herunter. Verglichen werden sie erst, wenn sie auf dem Mac sind.": "The duplicate search does not download files that are only there. It compares them once they are on your Mac.",
+ "Von der Beta zur fertigen Version": "From the beta to the final version",
+ "Einstellungen, Filtersets, Orte und Scans kopiert FileAtlas in beide Richtungen.": "FileAtlas copies settings, filter sets, locations and scans in both directions.",
+ "Hilfe von ChatGPT, Gemini oder Claude": "Help from ChatGPT, Gemini or Claude",
+ "Das Funkelsymbol oben links kopiert eine fertige Frage mit Link zum Handbuch. Daten von deinem Mac stehen nicht darin.": "The sparkles symbol at the top left copies a prepared question with a link to the manual. It contains no data from your Mac.",
+ "Warum öffnet Keka mein älteres Backup mit Passwort nicht?": "Why won’t Keka open my older backup with a password?",
+ "Das betrifft Archive aus Version 1.12.0 Beta 1 und älter, auch aus 1.11.0. Deine Daten sind noch darin, also lösch sie nicht. Leg mit der aktuellen Version ein neues Backup an, das lässt sich in Keka entpacken.": "This affects archives made with version 1.12.0 Beta 1 or earlier, including 1.11.0. Your data is still in them, so don’t delete them. Make a new backup with the current version, which Keka can unpack."
 }

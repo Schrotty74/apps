@@ -117,7 +117,6 @@
  "Wechselst du die App oder den Tab, hält das Spiel an.": "Switch to another app or tab and the game stops.",
  "Grafik": "Graphics",
  "Vier Stufen": "Four levels",
- "Von Niedrig für ältere Geräte bis Ultra mit Lichtstrahlen, Wasserwellen und Sternschnuppen.": "From Low for older devices to Ultra with light rays, water waves and shooting stars.",
  "Stellt sich selbst ein": "Adjusts itself",
  "Wird es ruckelig, schaltet das Spiel eine Stufe zurück.": "If it stutters, the game goes down one level.",
  "Benchmark": "=",
@@ -137,5 +136,10 @@
  "Woher kommen Bilder und Musik?": "Where do pictures and music come from?",
  "Aus dem Programm selbst. Figuren, Landschaften und Töne zeichnet und spielt der Code.": "From the program itself. The code draws the characters and landscapes and plays the sounds.",
  "Gibt es eine Anleitung?": "Is there a guide?",
- "Ja, zehn Seiten als PDF mit jedem Gegenstand und jedem Gegner. Sie liegt auch der Offline-Version bei.": "Yes, ten pages as a PDF with every item and every enemy. It is also included in the offline version."
+ "Ja, zehn Seiten als PDF mit jedem Gegenstand und jedem Gegner. Sie liegt auch der Offline-Version bei.": "Yes, ten pages as a PDF with every item and every enemy. It is also included in the offline version.",
+ "Immer in Bewegung": "Always moving",
+ "Bäume wiegen sich im Wind, Zahnräder drehen sich, und durchs Spielzeugland fährt ein Zug.": "Trees sway in the wind, gears turn, and a train runs through Toyland.",
+ "Kein Level wie das andere": "No two levels alike",
+ "Kisten, Bonusblöcke und die Arenen der Endgegner stehen überall anders.": "Crates, bonus blocks and boss arenas are laid out differently in each one.",
+ "Von Niedrig für ältere Geräte bis Ultra mit Lichtstrahlen und Wasserwellen. Tiere und Sternschnuppen siehst du ab Mittel.": "From Low for older devices to Ultra with light rays and water waves. Animals and shooting stars appear from Medium up."
 }
