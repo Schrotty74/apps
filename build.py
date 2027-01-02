@@ -6,7 +6,7 @@
 
 Braucht nur Python 3, keine weiteren Pakete.
 """
-import html, json, os, re, shutil, struct, sys, urllib.request
+import hashlib, html, json, os, re, shutil, struct, sys, urllib.request
 from pathlib import Path
 
 import suche
@@ -296,6 +296,8 @@ def abschluss(text, tief):
             text = text.replace("../assets/", "../../assets/")
     elif not tief:
         text = text.replace("../assets/", "assets/")
+    # Prüfwert hinter dem Dateinamen: Nach einer Änderung laden Browser die Datei sofort neu, statt alte und neue Teile zu mischen.
+    text = re.sub(r'(assets/([\w-]+\.(?:css|js)))"', lambda m: f'{m[1]}?{hashlib.sha256((W / "assets" / m[2]).read_bytes()).hexdigest()[:8]}"', text)
     return text
 
 
