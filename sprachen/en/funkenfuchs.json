@@ -10,7 +10,6 @@
  "Hauptmenü mit Levelkarten und Schwierigkeitsgraden": "Main menu with level cards and difficulty settings",
  "Alle Level sind von Anfang an offen": "All levels are open from the start",
  "Wähle Leicht, Mittel oder Schwer. Auf Leicht hast du fünf Herzen und neun Leben, auf Schwer zwei Herzen, drei Leben und drei Minuten pro Level.": "Choose Easy, Medium or Hard. Easy gives you five hearts and nine lives. Hard gives you two hearts, three lives and three minutes per level.",
- "In jedem Level führt ein Erdloch in eine Schatzkammer voller Diamanten.": "Every level has a burrow that leads to a treasure chamber full of diamonds.",
  "Zwanzig Welten": "Twenty worlds",
  "Smaragddschungel": "Emerald Jungle",
  "Kristallhöhle": "Crystal Cave",
@@ -141,5 +140,14 @@
  "Bäume wiegen sich im Wind, Zahnräder drehen sich, und durchs Spielzeugland fährt ein Zug.": "Trees sway in the wind, gears turn, and a train runs through Toyland.",
  "Kein Level wie das andere": "No two levels alike",
  "Kisten, Bonusblöcke und die Arenen der Endgegner stehen überall anders.": "Crates, bonus blocks and boss arenas are laid out differently in each one.",
- "Von Niedrig für ältere Geräte bis Ultra mit Lichtstrahlen und Wasserwellen. Tiere und Sternschnuppen siehst du ab Mittel.": "From Low for older devices to Ultra with light rays and water waves. Animals and shooting stars appear from Medium up."
+ "Von Niedrig für ältere Geräte bis Ultra mit Lichtstrahlen und Wasserwellen. Tiere und Sternschnuppen siehst du ab Mittel.": "From Low for older devices to Ultra with light rays and water waves. Animals and shooting stars appear from Medium up.",
+ "In jedem Level führt ein Erdloch in eine Schatzkammer voller Diamanten. Jede ist anders aufgebaut und passt zu ihrer Welt.": "Every level has a burrow that leads to a treasure chamber full of diamonds. Each has its own layout and matches its world.",
+ "Schatzkammer: Bonbontal": "Treasure chamber: Candy Valley",
+ "Schatzkammer: Zauberbibliothek": "Treasure chamber: Magic Library",
+ "Zauberbibliothek": "Magic Library",
+ "Schatzkammer: Piratenbucht": "Treasure chamber: Pirate Cove",
+ "Schatzkammer: Uhrwerkstadt": "Treasure chamber: Clockwork City",
+ "Schatzkammer: Korallenriff": "Treasure chamber: Coral Reef",
+ "Schatzkammer: Neonstadt": "Treasure chamber: Neon City",
+ "Sechs von zwanzig Schatzkammern": "Six of the twenty treasure chambers"
 }
