@@ -30,10 +30,12 @@ h2{font-size:clamp(40px,calc(6.4*var(--vb)),100px);font-weight:600;font-stretch:
 .mehr h2{grid-column:1/-1}
 .mehr h3{font-size:29px;font-weight:600;font-stretch:75%;margin-bottom:8px}
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div>img{margin:26px auto 0;width:min(78%,300px)}.werte li{grid-template-columns:1fr}}
+.alles{background:#f4efe9;color:#1d1411}.bilder2{background:#14100f}.fragen{background:#14100f}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.reihe{margin-inline:var(--g);padding-inline:0;scroll-padding-left:0;gap:20px}.reihe figure{flex:0 0 calc((100% - 80px)/5)}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#241a16;color:#f4efe9}
 :root{--bg:#7d1c10}
 .warm{background:hsl(var(--hue,8) 76% 25%)}
 .themen{background:#241a16;color:#f4efe9}
@@ -57,13 +59,27 @@ h2{font-size:clamp(40px,calc(6.4*var(--vb)),100px);font-weight:600;font-stretch:
 <li style="--lang:35"><b>Lüfter, Last, RAM</b><i></i><span>Im Systemkontext, getrennt von den Temperaturen</span></li>
 </ul>
 <p style="margin-top:24px">Fehlt ein Messwert, steht das dort. ThermalAtlas schätzt nichts und verändert keine Lüfter oder Systemeinstellungen. Die Balken oben sind Beispiele.</p></section>
+<section class="bilder2"><div><h2>Oben in der Menüleiste</h2><p>Die Farben trennen CPU, GPU und SSDs. Der Rahmen bleibt grün, wird kurz vor deiner Schwelle gelb und darüber rot.</p><p>Wem das zu viel ist, der lässt nur das Symbol stehen.</p></div><div>{{zoom:thermalatlas/menueleiste|Fünf Temperaturen mit Symbolen in der Menüleiste, grün umrahmt}}{{zoom:thermalatlas/kontext|Systemkontext mit CPU-Last, zwei Lüftern, Arbeitsspeicher und Stromquelle|Last, Lüfter, Speicher und Strom stehen eigens darunter}}</div></section>
 <section class="themen"><h2>Fünf Ansichten</h2><p>Adaptiv folgt macOS in Hell und Dunkel. Liquid Glass, Aurora und Ember bringen eigene Farben mit.</p>
 <div class="reihe" tabindex="0" aria-label="Themes, seitlich scrollen">{{zoom:thermalatlas/classic-light|Theme Adaptiv in Hell|Adaptiv, hell}}{{zoom:thermalatlas/liquid-glass|Theme Liquid Glass|Liquid Glass}}{{zoom:thermalatlas/aurora|Theme Aurora|Aurora}}{{zoom:thermalatlas/ember|Theme Ember|Ember}}{{zoom:thermalatlas/classic|Theme Adaptiv in Dunkel|Adaptiv, dunkel}}</div></section>
+<section class="bilder2 links"><div><h2>Wann war es heiß?</h2><p>Klick auf eine Temperatur, und ihr Verlauf klappt auf. Zieh über die Kurve, um Uhrzeit und Wert einer bestimmten Minute abzulesen.</p><p>Das geht auch mit den Pfeiltasten. Jeder Lüfter hat ebenfalls seinen Verlauf.</p></div><div>{{zoom:thermalatlas/verlauf|Temperaturverlauf der GPU über eine Stunde mit ausgewähltem Messpunkt|GPU-Verlauf mit Beispieldaten}}</div></section>
 <section class="mehr"><h2>Auch praktisch</h2>
 <div><h3>24 Stunden Verlauf</h3><p>Temperaturen und Lüfter über 1, 3, 6, 12 oder 24 Stunden, mit Minimum, Maximum und Durchschnitt. Export als CSV.</p></div>
 <div><h3>Warnung, wenn es heiß wird</h3><p>Für CPU, GPU, interne und externe SSDs stellst du eigene Schwellen ein.</p></div>
 <div><h3>Klein, wenn du willst</h3><p>Es gibt eine kompakte Ansicht und eine Mini-Anzeige, die du frei verschieben kannst.</p></div>
 <div><h3>Ohne Sonderrechte</h3><p>Die App liest nur, was macOS bereitstellt. Ein Administratorpasswort braucht sie nicht, Telemetrie gibt es keine.</p></div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Temperaturen</h3><ul><li><b>Echte Sensoren</b>CPU, GPU, interne SSD und jede eingebundene externe SSD. Fehlt ein Wert, steht „Nicht verfügbar“ da.</li><li><b>Hotspot</b>In den Sensor-Details siehst du die heißeste Stelle von CPU und GPU und wie viele Sensoren mitzählen.</li><li><b>Takt nach Wunsch</b>Neue Werte alle 1, 2, 3 oder 4 Sekunden.</li><li><b>Nur was du brauchst</b>CPU, GPU, interne und externe SSDs blendest du einzeln ein oder aus.</li></ul></div>
+<div><h3>Laufwerke</h3><ul><li><b>SMART-Status</b>Steht direkt bei der SSD, zusammen mit der verbleibenden Gesundheit in Prozent.</li><li><b>Anstecken und abziehen</b>Externe SSDs erscheinen und verschwinden von selbst. Disk-Images zählen nicht dazu.</li></ul></div>
+<div><h3>Last und Strom</h3><ul><li><b>Auslastung</b>CPU, GPU und belegter Arbeitsspeicher.</li><li><b>Lüfter</b>Drehzahl jedes lesbaren Lüfters.</li><li><b>Leistung in Watt</b>CPU, GPU und Neural Engine, derzeit unter macOS 27 auf getesteter M5-Max-Hardware.</li><li><b>Strom</b>Netzteil oder Akku und ob der Energiesparmodus läuft.</li></ul></div>
+<div><h3>Warnen und festhalten</h3><ul><li><b>Keine Fehlalarme</b>Die Mitteilung kommt erst, wenn es mindestens 60 Sekunden zu heiß war.</li><li><b>Export</b>Messwerte kopieren, einen Diagnosebericht erstellen oder den Verlauf als CSV sichern.</li></ul></div>
+<div><h3>Bedienung</h3><ul><li><b>Immer vorn</b>Die Mini-Anzeige bleibt auf Wunsch über anderen Fenstern, auch im Vollbild.</li><li><b>Beim Anmelden starten</b>Einmal einschalten, dann ist die App immer da.</li><li><b>Tastatur und VoiceOver</b>Karten, Menüleiste und Mini-Anzeige lassen sich vorlesen und ohne Maus bedienen.</li><li><b>Systeminfo</b>Mac-Modell, Chip, Kerne, Speicher und macOS-Version in einem Fenster. Seriennummern fragt die App nicht ab.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Kann ThermalAtlas meine Lüfter steuern?</summary><p>Nein. Die App liest nur. Sie verändert weder Lüfter noch Energieoptionen.</p></details>
+<details><summary>Läuft es auf meinem Mac?</summary><p>Du brauchst Apple Silicon und macOS 14 oder neuer. Geprüft wurde auf M4 Max, M5 und M5 Pro. Andere Chips von M1 bis M5 sind eingebaut, aber noch nicht auf echter Hardware bestätigt.</p></details>
+<details><summary>Warum steht bei meiner SSD kein Wert?</summary><p>Manche Gehäuse geben die Temperatur nicht weiter. Dann zeigt ThermalAtlas das an und schätzt nichts.</p></details>
+<details><summary>Die App startet auf Englisch. Wie stelle ich um?</summary><p>Klick unten auf die drei Punkte und wähle Deutsch als Sprache.</p></details>
+<details><summary>Was geht ins Internet?</summary><p>Nur die Suche nach Updates, und die ist zunächst aus. Dabei gehen keine Sensor- oder Gerätedaten hinaus.</p></details>
+</section>
 {{download}}
 </main>
 {{fuss}}

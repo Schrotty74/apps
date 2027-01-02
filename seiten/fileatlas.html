@@ -36,8 +36,10 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:600;font-stretch:7
 .karte{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:none}
 .karte button{grid-area:auto!important;height:300px}.karte .a{height:390px;grid-column:auto!important}.karte .q{height:172px}
 .backup ol{grid-template-columns:1fr 1fr}}
+.alles{background:#e9f4f2}.fragen{background:#07222b;color:#fff}.schritte{background:#0064d8;color:#fff}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#10242b}.fragen{background:#050d10}.schritte{background:#003a80}
 :root{--bg:#0b171c;--fg:#e4f6f3;--ac:#e4f6f3;--on:#0b171c;--dlbg:#005249}
 .karte button{background:color-mix(in srgb,var(--k) 68%,#0b171c);box-shadow:inset 0 0 0 1px #ffffff1f}
 .backup{background:#4a3e00;color:#ffe766}
@@ -57,8 +59,20 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:600;font-stretch:7
 <button class="q" style="grid-area:g;--p:0 0;--k:#07222b" data-z="../assets/img/fileatlas/umbenennen.webp"><span class="txt"><b>Stapel umbenennen</b></span><i>{{bild:fileatlas/umbenennen|}}</i><em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>Bild ansehen</em></button>
 </section>
 <section class="bild"><h2>Das Hauptfenster</h2><p>Gezeigt werden Beispieldateien.</p>{{zoom:fileatlas/haupt|Hauptfenster mit Ordnern, Dateiliste und Bildvorschau}}</section>
+<section class="schritte"><div><h2>In fünf Minuten zum ersten Ergebnis</h2><p>Auf einem Ordner wie Downloads siehst du am schnellsten, was FileAtlas findet.</p></div><ol><li><b>Ordner hinzufügen</b>Beim ersten Start fragt dich FileAtlas danach. Den Zugriff merkt es sich.</li><li><b>Scannen lassen</b>Du siehst live, wie weit es ist, und kannst abbrechen. Danach steht da, welche Ordner gesperrt oder nicht erreichbar waren.</li><li><b>Duplikate zeigen</b>Schalte den Filter ein. Im Kontextmenü behältst du eine Kopie und legst den Rest in die Aufräumliste.</li><li><b>Prüfen und löschen</b>Erst wenn du die Liste bestätigst, wandert etwas in den Papierkorb.</li></ol></section>
 <section class="backup"><h2>So entsteht ein Backup</h2><ol>
 <li><b>Umfang wählen</b>Nur der Index, alles, nur Neues oder ausgesuchte Dateien.</li><li><b>Verschlüsseln</b>Auf Wunsch mit AES-256.</li><li><b>Prüfen</b>FileAtlas vergleicht SHA-256-Summen.</li><li><b>Zurückholen</b>Einzelne Dateien reichen, es muss nicht das ganze Archiv sein. Archive mit Passwort öffnest du mit einer App wie Keka.</li></ol></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Suchen und ansehen</h3><ul><li><b>Suche nach Größe</b>Tipp „&gt; 10 MB“ oder „&lt; 500 KB“ ins Suchfeld.</li><li><b>Filtersets</b>Speichere Filter und lass mehrere zugleich laufen, etwa einen für Videos und einen für Bilder.</li><li><b>Smart Collections</b>Sammlungen, die sich nach Typ, Größe, Datum, Tag oder Ort selbst füllen.</li><li><b>Liste oder Tabelle</b>Mit drei Zeilenhöhen und Spalten, die du umsortierst.</li><li><b>Laufwerk nicht da?</b>Der Ort bleibt gespeichert und kommt wieder, sobald du die Platte ansteckst und FileAtlas neu startest.</li></ul></div>
+<div><h3>Vergleichen</h3><ul><li><b>Was ist neu?</b>FileAtlas merkt sich pro Ordner die zwei letzten automatischen Stände und zeigt, was dazugekommen, geändert oder weg ist.</li><li><b>Eigene Stände</b>Halte einen Zeitpunkt von Hand fest und vergleiche später damit.</li><li><b>Echte Duplikate</b>Verglichen wird der Inhalt über SHA-256. Ein gleicher Name reicht nicht.</li></ul></div>
+<div><h3>Ordnen</h3><ul><li><b>Farbige Tags</b>Von Hand oder automatisch nach Dateiendung, über alle Orte hinweg.</li><li><b>Regeln</b>Zum Beispiel: Videos über 2 GB, die älter als ein Jahr sind, gleich in die Aufräumliste.</li><li><b>Umbenennen mit Vorschau</b>Präfix, Suffix und Nummern. Doppelte Namen erkennt FileAtlas vorher.</li></ul></div>
+<div><h3>Sichern</h3><ul><li><b>Nach Plan</b>Pro Ort täglich oder wöchentlich, solange FileAtlas offen ist oder beim nächsten Start.</li><li><b>Alte Archive aufräumen</b>Behalte die letzten 3, 5 oder 10 Sicherungen oder einfach alle.</li><li><b>Passwort im Schlüsselbund</b>Du tippst es nicht jedes Mal neu ein.</li></ul></div>
+<div><h3>Aussehen</h3><ul><li><b>Sechs Themes</b>Midnight Teal, Retro, Graphite Lime, Herbst, Winter und Glas. Beim Glas stellst du die Durchsichtigkeit ein.</li><li><b>Einstellungen mitnehmen</b>Sichere alles oder nur deine Filtersets in eine Datei und lies sie auf einem anderen Mac ein.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Kann FileAtlas etwas versehentlich löschen?</summary><p>Es löscht nie von allein. Dateien kommen zuerst in eine Liste, du bestätigst, und dann liegen sie im Papierkorb.</p></details>
+<details><summary>Werden meine Bilder hochgeladen, wenn ich ähnliche suche?</summary><p>Nein. Die Analyse läuft mit Apples Bilderkennung auf deinem Mac, für bis zu 250 Bilder auf einmal.</p></details>
+<details><summary>Was sieht meine KI über MCP?</summary><p>Namen, Pfade, Größen und Datumsangaben aus gespeicherten Scans. Dateiinhalte nicht. Nutzt du eine KI in der Cloud, bekommt ihr Anbieter diese Angaben.</p></details>
+<details><summary>Was kann ich die KI fragen?</summary><p>Zum Beispiel „Zeig mir die größten doppelten Dateien in Downloads“ oder „Was hat sich in Dokumente seit dem vorigen Scan geändert?“</p></details>
+</section>
 <section class="ki"><h2>Frag deine KI nach deinen Dateien</h2><div><p>Über MCP können Claude, Codex, Antigravity und andere KI-Apps deine Scans lesen. Ändern können sie darüber nichts.</p><p><a href="https://github.com/Schrotty74/FileAtlas/blob/main/MCP.de.md">Anleitung für MCP</a></p><p>Berichte exportierst du als Excel, PDF oder CSV. Ein deutsches <a href="https://github.com/Schrotty74/FileAtlas/blob/main/output/pdf/FileAtlas-Handbuch.pdf">Handbuch als PDF</a> gibt es auch.</p></div></section>
 {{download}}
 </main>

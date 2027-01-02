@@ -36,11 +36,12 @@ h2{font-size:clamp(32px,calc(5.2*var(--vb)),84px);font-weight:750;letter-spacing
 @media(max-width:760px){.spiel{grid-template-columns:1fr}.turm a span{display:none}.turm li{align-items:flex-end}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand);--g:0px}.held{min-height:580px;padding-top:60px}.held>img{object-position:50% 42%;left:-60px;width:calc(100% + 120px);max-width:none;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 16%);mask-composite:intersect}.held{overflow:visible}.held::after{inset:0 -60px}}
-/* Der Turm steht in der Mitte und ist schmaler als die Seite */
+/* Der Turm steht in der Mitte, die Level springen abwechselnd nach links und rechts */
 @media(min-width:960px){
-.turmteil{width:min(900px,90vw);margin-inline:auto;padding:60px 0}
+.turmteil{width:min(1040px,90vw);margin-inline:auto;padding:60px 0}
 .turmkopf{padding:0 0 30px;text-align:center}.turmkopf p{margin-inline:auto}
-.turm li{height:140px;padding:18px 26px;border-radius:10px;border-bottom:0;margin-bottom:8px}
+.turm li{width:80%;height:140px;padding:18px 26px;border-radius:10px;border-bottom:0;margin-bottom:10px}
+.turm li:nth-child(odd){margin-left:20%}
 .turm b{font-size:36px;margin-bottom:5px}
 .turm span{font-size:15.5px}
 }

@@ -32,8 +32,10 @@ input::placeholder{color:#6f5fb0}
 .privat p{font-size:20px}.privat p+p{margin-top:14px}
 @media(max-width:860px){.bretter{grid-template-columns:repeat(3,minmax(0,1fr))}.karte{grid-template-columns:1fr;min-height:220px;align-content:start}}
 @media(max-width:620px){.held{grid-template-columns:1fr}.held img{width:58%;grid-row:1}.bilder div{grid-template-columns:1fr}.bretter button{font-size:14px;padding-top:26px}.bretter button span{min-height:78px}}
+.schritte{background:#24106f;color:#fff}.alles{background:#fff;color:#24106f}.fragen{background:#24106f;color:#fff}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#150a3d;color:#fff}.fragen{background:#1f1070}.schritte{background:#0f0630}
 :root{--bg:#1f1070;--dlbg:#0f0630;--dlfg:#fff}
 .dl .btn{--ac:#ffd54a;--on:#24106f}
 body{background:linear-gradient(#2f1a96,#1a0d5c 1700px)}
@@ -63,7 +65,18 @@ input,.karte{background:#3522a0;color:#fff}input::placeholder{color:#c9befc}
 </div>
 <div class="karte" aria-live="polite"><h3 id="it">Ordner scannen</h3><p id="ip">AppAtlas liest deine Ordner nur. Technische Dateien und typische Backup-Archive filtert es heraus, eigene Ausschlüsse merkt es sich.</p></div>
 </section>
-<section class="bilder"><h2>Vier Ansichten für denselben Katalog</h2><p>Die Bilder zeigen Demo-Daten.</p><div>{{zoom:appatlas/classic|Klassische Ansicht mit Raster und Detailspalte|Klassisch}}{{zoom:appatlas/compact|Kompakte Listenansicht|Kompakt}}{{zoom:appatlas/focus|Fokusansicht mit großer App-Karte|Fokus}}{{zoom:appatlas/dashboard|Dashboard mit Kategorien oben|Dashboard}}</div></section>
+<section class="schritte"><div><h2>So entsteht dein Katalog</h2><p>Beim ersten Mal dauert es je nach Ordner ein paar Minuten. Danach gleicht AppAtlas nur noch ab.</p></div><ol><li><b>Ordner wählen</b>Klick oben links auf „Ordner scannen“ und such den Ordner mit deinen Programmen aus.</li><li><b>Treffer ansehen</b>AppAtlas schlägt vor, was es gefunden hat. Was du nicht willst, nimmst du heraus.</li><li><b>Importieren</b>Die Apps stehen jetzt im Katalog. Deine Dateien bleiben, wo sie sind.</li><li><b>Lücken füllen</b>Fehlen Icons oder Beschreibungen, starte „Online-Daten aktualisieren“. Unsichere Funde prüfst du selbst.</li></ol></section>
+<section class="bilder"><h2>Fünf Ansichten für denselben Katalog</h2><p>Die Bilder zeigen Demo-Daten. Die fünfte Ansicht heißt „Regale“.</p><div>{{zoom:appatlas/classic|Klassische Ansicht mit Raster und Detailspalte|Klassisch}}{{zoom:appatlas/compact|Kompakte Listenansicht|Kompakt}}{{zoom:appatlas/focus|Fokusansicht mit großer App-Karte|Fokus}}{{zoom:appatlas/dashboard|Dashboard mit Kategorien oben|Dashboard}}</div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Sammeln</h3><ul><li><b>Viele Dateitypen</b>Erkennt .app, .dmg, .pkg, .zip, .iso, .apk und .exe.</li><li><b>Von Hand eintragen</b>Auch Programme ohne Datei bekommen einen Platz, mit Hersteller, Kategorie und Links.</li><li><b>Ausschließen</b>Ordner, Namen und Dateiendungen, die nie gescannt werden sollen, trägst du in den Einstellungen ein.</li></ul></div>
+<div><h3>Ordnen und finden</h3><ul><li><b>Kategorien mit Ebenen</b>Jede Kategorie kann Unterordner haben. Die Zahl daneben zeigt, wie viele Apps drin sind.</li><li><b>Assistent</b>Frag deinen Katalog, welche Apps zu einer Kategorie gehören oder was noch zu prüfen ist. Er arbeitet auf deinem Mac.</li><li><b>Reddit dazu</b>Der Assistent sucht dort nur, wenn du es auswählst. Hinaus geht dann nur deine Frage.</li></ul></div>
+<div><h3>Icons und Beschreibungen</h3><ul><li><b>Eigene Icons</b>Aus einer Datei, aus der Zwischenablage oder über eine Bildadresse.</li><li><b>Mehrere Quellen</b>iTunes, GitHub, DuckDuckGo, Homebrew und Setapp. Was du selbst geschrieben hast, überschreibt AppAtlas nicht einfach.</li><li><b>Anhalten möglich</b>Eine laufende Aktualisierung pausierst, setzt fort oder brichst du ab.</li></ul></div>
+<div><h3>Lizenzen und Sicherung</h3><ul><li><b>Seriennummern</b>Liegen mit E-Mail-Adresse, Lizenztyp und Notizen im Schlüsselbund. Ein Klick auf das Auge zeigt sie an.</li><li><b>Import mit Vorschau</b>Lizenzlisten siehst du erst an, bevor sie übernommen werden.</li><li><b>Umziehen</b>Katalog auf dem alten Mac exportieren, auf dem neuen importieren.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Verändert AppAtlas meine Programme?</summary><p>Nein. Beim Scannen liest es nur. Eine Datei landet erst im Papierkorb, wenn du das bei dieser App ausdrücklich bestätigst.</p></details>
+<details><summary>Was geht ins Internet?</summary><p>Ein normaler Scan fragt weder Homebrew noch Setapp. Online wird gesucht, wenn du die Aktualisierung startest. Deine Lizenzdaten bleiben immer im Schlüsselbund.</p></details>
+<details><summary>Ich habe das Passwort für einen Export vergessen.</summary><p>Dann lässt sich die Datei nicht mehr öffnen. AppAtlas kann sie ohne Passwort nicht wiederherstellen.</p></details>
+<details><summary>Gibt es eine ausführliche Anleitung?</summary><p>Ja, das Handbuch gibt es als PDF auf Deutsch und Englisch. Du öffnest es auch direkt aus der leeren Startansicht.</p></details>
+</section>
 <section class="privat"><h2>Löschen nur mit deinem Ja</h2><div><p>App-Dateien wandern erst nach deiner Bestätigung in den Papierkorb. Der Katalog liegt auf deinem Mac.</p><p>AppAtlas spricht Deutsch und Englisch.</p></div></section>
 {{download}}
 </main>
