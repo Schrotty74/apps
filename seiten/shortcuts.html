@@ -6,6 +6,8 @@ body{font-weight:500}
 .himmel{--a:#2d8cff;--b:#a6dcff;background:linear-gradient(var(--a),var(--b));color:#04173a;min-height:min(900px,100svh);position:relative;overflow:hidden;display:flex;flex-direction:column;transition:color .4s}
 .himmel.regen{--a:#3c5775;--b:#8ea6bb;color:#fff}.himmel.schnee{--a:#a9c4dc;--b:#f2f7fb}.himmel.nacht{--a:#050d33;--b:#33439c;color:#fff}
 .himmel>*{position:relative}
+.top{color:#04173a}body:has(.himmel:is(.regen,.nacht)) .top{color:#fff}
+.himmel{margin-top:-72px;padding-top:72px}
 .ball{position:absolute!important;width:clamp(210px,calc(31*var(--vb)),470px);aspect-ratio:1;border-radius:50%;background:#ffd23e;right:clamp(-60px,calc(6*var(--vb)),110px);top:clamp(64px,calc(7*var(--vb)),110px);transition:translate .7s,background .5s}
 .regen .ball,.schnee .ball{translate:30% -40%;background:#ffe9a3}.nacht .ball{background:#eef1ff;scale:.62}
 .wolke{position:absolute!important;right:clamp(10px,calc(22*var(--vb)),340px);top:clamp(190px,calc(25*var(--vb)),380px);width:clamp(210px,calc(28*var(--vb)),430px);height:clamp(60px,calc(8*var(--vb)),124px);background:#fff;border-radius:99px;transition:translate .7s,background .5s}
@@ -42,9 +44,20 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 .gut h2{grid-column:1/-1}.gut h3{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.ablauf{grid-template-columns:1fr}.wolke{top:230px;right:30px}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
-@media(min-width:1300px){.himmel{margin:20px var(--rand) 0;--g:44px;border-radius:28px}}
+@media(min-width:1300px){
+.top,body:has(.himmel:is(.regen,.nacht)) .top{color:var(--fg)}
+.himmel{margin:0 var(--rand);padding:0;--g:56px;border-radius:28px;min-height:460px;background:linear-gradient(115deg,var(--a),var(--b));justify-content:center}
+.himmel.nacht{--a:#1a2a6c;--b:#4456bd}
+.held{margin:0;padding-block:48px}
+.held h1{font-size:108px}
+.ball{width:250px;right:120px;top:78px}
+.wolke{width:330px;height:96px;right:190px;top:250px}
+.nacht .ball{scale:.86}.nacht .wolke{translate:0 0}
+.regen .ball,.schnee .ball{translate:34% -22%}.regen .wolke,.schnee .wolke{translate:0 -14%}
+}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.top{color:#fff}
 :root{--bg:#07122b;--fg:#dce9ff;--ac:#dce9ff;--on:#04173a;--dlbg:#020a1c}
 .himmel{--a:#0b3f8a;--b:#2a6bb0;color:#fff}
 .himmel.regen{--a:#1e2d40;--b:#46596d}.himmel.schnee{--a:#31455c;--b:#6f8499}
@@ -54,7 +67,8 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 }
 </style>
 <main>
-<section class="himmel" id="himmel"><i class="ball"></i><i class="wolke"></i><div class="fall" id="fall" aria-hidden="true"></div>{{navi}}
+{{navi}}
+<section class="himmel" id="himmel"><i class="ball"></i><i class="wolke"></i><div class="fall" id="fall" aria-hidden="true"></div>
 <div class="held"><h1>Shortcuts</h1><p>Meine Kurzbefehle für Mac und iPhone. Der erste heißt „Weather for City“ und zeigt das Wetter für jeden Ort als animierte Karte.</p><p class="btns" style="margin:0;max-width:none">{{knoepfe}}</p><div class="wahl" id="wahl" role="group" aria-label="Wetter auf dieser Seite"><button data-w="" aria-pressed="true">Sonne</button><button data-w="regen" aria-pressed="false">Regen</button><button data-w="schnee" aria-pressed="false">Schnee</button><button data-w="nacht" aria-pressed="false">Nacht</button></div></div></section>
 <section class="ablauf"><div><h2>Was der Kurzbefehl macht</h2><p>Er merkt sich deinen Ort. Beim nächsten Mal kommt das Wetter ohne Rückfrage. Über „Stadt ändern“ wählst du einen anderen.</p><div style="margin-top:28px">{{zoom:shortcuts/preview|Wetterkarte für Wien mit 21,9 Grad und Wolken|So sieht die Karte aus}}</div></div>
 <ol><li style="--k:#2d8cff"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i><b>Ort suchen</b><span>Gibt es mehrere Treffer, etwa bei Columbia, wählst du aus.</span></li><li style="--k:#16b364"><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><b>Wetter laden</b><span>Die Daten kommen von Open-Meteo. Einen API-Schlüssel brauchst du nicht.</span></li><li style="--k:#ff7a2f"><i><svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg></i><b>Einheit wählen</b><span>Celsius oder Fahrenheit, je nach Land.</span></li><li style="--k:#8a3ffc"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 4-5 5 5"/></svg></i><b>Karte zeigen</b><span>Animiert, passend zum Wetter, am iPhone wie am Mac.</span></li></ol></section>
