@@ -30,6 +30,8 @@ h2{font-size:clamp(40px,calc(6.4*var(--vb)),100px);font-weight:600;font-stretch:
 .mehr h2{grid-column:1/-1}
 .mehr h3{font-size:29px;font-weight:600;font-stretch:75%;margin-bottom:8px}
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div>img{margin:26px auto 0;width:min(78%,300px)}.werte li{grid-template-columns:1fr}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.reihe{margin-inline:var(--g);padding-inline:0;scroll-padding-left:0;gap:20px}.reihe figure{flex:0 0 calc((100% - 80px)/5)}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#7d1c10}

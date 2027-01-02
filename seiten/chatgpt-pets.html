@@ -33,6 +33,8 @@ h1{font-size:clamp(58px,calc(15*var(--vb)),250px);font-weight:700;letter-spacing
 .sz li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ff6fa5;font-size:32px;font-weight:700;margin-bottom:12px}
 @media(max-width:900px){.bogen{grid-template-columns:repeat(2,minmax(0,1fr))}.bogen .pet{zoom:.8}.sz ol{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.zug{zoom:.72}.strasse{margin-top:140px}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.strasse{margin-inline:var(--rand);clip-path:inset(-400px 0 0)}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#2a1a4f;--fg:#ffe9a0;--ac:#ffcf24;--on:#2a1a4f;--dlbg:#120a26}

@@ -32,6 +32,8 @@ h1{font-size:clamp(58px,calc(10.4*var(--vb)),178px);font-weight:900;font-stretch
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div{padding-bottom:0}.info{grid-template-columns:1fr;min-height:190px}.wand{grid-template-columns:1fr 1fr}.wand figure:first-child{grid-column:1/-1}}
 .text{padding:0 var(--g) clamp(44px,calc(7*var(--vb)),100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 60px}
 .text p+p{margin-top:14px}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.plan{margin-right:var(--g)}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#8a3c04;--fg:#ffe6d3;--ac:#ffe6d3;--on:#4a1f00;--dlbg:#160a03}

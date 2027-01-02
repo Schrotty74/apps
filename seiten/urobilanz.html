@@ -33,6 +33,8 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 .fkt li{break-inside:avoid;padding:16px 0;border-top:3px solid #0a2350}
 .fkt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
 @media(max-width:760px){.top>a:nth-of-type(n+2),.top .spr{background:#0a2350;border-radius:10px;padding:0 12px}.top{gap:6px 8px}.held{grid-template-columns:1fr;background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%) 0 0/100% 330px no-repeat,#1c4fc4}.held h1{padding-top:200px;grid-row:auto;background:none}.held h1{color:#0a2350;padding-bottom:0;margin-top:58px;margin-inline:calc(var(--g)*-1);padding:22px var(--g) 18px;background:#ffc53d;margin-top:188px}.held div{padding:0}.blick>div{grid-template-columns:1fr}.achse button{padding:0}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.held{margin:0 var(--rand) 48px;--g:44px;border-radius:28px}.top>a:nth-of-type(n+2),.top .spr{color:inherit}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#6b4800;--fg:#ffe7b0;--dlbg:#060f22}

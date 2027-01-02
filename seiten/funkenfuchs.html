@@ -40,6 +40,8 @@ h2{font-size:clamp(38px,calc(5.6*var(--vb)),84px)}
 .tasten h3{font-size:26px;margin-bottom:10px}
 kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;padding:0 12px;background:#fff;color:#2a1550;border-radius:12px;box-shadow:0 5px 0 #06605c;font:800 17px "nunito";margin:0 6px 10px 0}
 @media(max-width:760px){.zahlen{grid-template-columns:1fr}.held{min-height:86svh}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.held{margin:0 var(--rand) 48px;--g:44px;border-radius:28px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#084468;--dlbg:#1a0c38}

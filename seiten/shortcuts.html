@@ -41,6 +41,8 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 .gut{padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 56px}
 .gut h2{grid-column:1/-1}.gut h3{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.ablauf{grid-template-columns:1fr}.wolke{top:230px;right:30px}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.himmel{margin:20px var(--rand) 0;--g:44px;border-radius:28px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#07122b;--fg:#dce9ff;--ac:#dce9ff;--on:#04173a;--dlbg:#020a1c}

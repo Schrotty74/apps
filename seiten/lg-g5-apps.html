@@ -29,6 +29,8 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),86px);font-weight:730;letter-spacing
 .rein li{padding:12px 0;border-top:1px solid #0d128044}
 .rein code{font:600 15px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:#e6e8ff;padding:2px 6px;border-radius:6px}
 @media(max-width:820px){.app,.app.b{grid-template-columns:1fr}.dock{overflow-x:auto;padding:12px 6px;margin-inline:-6px;scroll-snap-type:x proximity}.dock button{flex:0 0 118px;scroll-snap-align:center}.dock button[aria-pressed=true]{flex:0 0 168px}.sagt{min-height:122px}}
+/* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
+@media(min-width:1300px){.held{margin:0 var(--rand);--g:44px;border-radius:28px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 .dock button{background:color-mix(in srgb,var(--k) 62%,#0a0e5c)}

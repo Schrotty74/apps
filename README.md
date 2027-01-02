@@ -64,7 +64,7 @@ The website address is stored in `projekte.json` under `adresse`.
 
 ## Wide screens
 
-On project pages the content is at most 1240 pixels wide and centered; only the colored areas reach the edges. The overview, tiles included, is at most 1380 pixels wide. Below 820 pixels it shows bands instead of tiles. Styles therefore use `calc(5*var(--vb))` instead of `5vw`, because text and images would otherwise keep growing on large monitors. Sections use `var(--g)` as left and right padding. Both are defined in `assets/basis.css`. `build.py` adds a checksum to the names of CSS and JS files so that browsers never mix old and new files after a change.
+On project pages the content is at most 1240 pixels wide and centered; only plain colored areas reach the edges. Large images and animations stay in the center as well. The overview, tiles included, is at most 1380 pixels wide. Below 820 pixels it shows bands instead of tiles. Styles therefore use `calc(5*var(--vb))` instead of `5vw`, because text and images would otherwise keep growing on large monitors. Sections use `var(--g)` as left and right padding. Both are defined in `assets/basis.css`. `build.py` adds a checksum to the names of CSS and JS files so that browsers never mix old and new files after a change.
 
 ## Search engines
 
