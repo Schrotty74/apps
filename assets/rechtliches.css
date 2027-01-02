@@ -1,12 +1,12 @@
 /* Impressum und Datenschutz: ruhig gehalten, oben die Farben aller Projekte */
 :root{--font:"archivo",sans-serif}
-.streifen{display:flex;height:clamp(54px,8vw,120px)}
+.streifen{display:flex;height:clamp(54px,calc(8*var(--vb)),120px)}
 .streifen i{flex:1}
-main{padding:clamp(28px,4vw,56px) var(--g) clamp(48px,7vw,100px)}
-h1{font-size:clamp(34px,11.4vw,176px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.9;margin-left:-.03em}
-main>p{font-size:clamp(19px,1.8vw,25px);line-height:1.4;margin:20px 0 clamp(28px,4vw,56px)}
-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px clamp(24px,5vw,80px);padding:26px 0;border-top:3px solid}
-h2{font-size:clamp(24px,2.5vw,36px);font-weight:750;font-stretch:108%;letter-spacing:-.025em}
+main{padding:clamp(28px,calc(4*var(--vb)),56px) var(--g) clamp(48px,calc(7*var(--vb)),100px)}
+h1{font-size:clamp(34px,calc(11.4*var(--vb)),176px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.9;margin-left:-.03em}
+main>p{font-size:clamp(19px,calc(1.8*var(--vb)),25px);line-height:1.4;margin:20px 0 clamp(28px,calc(4*var(--vb)),56px)}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px clamp(24px,calc(5*var(--vb)),80px);padding:26px 0;border-top:3px solid}
+h2{font-size:clamp(24px,calc(2.5*var(--vb)),36px);font-weight:750;font-stretch:108%;letter-spacing:-.025em}
 section p+p{margin-top:12px}
 address{font-style:normal}
 a{overflow-wrap:anywhere}

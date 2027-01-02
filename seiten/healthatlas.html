@@ -2,32 +2,32 @@
 /* Idee: Eine einzige Linie. Der Verlauf läuft über die volle Breite und reagiert auf den Zeitraum. */
 :root{--bg:#ffd3dc;--fg:#4a0620;--ac:#4a0620;--on:#ffd3dc;--r:99px;--font:"schibsted-grotesk",sans-serif;--dlbg:#4a0620;--dlfg:#ffd3dc}
 .dl .btn{--ac:#ff3d68;--on:#33000f}
-.held{padding:clamp(4px,1vw,16px) var(--g) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 56px;align-items:end}
-h1{font-size:clamp(54px,9vw,156px);font-weight:850;letter-spacing:-.065em;line-height:.88;margin-left:-.03em}
-.held p{font-size:clamp(19px,1.7vw,24px);line-height:1.35;margin-bottom:20px}
-.kurve{position:relative;margin-top:clamp(18px,3vw,40px)}
-.kurve svg{width:100%;height:clamp(270px,33vw,500px)}
+.held{padding:clamp(4px,calc(1*var(--vb)),16px) var(--g) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 56px;align-items:end}
+h1{font-size:clamp(54px,calc(9*var(--vb)),156px);font-weight:850;letter-spacing:-.065em;line-height:.88;margin-left:-.03em}
+.held p{font-size:clamp(19px,calc(1.7*var(--vb)),24px);line-height:1.35;margin-bottom:20px}
+.kurve{position:relative;margin-top:clamp(18px,calc(3*var(--vb)),40px)}
+.kurve svg{width:100%;height:clamp(270px,calc(33*var(--vb)),500px)}
 .kurve path{fill:none;stroke:#e5124b;stroke-width:6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .kurve .fl{fill:#ff8ca6;stroke:none}
 .leiste{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between;padding:0 var(--g)}
-.leiste b{font-size:clamp(34px,4.4vw,68px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.leiste b{font-size:clamp(34px,calc(4.4*var(--vb)),68px);font-weight:800;letter-spacing:-.05em;line-height:1}
 .leiste small{font-size:16px;display:block}
 .leiste div:last-child{display:flex;flex-wrap:wrap;gap:6px}
 .leiste button{min-height:46px;min-width:44px;padding:0 8px;border:2px solid #4a0620;border-radius:99px;background:none;font-weight:700}
 .leiste button[aria-pressed=true]{background:#4a0620;color:#ffd3dc}
 .pkt{position:absolute;translate:-50% -50%;width:20px;height:20px;border-radius:50%;background:#4a0620;border:4px solid #ffd3dc;pointer-events:none}
-h2{font-size:clamp(34px,5.4vw,84px);font-weight:820;letter-spacing:-.05em;line-height:.95}
-.app{background:#ff8ca6;padding:clamp(48px,7vw,104px) var(--g)}
+h2{font-size:clamp(34px,calc(5.4*var(--vb)),84px);font-weight:820;letter-spacing:-.05em;line-height:.95}
+.app{background:#ff8ca6;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g)}
 .app>p{font-size:20px;margin:16px 0 30px}
-.app>div{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px)}
+.app>div{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(12px,calc(1.6*var(--vb)),24px)}
 .app figure:first-child{grid-row:span 2}
-.kal{background:#e5124b;color:#fff;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px clamp(28px,5vw,80px);align-items:center}
+.kal{background:#e5124b;color:#fff;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px clamp(28px,calc(5*var(--vb)),80px);align-items:center}
 .kal p{font-size:20px;margin-top:18px}
-.tage{display:grid;grid-template-columns:repeat(13,1fr);gap:clamp(3px,.5vw,8px);grid-auto-flow:row}
+.tage{display:grid;grid-template-columns:repeat(13,1fr);gap:clamp(3px,calc(.5*var(--vb)),8px);grid-auto-flow:row}
 .tage i{aspect-ratio:1;border-radius:22%;background:#fff;opacity:var(--o)}
-.liste{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px)}
+.liste{padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,calc(4*var(--vb)),64px)}
 .liste h2{grid-column:1/-1}
-.liste h3{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.03em;margin-bottom:8px}
+.liste h3{font-size:clamp(23px,calc(2.1*var(--vb)),30px);letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.held,.kal,.app>div{grid-template-columns:1fr}.liste{grid-template-columns:1fr}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){

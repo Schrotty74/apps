@@ -3,10 +3,10 @@
 :root{--t:36;--bg:#f0442e;--fg:#fff;--ac:#fff;--on:#5c0d05;--font:"saira",sans-serif;--r:99px;--dlbg:#14100f;--dlfg:#fff}
 body{font-stretch:95%}
 .warm{background:hsl(var(--hue,8) 84% var(--li,46%));transition:background-color .25s}
-.held{padding:0 var(--g) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(24px,5vw,80px)}
-h1{font-size:clamp(42px,5.4vw,84px);font-weight:650;font-stretch:72%;letter-spacing:-.01em}
-.grad{display:block;font-size:clamp(190px,37vw,600px);font-weight:600;font-stretch:60%;line-height:.78;letter-spacing:-.045em;margin:.05em 0 .09em -.03em;font-variant-numeric:tabular-nums}
-.held p{font-size:clamp(19px,1.7vw,25px);line-height:1.35;margin:14px 0 22px}
+.held{padding:0 var(--g) clamp(28px,calc(4*var(--vb)),56px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(24px,calc(5*var(--vb)),80px)}
+h1{font-size:clamp(42px,calc(5.4*var(--vb)),84px);font-weight:650;font-stretch:72%;letter-spacing:-.01em}
+.grad{display:block;font-size:clamp(190px,calc(37*var(--vb)),600px);font-weight:600;font-stretch:60%;line-height:.78;letter-spacing:-.045em;margin:.05em 0 .09em -.03em;font-variant-numeric:tabular-nums}
+.held p{font-size:clamp(19px,calc(1.7*var(--vb)),25px);line-height:1.35;margin:14px 0 22px}
 .held div>img{width:min(100%,400px);margin:26px 0 0 auto}
 input[type=range]{width:100%;appearance:none;height:52px;background:none;display:block}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#fff8}
@@ -14,19 +14,19 @@ input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#fff
 input[type=range]::-webkit-slider-thumb{appearance:none;width:44px;height:44px;border-radius:50%;background:#fff;margin-top:-18px;border:0}
 input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:0}
 .sagt{display:flex;justify-content:space-between;gap:20px;font-weight:600;min-height:52px}
-.werte{background:#14100f;padding:clamp(48px,7vw,100px) var(--g)}
-h2{font-size:clamp(40px,6.4vw,100px);font-weight:600;font-stretch:65%;letter-spacing:-.015em;line-height:.95}
-.werte ul{margin-top:clamp(24px,4vw,52px)}
+.werte{background:#14100f;padding:clamp(48px,calc(7*var(--vb)),100px) var(--g)}
+h2{font-size:clamp(40px,calc(6.4*var(--vb)),100px);font-weight:600;font-stretch:65%;letter-spacing:-.015em;line-height:.95}
+.werte ul{margin-top:clamp(24px,calc(4*var(--vb)),52px)}
 .werte li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,4fr);gap:6px 32px;align-items:center;padding:18px 0;border-top:1px solid #fff3}
-.werte b{font-size:clamp(26px,3vw,44px);font-weight:600;font-stretch:72%;line-height:1}
-.werte i{display:block;height:20px;border-radius:20px;background:linear-gradient(90deg,#2b8cff,#ffb020 60%,#ff3b1f) 0/100vw 100%;width:calc(var(--w)*1%)}
-.themen{background:#f4efe9;color:#1d1411;padding:clamp(48px,7vw,100px) 0 clamp(40px,6vw,80px)}
-.themen h2,.themen>p{padding:0 var(--g)}
-.themen>p{margin-top:16px;font-size:20px}
-.reihe{display:flex;gap:clamp(16px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--g) 12px;scroll-padding-left:var(--g)}
-.reihe figure{flex:0 0 clamp(230px,23vw,340px);scroll-snap-align:start}
+.werte b{font-size:clamp(26px,calc(3*var(--vb)),44px);font-weight:600;font-stretch:72%;line-height:1}
+.werte i{display:block;height:20px;border-radius:20px;background:linear-gradient(90deg,#2b8cff,#ffb020 60%,#ff3b1f) 0/calc(100*var(--vb)) 100%;width:calc(var(--lang)*1%)}
+.themen{background:#f4efe9;color:#1d1411;padding:clamp(48px,calc(7*var(--vb)),100px) 0 clamp(40px,calc(6*var(--vb)),80px)}
+.themen h2{padding:0 var(--g)}
+.themen>p{margin:16px var(--g) 0;font-size:20px}
+.reihe{display:flex;gap:clamp(16px,calc(2.4*var(--vb)),36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--g) 12px;scroll-padding-left:var(--g)}
+.reihe figure{flex:0 0 clamp(230px,calc(23*var(--vb)),340px);scroll-snap-align:start}
 .reihe figcaption{font-weight:600;font-size:19px}
-.mehr{padding:clamp(48px,7vw,100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(32px,6vw,90px)}
+.mehr{padding:clamp(48px,calc(7*var(--vb)),100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(32px,calc(6*var(--vb)),90px)}
 .mehr h2{grid-column:1/-1}
 .mehr h3{font-size:29px;font-weight:600;font-stretch:75%;margin-bottom:8px}
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div>img{margin:26px auto 0;width:min(78%,300px)}.werte li{grid-template-columns:1fr}}
@@ -49,10 +49,10 @@ h2{font-size:clamp(40px,6.4vw,100px);font-weight:600;font-stretch:65%;letter-spa
 </div>
 <section class="werte"><h2>Was du siehst</h2>
 <ul>
-<li style="--w:72"><b>CPU und GPU</b><i></i><span>Durchschnitt der Sensoren, alle zwei Sekunden neu</span></li>
-<li style="--w:48"><b>Interne SSD</b><i></i><span>Dazu SMART-Status und verbleibende Gesundheit, wenn macOS sie liefert</span></li>
-<li style="--w:60"><b>Externe SSDs</b><i></i><span>Jede erkannte physische SSD bekommt ihre eigene Zeile</span></li>
-<li style="--w:35"><b>Lüfter, Last, RAM</b><i></i><span>Im Systemkontext, getrennt von den Temperaturen</span></li>
+<li style="--lang:72"><b>CPU und GPU</b><i></i><span>Durchschnitt der Sensoren, alle zwei Sekunden neu</span></li>
+<li style="--lang:48"><b>Interne SSD</b><i></i><span>Dazu SMART-Status und verbleibende Gesundheit, wenn macOS sie liefert</span></li>
+<li style="--lang:60"><b>Externe SSDs</b><i></i><span>Jede erkannte physische SSD bekommt ihre eigene Zeile</span></li>
+<li style="--lang:35"><b>Lüfter, Last, RAM</b><i></i><span>Im Systemkontext, getrennt von den Temperaturen</span></li>
 </ul>
 <p style="margin-top:24px">Fehlt ein Messwert, steht das dort. ThermalAtlas schätzt nichts und verändert keine Lüfter oder Systemeinstellungen. Die Balken oben sind Beispiele.</p></section>
 <section class="themen"><h2>Fünf Ansichten</h2><p>Adaptiv folgt macOS in Hell und Dunkel. Liquid Glass, Aurora und Ember bringen eigene Farben mit.</p>

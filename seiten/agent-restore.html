@@ -3,10 +3,10 @@
 /* schrift: geist-mono */
 :root{--bg:#d9f7fd;--fg:#10262f;--ac:#10262f;--on:#d9f7fd;--r:12px;--font:"geist",sans-serif;--dlbg:#10262f;--dlfg:#d9f7fd}
 .dl .btn{--ac:#48d7f1;--on:#10262f}
-.held{padding:clamp(4px,1vw,16px) var(--g) clamp(30px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px clamp(28px,4vw,72px);align-items:end}
-h1{font-size:clamp(60px,9.8vw,164px);font-weight:650;letter-spacing:-.065em;line-height:.86}
-.held>div>p{font-size:clamp(19px,1.7vw,24px);line-height:1.4;margin:22px 0}
-.vor{background:#10262f;color:#d9f7fd;border-radius:20px;padding:clamp(16px,2vw,28px)}
+.held{padding:clamp(4px,calc(1*var(--vb)),16px) var(--g) clamp(30px,calc(4*var(--vb)),56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px clamp(28px,calc(4*var(--vb)),72px);align-items:end}
+h1{font-size:clamp(60px,calc(9.8*var(--vb)),164px);font-weight:650;letter-spacing:-.065em;line-height:.86}
+.held>div>p{font-size:clamp(19px,calc(1.7*var(--vb)),24px);line-height:1.4;margin:22px 0}
+.vor{background:#10262f;color:#d9f7fd;border-radius:20px;padding:clamp(16px,calc(2*var(--vb)),28px)}
 .wer{display:flex;gap:6px;flex-wrap:wrap}
 .wer button{flex:1;min-height:48px;border:0;border-radius:12px;background:#1e3d4a;font-weight:600;padding:0 12px}
 .wer button[aria-pressed=true]{background:#48d7f1;color:#10262f}
@@ -15,15 +15,15 @@ h1{font-size:clamp(60px,9.8vw,164px);font-weight:650;letter-spacing:-.065em;line
 .vor li b{font:600 15px "geist",sans-serif;padding:4px 10px;border-radius:8px;background:#2b4c5a}
 .vor .neu b{background:#5fe39b;color:#06281a}.vor .anders b{background:#ffd45c;color:#3a2a00}.vor .lokal b{background:#ff8f78;color:#3d0c02}
 .vor p{font-size:16px;margin-top:16px}
-h2{font-size:clamp(34px,5.4vw,84px);font-weight:640;letter-spacing:-.055em;line-height:.95}
-.was{background:#48d7f1;padding:clamp(48px,7vw,104px) var(--g)}
-.was>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,64px);margin-top:34px}
-.was h3,.chats h3{font-size:clamp(25px,2.5vw,36px);font-weight:640;letter-spacing:-.04em;margin-bottom:10px}
+h2{font-size:clamp(34px,calc(5.4*var(--vb)),84px);font-weight:640;letter-spacing:-.055em;line-height:.95}
+.was{background:#48d7f1;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g)}
+.was>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,calc(4*var(--vb)),64px);margin-top:34px}
+.was h3,.chats h3{font-size:clamp(25px,calc(2.5*var(--vb)),36px);font-weight:640;letter-spacing:-.04em;margin-bottom:10px}
 .was li{padding:8px 0;border-top:1px solid #10262f66}
-.platte{background:#fff;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px clamp(28px,5vw,80px);align-items:center}
+.platte{background:#fff;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px clamp(28px,calc(5*var(--vb)),80px);align-items:center}
 .platte p{font-size:20px;margin-top:18px}
 .platte svg{width:100%}
-.chats{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 56px}
+.chats{padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 56px}
 .chats h2{grid-column:1/-1}
 @media(max-width:820px){.held,.platte,.was>div{grid-template-columns:1fr}}
 /* Dunkelmodus */

@@ -7,28 +7,28 @@
 @keyframes lauf{to{background-position-x:-1536px}}
 @keyframes wink{to{background-position-x:-768px}}
 @keyframes zug{to{translate:-50% 0}}
-.held{padding:clamp(4px,1vw,16px) var(--g) clamp(20px,3vw,40px)}
-h1{font-size:clamp(58px,15vw,250px);font-weight:700;letter-spacing:-.05em;line-height:.86}
+.held{padding:clamp(4px,calc(1*var(--vb)),16px) var(--g) clamp(20px,calc(3*var(--vb)),40px)}
+h1{font-size:clamp(58px,calc(15*var(--vb)),250px);font-weight:700;letter-spacing:-.05em;line-height:.86}
 .held>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 60px;align-items:end;margin-top:20px}
-.held p{font-size:clamp(20px,1.9vw,27px);line-height:1.35}
+.held p{font-size:clamp(20px,calc(1.9*var(--vb)),27px);line-height:1.35}
 .strasse{background:#3fb56c;height:62px;margin-top:190px;position:relative;border-top:8px solid #2a1a4f}
 .zug{position:absolute;bottom:36px;left:0;display:flex;width:max-content;animation:zug 46s linear infinite}
 .zug .pet{background-position-y:-208px;animation:lauf .95s steps(8) infinite;margin-right:34px}
 .strasse{overflow:visible}.feld{overflow:hidden}
-.bogen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.bogen li{background:var(--k);padding:22px clamp(14px,1.8vw,28px) 28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bogen{padding:0 var(--rand);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bogen li{background:var(--k);padding:22px clamp(14px,calc(1.8*var(--vb)),28px) 28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .bogen button{border:0;background:none;padding:0;align-self:center;margin-bottom:8px;border-radius:22px}
 .bogen .pet{zoom:1.15}
 .bogen button:hover .pet,.bogen .hallo .pet{background-position-y:-416px;animation:wink .75s steps(4) infinite}
-.bogen h3{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.02em}
+.bogen h3{font-size:clamp(22px,calc(2.1*var(--vb)),32px);letter-spacing:-.02em}
 .bogen p{hyphens:auto}
 .bogen p,.bogen a,.sz p{font-family:system-ui,sans-serif;line-height:1.45}
 .bogen a{margin-top:auto;font-weight:700;min-height:44px;display:flex;align-items:center}
 .bogen .frei{background:#fff;justify-content:center;gap:12px}
-.bogen .frei h3{font-size:clamp(28px,2.9vw,44px)}
-.sz{background:#fff;padding:clamp(48px,7vw,100px) var(--g)}
-.sz h2{font-size:clamp(36px,6vw,92px);letter-spacing:-.04em}
-.sz ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin-top:34px;counter-reset:s}
+.bogen .frei h3{font-size:clamp(28px,calc(2.9*var(--vb)),44px)}
+.sz{background:#fff;padding:clamp(48px,calc(7*var(--vb)),100px) var(--g)}
+.sz h2{font-size:clamp(36px,calc(6*var(--vb)),92px);letter-spacing:-.04em}
+.sz ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,calc(3*var(--vb)),48px);margin-top:34px;counter-reset:s}
 .sz li{counter-increment:s}
 .sz li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ff6fa5;font-size:32px;font-weight:700;margin-bottom:12px}
 @media(max-width:900px){.bogen{grid-template-columns:repeat(2,minmax(0,1fr))}.bogen .pet{zoom:.8}.sz ol{grid-template-columns:1fr 1fr}}

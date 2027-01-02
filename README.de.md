@@ -62,6 +62,10 @@ Fehlt eine Übersetzung, bricht `build.py` ab und nennt Datei und Satz. Die bish
 
 Die Adresse der Website steht in `projekte.json` unter `adresse`.
 
+## Breite Bildschirme
+
+Der Inhalt ist höchstens 1240 Pixel breit und steht in der Mitte, nur die Farbflächen gehen bis an den Rand. In den Stilen steht deshalb `calc(5*var(--vb))` statt `5vw`, sonst wachsen Schrift und Bilder auf großen Monitoren immer weiter. Abschnitte bekommen links und rechts `var(--g)` als Abstand. Beides steht in `assets/basis.css`.
+
 ## Suchmaschinen
 
 `suche.py` erzeugt die Sitemap, die Fehlerseite und die Angaben für Suchmaschinen und geteilte Links. Der Titel einer Projektseite besteht aus dem Namen und `suchtitel` in `projekte.json`. Dort gehört hinein, wonach jemand suchen würde, möglichst unter 60 Zeichen samt Namen. `kurz` ist die Beschreibung im Suchergebnis. `google` oben in `projekte.json` ist die Bestätigung für die Google Search Console und muss bleiben.

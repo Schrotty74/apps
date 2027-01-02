@@ -62,6 +62,10 @@ If a translation is missing, `build.py` stops and names the file and sentence. T
 
 The website address is stored in `projekte.json` under `adresse`.
 
+## Wide screens
+
+Content is at most 1240 pixels wide and centered; only the colored areas reach the edges. Styles therefore use `calc(5*var(--vb))` instead of `5vw`, because text and images would otherwise keep growing on large monitors. Sections use `var(--g)` as left and right padding. Both are defined in `assets/basis.css`.
+
 ## Search engines
 
 `suche.py` creates the sitemap, the error page and the details for search engines and shared links. The title of a project page is its name plus `suchtitel` from `projekte.json`. Put in what people would search for and keep it under 60 characters with the name if you can. `kurz` is the description in search results. `google` at the top of `projekte.json` is the Google Search Console verification and has to stay.

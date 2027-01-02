@@ -2,29 +2,29 @@
 /* Idee: Ein Fernseher bei Nacht. Die Leiste bedienst du mit den Pfeiltasten, wie mit der Fernbedienung. */
 :root{--bg:#0d1280;--fg:#fff;--ac:#fff;--on:#0d1280;--r:18px;--font:"sora",sans-serif;--dlbg:#ff5fa2;--dlfg:#2a0016}
 .dl .btn{--ac:#2a0016;--on:#fff}
-.held{min-height:min(940px,100svh);margin-top:-72px;padding:96px var(--g) clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;position:relative;overflow:hidden;background:linear-gradient(#070a52,#1a22c9 62%,#3b46ff)}
+.held{min-height:min(940px,100svh);margin-top:-72px;padding:96px var(--g) clamp(26px,calc(4*var(--vb)),52px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;position:relative;overflow:hidden;background:linear-gradient(#070a52,#1a22c9 62%,#3b46ff)}
 .held>*{position:relative}
 .held>svg{position:absolute;inset:0;width:100%;height:100%}
 /* Mond und Berge richten sich nach der Höhe, damit sie auch auf sehr breiten Bildschirmen ganz zu sehen sind */
 .held>.mond,.held>.berge{inset:auto auto 0 50%;width:auto;translate:-50%;aspect-ratio:8/5}
 .held>.berge{height:60%;min-width:100%;max-width:none;aspect-ratio:8/3}
 @media(max-width:699px){.held>.mond{display:none}}
-h1{font-size:clamp(50px,10.6vw,182px);font-weight:750;letter-spacing:-.07em;line-height:.88}
-.held>p{font-size:clamp(19px,1.8vw,26px);line-height:1.4;max-width:40ch}
-.dock{display:flex;gap:clamp(8px,1vw,16px);margin-top:10px}
-.dock button{flex:1;border:0;border-radius:clamp(14px,1.5vw,24px);background:var(--k);min-height:clamp(92px,10vw,150px);padding:14px clamp(10px,1.2vw,20px);display:flex;align-items:flex-end;text-align:left;font-weight:700;font-size:clamp(15px,1.35vw,21px);line-height:1.15;color:#fff;transition:flex .3s,translate .3s}
+h1{font-size:clamp(50px,calc(10.6*var(--vb)),182px);font-weight:750;letter-spacing:-.07em;line-height:.88}
+.held>p{font-size:clamp(19px,calc(1.8*var(--vb)),26px);line-height:1.4;max-width:40ch}
+.dock{display:flex;gap:clamp(8px,calc(1*var(--vb)),16px);margin-top:10px}
+.dock button{flex:1;border:0;border-radius:clamp(14px,calc(1.5*var(--vb)),24px);background:var(--k);min-height:clamp(92px,calc(10*var(--vb)),150px);padding:14px clamp(10px,calc(1.2*var(--vb)),20px);display:flex;align-items:flex-end;text-align:left;font-weight:700;font-size:clamp(15px,calc(1.35*var(--vb)),21px);line-height:1.15;color:#fff;transition:flex .3s,translate .3s}
 .dock button[aria-pressed=true]{flex:1.7;outline:5px solid #fff;outline-offset:4px;translate:0 -6px}
 .sagt{background:#ffffff1f;border-radius:18px;padding:16px 22px;font-size:18px;min-height:88px;max-width:none}
-h2{font-size:clamp(34px,5.4vw,86px);font-weight:730;letter-spacing:-.06em;line-height:.98}
-.app{padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px clamp(28px,5vw,80px);align-items:center}
+h2{font-size:clamp(34px,calc(5.4*var(--vb)),86px);font-weight:730;letter-spacing:-.06em;line-height:.98}
+.app{padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px clamp(28px,calc(5*var(--vb)),80px);align-items:center}
 .app p{font-size:19px;margin-top:18px}
 .app img{border-radius:16px}
 .app.b{background:#5ce0ff;color:#06164a;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .app .btn{margin-top:24px}
 .app.b .btn{--ac:#06164a;--on:#fff}
-.paar{padding:0 var(--g) clamp(48px,7vw,104px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px)}
+.paar{padding:0 var(--g) clamp(48px,calc(7*var(--vb)),104px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,calc(2*var(--vb)),30px)}
 .paar img{border-radius:16px}
-.rein{background:#fff;color:#0d1280;padding:clamp(48px,7vw,104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 60px}
+.rein{background:#fff;color:#0d1280;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 60px}
 .rein h2{grid-column:1/-1}.rein h3{font-size:25px;letter-spacing:-.04em;margin-bottom:12px}
 .rein li{padding:12px 0;border-top:1px solid #0d128044}
 .rein code{font:600 15px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:#e6e8ff;padding:2px 6px;border-radius:6px}
