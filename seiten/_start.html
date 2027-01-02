@@ -75,7 +75,7 @@ li[hidden]{display:none}
  li:first-child .band .pic{width:56%;height:80%}
  .band[href*=thermal]:not(.gross) .pic img{width:78%;left:12%;border-radius:9px 9px 0 0}
  .band:is([href*=appatlas],[href*=tuner],[href*=uro],[href*=agent]):not(.gross) .pic img{width:auto;height:112%;left:auto;right:20px}
- .band[href*=takt]:not(.gross) .pic img{width:auto;height:128%;left:auto;right:16px}
+ .band[href*=takt]:not(.gross) .pic img{width:auto;height:112%;left:auto;right:14px}
  .band:is([href*=enigma],[href*=shortcuts]):not(.gross) .pic img{width:92%;object-fit:contain}
  .band .sprite{right:20px;scale:.66;transform-origin:bottom right}
  .gross[href*=funken] .pic img{scale:1.5;transform-origin:0 66%;object-position:50% 78%}
@@ -84,7 +84,9 @@ li[hidden]{display:none}
 @media(min-width:1000px){#liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px) and (max-width:1279px){#liste li:last-child{grid-column:span 2}}
 @media(min-width:1280px){#liste{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1420px){body{border-radius:0;margin-block:0;background:none}.foot{border-radius:26px 26px 0 0}}
+html{--aussen:#f1f1ee}
+@media(min-width:820px){html{background:var(--aussen)}body{background:none}}
+@media(min-width:1420px){body{max-width:1380px;margin:0 auto}.foot{border-radius:26px 26px 0 0}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--bg:#0e0f11;--fg:#f3f3f1}
