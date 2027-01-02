@@ -24,7 +24,7 @@
  "Prüfen": "Check",
  "FileAtlas vergleicht SHA-256-Summen.": "FileAtlas compares SHA-256 checksums.",
  "Zurückholen": "Restore",
- "Einzelne Dateien reichen, es muss nicht das ganze Archiv sein.": "You can restore single files without unpacking the whole archive.",
+ "Einzelne Dateien reichen, es muss nicht das ganze Archiv sein. Archive mit Passwort öffnest du mit einer App wie Keka.": "You can restore single files without unpacking the whole archive. Open password-protected archives with an app like Keka.",
  "Frag deine KI nach deinen Dateien": "Ask your AI about your files",
  "Über MCP können Claude, Codex, Antigravity und andere KI-Apps deine Scans lesen. Ändern können sie darüber nichts.": "Claude, Codex, Antigravity and other AI apps can read your scans through MCP. They cannot change anything that way.",
  "Anleitung für MCP": "MCP guide",
