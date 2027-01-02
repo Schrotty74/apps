@@ -29,10 +29,12 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),84px);font-weight:820;letter-spacing
 .liste h2{grid-column:1/-1}
 .liste h3{font-size:clamp(23px,calc(2.1*var(--vb)),30px);letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.held,.kal,.app>div{grid-template-columns:1fr}.liste{grid-template-columns:1fr}}
+.alles{background:#fff}.fragen{background:#ff8ca6}.bilder2{background:#4a0620;color:#ffd3dc}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.kurve{margin:36px var(--rand) 64px;--g:36px;padding-top:30px;border-radius:28px;overflow:hidden;background:color-mix(in srgb,#ff8ca6 24%,var(--bg))}.kurve svg{height:230px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#2b0412}.fragen{background:#7a1030}.bilder2{background:#22020d}
 :root{--bg:#3d0519;--fg:#ffd3dc;--ac:#ffd3dc;--on:#4a0620;--dlbg:#22020d}
 .kurve path{stroke:#ff5c82}.kurve .fl{fill:#7a1030}
 .leiste button{border-color:#ffd3dc}.leiste button[aria-pressed=true]{background:#ffd3dc;color:#4a0620}
@@ -49,6 +51,8 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),84px);font-weight:820;letter-spacing
 </section>
 <section class="app"><h2>Die App</h2><p>Die Bilder zeigen künstliche Demodaten, keine echten Werte.</p><div>{{zoom:healthatlas/overview|Übersicht mit Kennzahlen, Tagesringen und gemeinsamem Verlauf|Übersicht}}{{zoom:healthatlas/trends|Verlauf eines Werts mit Kalender|Verläufe}}{{zoom:healthatlas/insights|Einblicke mit Momentaufnahme|Einblicke}}</div></section>
 <section class="kal"><div><h2>Welche Tage fehlen?</h2><p>Der Datenkalender zeigt, an welchen Tagen ein Wert erfasst wurde. Tippst du in der App auf einen Tag, siehst du Datum und Wert.</p><p>HealthAtlas beschreibt nur, was da ist. Die App stellt keine Diagnosen und bewertet deine Gesundheit nicht.</p></div><div class="tage" id="tage" aria-hidden="true"></div></section>
+<section class="bilder2"><div><h2>Du bestimmst, was du siehst</h2><p>Apple Health sammelt oft Dutzende Werte. Unter „Quellen“ sind sie nach Kategorien sortiert, und du blendest ein, was dich interessiert.</p><p>Was dir wichtig ist, pinnst du an: für die Übersicht, die Verläufe und die Einblicke jeweils getrennt.</p></div><div>{{zoom:healthatlas/sources|Liste der Datentypen mit Kategorien, Suche und Pins}}</div></section>
+<section class="bilder2 links"><div><h2>Fünf Looks</h2><p>Clear Glass, Midnight Glass, Aurora, Warmpaper und ein schlichtes Schwarz & Weiß, das sich nach deinem Mac richtet.</p><p>Im Design-Studio findest du auch die Handbücher und die Suche nach Updates.</p></div><div>{{zoom:healthatlas/design-studio|Design-Studio mit Auswahl der Themes}}</div></section>
 <section class="liste"><h2>So gehst du vor</h2>
 <div><h3>Exportieren</h3><p>Du erstellst den Export in Apple Health und bringst die ZIP-Datei oder die Export.xml auf deinen Mac. Dateien bis 5 GiB werden unterstützt.</p></div>
 <div><h3>Auswählen</h3><p>HealthAtlas startet leer. Du wählst die Datei und danach die Datentypen, die du sehen willst.</p></div>
@@ -56,6 +60,16 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),84px);font-weight:820;letter-spacing
 <div><h3>Vergleichen</h3><p>Stell den aktuellen Zeitraum neben den davor oder öffne einen Wert als Vollbild.</p></div>
 <div><h3>Mitnehmen</h3><p>Der PDF-Bericht hat seine eigene Auswahl für Zeitraum, Datentypen und Theme.</p></div>
 <div><h3>Löschen</h3><p>Alle Daten bleiben auf dem Mac. Nach einer Rückfrage löschst du sie mit einem Schritt.</p></div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Übersicht</h3><ul><li><b>Drei Dichten</b>Kompakt, Standard oder Fokus. Jede merkt sich ihre eigene Reihenfolge.</li><li><b>Passende Diagramme</b>Balken für Schritte und Energie, Flächen für Schlaf, Linien für den Rest.</li><li><b>Tagesringe</b>Sie zeigen auf einen Blick, wie der letzte Tag aussah.</li></ul></div>
+<div><h3>Verläufe</h3><ul><li><b>Punkte anklicken</b>Datum und Wert stehen direkt daneben.</li><li><b>Von einer Woche bis zu einem Jahr</b>Sechs Zeiträume, in der Kurve und im Kalender.</li><li><b>Sachliche Hinweise</b>Zum Beispiel der höchste Wert im Zeitraum oder an wie vielen Tagen etwas da ist.</li></ul></div>
+<div><h3>Einblicke</h3><ul><li><b>Abdeckung</b>Wie viele Tage einen Wert haben und wie viele nicht.</li><li><b>Wochentage</b>An welchem Tag du am meisten aufzeichnest.</li></ul></div>
+<div><h3>Import</h3><ul><li><b>Nichts doppelt</b>Haben iPhone und Uhr dieselben Schritte gezählt, rechnet HealthAtlas sie nicht zweimal.</li><li><b>Fortschritt</b>Bei großen Dateien siehst du, wie viel schon gelesen ist.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Wie bekomme ich die Daten vom iPhone?</summary><p>Öffne am iPhone die App „Health“, tippe oben auf dein Profilbild und dann auf „Alle Gesundheitsdaten exportieren“. Die ZIP-Datei schickst du zum Beispiel per AirDrop an deinen Mac.</p></details>
+<details><summary>Warum ist die App beim nächsten Öffnen leer?</summary><p>Das ist Absicht. Die Daten liegen nur im Arbeitsspeicher, solange HealthAtlas offen ist. Öffne danach einfach die Datei noch einmal.</p></details>
+<details><summary>Kann ich die App ohne eigene Daten ausprobieren?</summary><p>Ja. Auf GitHub liegt eine Demo-Datei mit erfundenen Werten.</p></details>
+<details><summary>Sagt mir die App, ob ich gesund bin?</summary><p>Nein. Sie zeigt Verläufe und nennt Fakten. Fragen zu deiner Gesundheit beantwortet deine Ärztin oder dein Arzt.</p></details>
+</section>
 {{download}}
 </main>
 {{fuss}}

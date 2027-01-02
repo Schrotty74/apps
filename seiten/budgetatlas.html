@@ -34,8 +34,10 @@ h2{font-size:clamp(34px,calc(5.8*var(--vb)),92px);font-weight:900;letter-spacing
 .handy h2{grid-column:1/-1}.handy h3{font-size:25px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
 @media(max-width:760px){.held{grid-template-columns:1fr}.ring{grid-row:2;max-width:340px}.kann dl div{grid-template-columns:1fr}.fenster>div{grid-template-columns:2.2fr 1fr}.fenster .zoom{max-height:calc(64*var(--vb))}.fenster figure:first-child img{width:165%;max-width:none}}
 .fenster>p{max-width:calc(66ch + 2*var(--g))}
+.schritte{background:#c6f135}.alles{background:#0c1f3f;color:#fff}.alles h3{color:#c6f135}.fragen{background:#fff}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.schritte{background:#34460a}.alles{background:#081428}.fragen{background:#141c05}
 :root{--bg:#34460a;--fg:#ecffb8;--ac:#c6f135;--on:#1b2604;--dlbg:#081428}
 .regler input::-webkit-slider-runnable-track{background:#ffffff33}
 .regler input::-moz-range-track{background:#ffffff33}
@@ -63,7 +65,18 @@ h2{font-size:clamp(34px,calc(5.8*var(--vb)),92px);font-weight:900;letter-spacing
 <div><dt>Jährliches monatlich sehen</dt><dd>Zahlst du etwas alle zwei Monate, im Quartal oder einmal im Jahr, zeigt BudgetAtlas den echten Betrag und den Anteil pro Monat.</dd></div>
 <div><dt>Excel hinein und heraus</dt><dd>Vor dem Import siehst du eine Vorschau mit fehlerhaften Zeilen. Exportieren kannst du Excel, PDF und PNG.</dd></div>
 <div><dt>Selbst sichern</dt><dd>Deine Daten liegen nur im Speicher deines Browsers. Mit der JSON-Sicherung nimmst du sie mit oder holst sie zurück.</dd></div></dl></section>
+<section class="schritte"><div><h2>In zehn Minuten fertig eingerichtet</h2><p>Leg am besten deinen Kontoauszug vom letzten Monat daneben.</p></div><ol><li><b>Einnahmen eintragen</b>Gehalt, Familienbeihilfe, Nebenverdienst.</li><li><b>Fixe Ausgaben eintragen</b>Miete, Strom, Versicherungen, Abos. Bei jeder wählst du, wie oft sie anfällt.</li><li><b>Puffer ablesen</b>Oben steht, was im Monat übrig bleibt. Der Ring zeigt, wohin das meiste geht.</li><li><b>Sichern</b>Speicher danach einmal eine JSON-Datei, falls du den Browser leerst oder das Gerät wechselst.</li></ol></section>
 <section class="handy"><h2>Als App installieren</h2><div><h3>iPhone und iPad</h3><p>Öffne BudgetAtlas in Safari, tippe auf „Teilen“, dann auf „Zum Home-Bildschirm“ und „Hinzufügen“.</p></div><div><h3>Mac und Windows</h3><p>Öffne BudgetAtlas in Chrome oder Edge und wähle im Browser die Installation der Web-App.</p></div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Eintragen</h3><ul><li><b>Fünf Rhythmen</b>Monatlich, alle zwei Monate, im Quartal, jährlich oder unregelmäßig.</li><li><b>Wischen</b>Am Handy löschst du einen Posten mit einem Wisch. Zurückholen geht auch.</li><li><b>Lange Listen</b>Einklappen oder blättern, mit 10 bis 25 Einträgen pro Seite.</li></ul></div>
+<div><h3>Import und Export</h3><ul><li><b>Excel</b>Eine Beispieldatei mit erfundenen Zahlen liegt bereit, an der siehst du den Aufbau.</li><li><b>PDF und Bild</b>Zum Ausdrucken, Abheften oder Verschicken.</li><li><b>Sicherung mit Vorschau</b>Bevor etwas ersetzt wird, siehst du, was in der Datei steckt.</li></ul></div>
+<div><h3>Aussehen</h3><ul><li><b>Hell und dunkel</b>Umschalten kannst du jederzeit, ebenso zwischen Deutsch und Englisch.</li><li><b>Ohne Internet</b>Einmal geöffnet, läuft BudgetAtlas auch offline.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Wer kann meine Zahlen sehen?</summary><p>Nur wer dein Gerät benutzt. BudgetAtlas schickt nichts an einen Server und kennt keine Konten.</p></details>
+<details><summary>Sehe ich am Handy dasselbe wie am Computer?</summary><p>Nicht von selbst, weil jedes Gerät für sich speichert. Übertrag deine Daten mit einer JSON-Sicherung.</p></details>
+<details><summary>Was passiert, wenn ich den Browserverlauf lösche?</summary><p>Löschst du auch die Websitedaten, sind die Einträge weg. Dann hilft nur die Sicherung.</p></details>
+<details><summary>Liest BudgetAtlas mein Bankkonto aus?</summary><p>Nein. Du trägst selbst ein oder importierst eine Excel-Datei.</p></details>
+<details><summary>Gibt es ein Handbuch?</summary><p>Ja, als PDF auf Deutsch und Englisch. Du findest es auf GitHub.</p></details>
+</section>
 {{download:BudgetAtlas öffnen}}
 </main>
 {{fuss}}

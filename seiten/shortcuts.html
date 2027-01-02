@@ -43,6 +43,7 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 .gut{padding:clamp(48px,calc(7*var(--vb)),104px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 56px}
 .gut h2{grid-column:1/-1}.gut h3{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:760px){.ablauf{grid-template-columns:1fr}.wolke{top:230px;right:30px}}
+.schritte{background:#2d8cff;color:#04173a}.alles{background:#04173a;color:#fff}.alles h3{color:#a6dcff}.fragen{background:#a6dcff}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){
 .top,body:has(.himmel:is(.regen,.nacht)) .top{color:var(--fg)}
@@ -57,6 +58,7 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 }
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.schritte{background:#0b3f8a;color:#dce9ff}.alles{background:#020a1c}.fragen{background:#123a66}
 .top{color:#fff}
 :root{--bg:#07122b;--fg:#dce9ff;--ac:#dce9ff;--on:#04173a;--dlbg:#020a1c}
 .himmel{--a:#0b3f8a;--b:#2a6bb0;color:#fff}
@@ -72,8 +74,17 @@ h2{font-size:clamp(36px,calc(5.6*var(--vb)),88px);font-weight:820;letter-spacing
 <div class="held"><h1>Shortcuts</h1><p>Meine Kurzbefehle für Mac und iPhone. Der erste heißt „Weather for City“ und zeigt das Wetter für jeden Ort als animierte Karte.</p><p class="btns" style="margin:0;max-width:none">{{knoepfe}}</p><div class="wahl" id="wahl" role="group" aria-label="Wetter auf dieser Seite"><button data-w="" aria-pressed="true">Sonne</button><button data-w="regen" aria-pressed="false">Regen</button><button data-w="schnee" aria-pressed="false">Schnee</button><button data-w="nacht" aria-pressed="false">Nacht</button></div></div></section>
 <section class="ablauf"><div><h2>Was der Kurzbefehl macht</h2><p>Er merkt sich deinen Ort. Beim nächsten Mal kommt das Wetter ohne Rückfrage. Über „Stadt ändern“ wählst du einen anderen.</p><div style="margin-top:28px">{{zoom:shortcuts/preview|Wetterkarte für Wien mit 21,9 Grad und Wolken|So sieht die Karte aus}}</div></div>
 <ol><li style="--k:#2d8cff"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i><b>Ort suchen</b><span>Gibt es mehrere Treffer, etwa bei Columbia, wählst du aus.</span></li><li style="--k:#16b364"><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><b>Wetter laden</b><span>Die Daten kommen von Open-Meteo. Einen API-Schlüssel brauchst du nicht.</span></li><li style="--k:#ff7a2f"><i><svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg></i><b>Einheit wählen</b><span>Celsius oder Fahrenheit, je nach Land.</span></li><li style="--k:#8a3ffc"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 4-5 5 5"/></svg></i><b>Karte zeigen</b><span>Animiert, passend zum Wetter, am iPhone wie am Mac.</span></li></ol></section>
+<section class="schritte"><div><h2>In einer Minute eingerichtet</h2><p>Du brauchst nur die App „Kurzbefehle“, die auf iPhone und Mac schon drauf ist.</p></div><ol><li><b>Laden</b>Tippe auf den Knopf zum Installieren und bestätige mit „Kurzbefehl hinzufügen“.</li><li><b>Starten</b>Wähle „Wetter abrufen“ und gib deinen Ort ein. Ein paar Mal fragt Apple nach deiner Erlaubnis.</li><li><b>Griffbereit ablegen</b>Leg den Kurzbefehl auf den Home-Bildschirm oder sag Siri seinen Namen.</li></ol></section>
 <section class="skala"><h2>Die Zahl hat eine Farbe</h2><p>Von minus 15 bis plus 50 Grad färbt sich die Temperatur auf der Karte mit.</p><div></div><ul><li>−15 °C</li><li>0</li><li>+15</li><li>+30</li><li>+50 °C</li></ul></section>
 <section class="gut"><h2>Vor dem ersten Start</h2><div><h3>Apple fragt nach</h3><p>Die Kurzbefehle-App bittet um Erlaubnis für Open-Meteo, GitHub, Mitteilungen, die Vorschau und den Zugriff auf den gespeicherten Ort.</p></div><div><h3>Deutsch oder Englisch</h3><p>Steht dein Gerät auf Deutsch, ist der Kurzbefehl deutsch. Sonst spricht er Englisch.</p></div><div><h3>Alles nachlesbar</h3><p>Zu jedem Kurzbefehl gehören ein <a href="https://github.com/Schrotty74/Shortcuts/blob/main/shortcuts/weather-for-city/PRIVACY_REPORT.de.md">Datenschutzbericht</a>, Prüfsummen und eine signierte Datei.</p></div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Im Menü</h3><ul><li><b>Wetter abrufen</b>Zeigt dir sofort das Wetter an deinem gespeicherten Ort.</li><li><b>Stadt ändern</b>Für den Urlaub oder einen Umzug.</li><li><b>Nach Update suchen</b>Schaut auf GitHub nach, ob es eine neue Fassung gibt.</li></ul></div>
+<div><h3>Was du bekommst</h3><ul><li><b>Dreifach</b>Als Mitteilung, als Ergebnis im Kurzbefehl und als animierte Karte.</li><li><b>In Worten</b>Dazu steht, was gerade los ist, etwa „leichter Regen“.</li><li><b>Fahrenheit, wo es üblich ist</b>In den USA, auf den Bahamas und den Cayman Islands, in Liberia und Myanmar.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Weiß der Kurzbefehl, wo ich bin?</summary><p>Nein. Er benutzt nur den Ort, den du eintippst.</p></details>
+<details><summary>Warum fragt Apple so oft nach?</summary><p>Jeder Dienst braucht einmal deine Erlaubnis. Nach dem ersten oder zweiten Start ist Ruhe.</p></details>
+<details><summary>Zeigt er auch eine Vorhersage?</summary><p>Er zeigt, wie das Wetter gerade ist.</p></details>
+<details><summary>Kommen noch weitere Kurzbefehle?</summary><p>Die Sammlung ist darauf ausgelegt. Bisher ist „Weather for City“ der einzige.</p></details>
+</section>
 {{download:Weather for City laden}}
 </main>
 {{fuss}}

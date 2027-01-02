@@ -40,10 +40,15 @@ h2{font-size:clamp(38px,calc(5.6*var(--vb)),84px)}
 .tasten h3{font-size:26px;margin-bottom:10px}
 kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;padding:0 12px;background:#fff;color:#2a1550;border-radius:12px;box-shadow:0 5px 0 #06605c;font:800 17px "nunito";margin:0 6px 10px 0}
 @media(max-width:760px){.zahlen{grid-template-columns:1fr}.held{min-height:86svh}}
+.ding{background:#2a1550;padding:clamp(48px,calc(7*var(--vb)),104px) var(--g)}.ding>p{margin:14px 0 30px;font-size:20px}.ding ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}.ding li{background:#43277c;border-radius:20px;padding:22px 24px;font-size:18px}.ding b{display:block;font:400 25px/1.2 "lilita-one",sans-serif;color:#ffcf4a;margin-bottom:4px}
+.grad{background:#b8431b;padding:clamp(48px,calc(7*var(--vb)),100px) max(var(--g),50vw - 520px)}.grad table{width:100%;border-collapse:collapse;margin-top:24px;font-size:19px}.grad th,.grad td{text-align:left;padding:13px 10px;border-bottom:2px solid #ffffff44;vertical-align:top}.grad thead th{font:400 26px "lilita-one",sans-serif}.grad tbody th{font-weight:800}
+.fragen{background:#0a6fae}.alles{background:#084a6e}.fragen summary{font-weight:800}
+@media(max-width:560px){.grad table{table-layout:fixed}.grad th,.grad td{padding:10px 5px;font-size:15px;hyphens:auto;overflow-wrap:anywhere}.grad thead th{font-size:19px}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand) 48px;--g:44px;border-radius:28px}.held{min-height:580px;padding-top:60px}.held>img{scale:-1.2 1.2;transform-origin:50% 84%;object-position:50% 78%}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.ding{background:#1a0c38}.ding li{background:#2f1a5c}.grad{background:#6b2408}.alles{background:#06324a}.fragen{background:#084468}
 :root{--bg:#084468;--dlbg:#1a0c38}
 .tasten{background:#0a5551}
 }
@@ -86,9 +91,21 @@ kbd{display:inline-grid;place-items:center;min-width:46px;min-height:46px;paddin
 <div><h2>Unter jeder Welt liegt ein Schatz</h2><p>In jedem Level führt ein Erdloch in eine Schatzkammer voller Diamanten.</p></div>
 {{zoom:funkenfuchs/treasure-chamber|Schatzkammer mit vielen bunten Diamanten}}
 </section>
+<section class="ding"><h2>Was du unterwegs findest</h2><p>Stoß goldene Blöcke von unten an, dann springt etwas heraus.</p><ul><li><b>Funken</b>Hundert Stück bringen ein Leben. Diamanten zählen genauso.</li><li><b>Herzen</b>Sie heilen Fips. Ist er gesund, bekommt er eines dazu.</li><li><b>Flügel</b>Damit springst du doppelt. Beim nächsten Treffer gehen sie verloren, ein Herz bleibt dir dafür erhalten.</li><li><b>Stern</b>Neun Sekunden lang kann dir nichts passieren.</li><li><b>Edelsteine</b>In jedem Level sind drei versteckt. Findest du alle sechzig?</li><li><b>Laternen</b>Hier geht es weiter, wenn du ein Leben verlierst.</li><li><b>Federn</b>Sie schleudern dich höher, als Fips springen kann.</li><li><b>Feuerbälle</b>Gegen alles, worauf du besser nicht springst. Stachelpanzer zum Beispiel.</li></ul></section>
+<section class="grad"><h2>Leicht, Mittel oder Schwer</h2><table><thead><tr><td></td><th>Leicht</th><th>Mittel</th><th>Schwer</th></tr></thead><tbody><tr><th>Herzen</th><td>5</td><td>3</td><td>2</td></tr><tr><th>Leben</th><td>9</td><td>5</td><td>3</td></tr><tr><th>Gegner</th><td>weniger und langsamer</td><td>mehr</td><td>am meisten und am schnellsten</td></tr><tr><th>Sturz</th><td>kostet ein Herz</td><td>kostet ein Leben</td><td>kostet ein Leben</td></tr><tr><th>Laternen</th><td>2</td><td>2</td><td>1</td></tr><tr><th>Zeitlimit</th><td>keines</td><td>keines</td><td>3 Minuten</td></tr></tbody></table></section>
 <section class="tasten"><h2>So steuerst du Fips</h2>
 <div><p><b>Laufen</b><br><kbd>A</kbd><kbd>D</kbd></p><p><b>Springen</b><br><kbd>Leertaste</kbd></p><p><b>Feuerball</b><br><kbd>F</kbd><kbd>X</kbd></p><p><b>Pause</b><br><kbd>P</kbd><kbd>Esc</kbd></p></div>
 <p style="margin-top:20px">Touch und Gamepad gehen auch. Die Tasten für Laufen, Springen und Feuerball kannst du selbst belegen. Das Spiel startet auf Englisch, Deutsch stellst du im Menü oder in der Pause ein.</p></section>
+<section class="alles"><h2>Gut zu wissen</h2><div><div><h3>Im Spiel</h3><ul><li><b>Combos</b>Besiegst du mehrere Gegner, ohne zu landen, zählt jeder weitere mehr.</li><li><b>Endgegner</b>Ein Sprung auf den Kopf wirkt so stark wie fünf Feuerbälle.</li><li><b>Jede Welt spielt sich anders</b>Auf den Gipfeln rutschst du, im Riff schwimmst du, im All fällst du langsamer.</li><li><b>Pause von selbst</b>Wechselst du die App oder den Tab, hält das Spiel an.</li></ul></div>
+<div><h3>Grafik</h3><ul><li><b>Vier Stufen</b>Von Niedrig für ältere Geräte bis Ultra mit Lichtstrahlen, Wasserwellen und Sternschnuppen.</li><li><b>Stellt sich selbst ein</b>Wird es ruckelig, schaltet das Spiel eine Stufe zurück.</li><li><b>Benchmark</b>Fips läuft ein Level allein durch. Danach weißt du, was dein Gerät schafft.</li></ul></div>
+<div><h3>Mitnehmen</h3><ul><li><b>Ohne Internet</b>ZIP entpacken, „Funkenfuchs.html“ öffnen, losspielen.</li><li><b>Gamepad</b>Anstecken reicht, auch für Xbox-Controller.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Ist das Spiel für Kinder geeignet?</summary><p>Auf Leicht verzeiht es viel: fünf Herzen, neun Leben, weniger Gegner und kein Zeitlimit. Anmelden muss man sich nicht.</p></details>
+<details><summary>Wird mein Fortschritt gespeichert?</summary><p>Ja, im Browser auf deinem Gerät. Ein Konto gibt es nicht.</p></details>
+<details><summary>Muss ich die Level der Reihe nach spielen?</summary><p>Nein. Alle zwanzig stehen dir gleich offen.</p></details>
+<details><summary>Woher kommen Bilder und Musik?</summary><p>Aus dem Programm selbst. Figuren, Landschaften und Töne zeichnet und spielt der Code.</p></details>
+<details><summary>Gibt es eine Anleitung?</summary><p>Ja, zehn Seiten als PDF mit jedem Gegenstand und jedem Gegner. Sie liegt auch der Offline-Version bei.</p></details>
+</section>
 {{download:Ohne Internet spielen}}
 </main>
 {{fuss}}
