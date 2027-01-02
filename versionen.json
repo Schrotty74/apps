@@ -17,10 +17,10 @@
   },
   "funkenfuchs": {
     "final": {
-      "version": "v1.2.0",
-      "datum": "2026-12-28",
-      "url": "https://github.com/Schrotty74/FunkenFuchs/releases/tag/v1.2.0",
-      "zip": "https://github.com/Schrotty74/FunkenFuchs/releases/download/v1.2.0/Funkenfuchs-offline-v1.2.0.zip"
+      "version": "v1.3.0",
+      "datum": "2027-01-02",
+      "url": "https://github.com/Schrotty74/FunkenFuchs/releases/tag/v1.3.0",
+      "zip": "https://github.com/Schrotty74/FunkenFuchs/releases/download/v1.3.0/Funkenfuchs-offline-v1.3.0.zip"
     }
   },
   "thermalatlas": {
@@ -57,11 +57,11 @@
   },
   "fileatlas": {
     "final": {
-      "version": "v1.12.0",
+      "version": "v1.12.1",
       "datum": "2027-01-02",
-      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.12.0",
-      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0/FileAtlas.dmg",
-      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.0/FileAtlas.zip"
+      "url": "https://github.com/Schrotty74/FileAtlas/releases/tag/v1.12.1",
+      "dmg": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.1/FileAtlas.dmg",
+      "zip": "https://github.com/Schrotty74/FileAtlas/releases/download/v1.12.1/FileAtlas.zip"
     },
     "beta": {
       "version": "v1.12.0-beta.4",
@@ -104,19 +104,19 @@
   },
   "chatgpt-pets": {},
   "nzbport-downloader": {
+    "final": {
+      "version": "v1.1.0",
+      "datum": "2027-01-02",
+      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.1.0",
+      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0/NZBPort-Downloader-1.1.0-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0/NZBPort-Downloader-1.1.0-arm64.zip"
+    },
     "beta": {
       "version": "v1.1.0-beta.2",
       "datum": "2026-12-31",
       "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.1.0-beta.2",
       "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.dmg",
       "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.1.0-beta.2/NZBPort-Downloader-1.1.0-beta.2-arm64.zip"
-    },
-    "final": {
-      "version": "v1.0.0",
-      "datum": "2026-12-26",
-      "url": "https://github.com/Schrotty74/NZBPort-Downloader/releases/tag/v1.0.0",
-      "dmg": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.dmg",
-      "zip": "https://github.com/Schrotty74/NZBPort-Downloader/releases/download/v1.0.0/NZBPort-Downloader-1.0.0-arm64.zip"
     }
   },
   "tuneratlas": {
@@ -154,11 +154,11 @@
   },
   "agent-restore": {
     "final": {
-      "version": "v1.3",
-      "datum": "2026-12-26",
-      "url": "https://github.com/Schrotty74/agent-restore/releases/tag/v1.3",
-      "dmg": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3/Agent-Restore-1.3-macOS-arm64.dmg",
-      "zip": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3/Agent-Restore-1.3-macOS-arm64.zip"
+      "version": "v1.3.1",
+      "datum": "2027-01-02",
+      "url": "https://github.com/Schrotty74/agent-restore/releases/tag/v1.3.1",
+      "dmg": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3.1/Agent-Restore-1.3.1-macOS-arm64.dmg",
+      "zip": "https://github.com/Schrotty74/agent-restore/releases/download/v1.3.1/Agent-Restore-1.3.1-macOS-arm64.zip"
     },
     "beta": {
       "version": "v1.3-beta.7",
