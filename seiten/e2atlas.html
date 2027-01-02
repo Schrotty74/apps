@@ -24,7 +24,7 @@ h1{font-size:clamp(58px,calc(10.4*var(--vb)),178px);font-weight:900;font-stretch
 .info h3{font-size:clamp(24px,calc(2.6*var(--vb)),36px);font-weight:750}
 .info p{font-size:19px}
 .multi{padding:clamp(44px,calc(7*var(--vb)),100px) var(--g)}
-.multi h2,.text h2{font-size:clamp(34px,calc(5.6*var(--vb)),84px);font-weight:850;font-stretch:118%;letter-spacing:-.035em}
+.multi h2,.alles h2,.schritte h2,.fragen h2{font-size:clamp(34px,calc(5.6*var(--vb)),84px);font-weight:850;font-stretch:118%;letter-spacing:-.035em}
 .multi>p{margin:16px 0 28px;font-size:19px}
 .wand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,calc(1*var(--vb)),16px)}
 .wand figure:first-child{grid-column:span 2;grid-row:span 2}
@@ -32,10 +32,12 @@ h1{font-size:clamp(58px,calc(10.4*var(--vb)),178px);font-weight:900;font-stretch
 @media(max-width:760px){.held{grid-template-columns:1fr}.held div{padding-bottom:0}.info{grid-template-columns:1fr;min-height:190px}.wand{grid-template-columns:1fr 1fr}.wand figure:first-child{grid-column:1/-1}}
 .text{padding:0 var(--g) clamp(44px,calc(7*var(--vb)),100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 60px}
 .text p+p{margin-top:14px}
+.alles{background:#1a0d04;color:#ffe6d3}.alles h3{color:#ff9c52}.alles>h2{font-size:clamp(30px,calc(3.6*var(--vb)),46px)}.schritte{padding-top:0}.fragen{background:#ffd9bd}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.plan{margin-right:var(--g)}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#160a03}.fragen{background:#4a1f00}
 :root{--bg:#8a3c04;--fg:#ffe6d3;--ac:#ffe6d3;--on:#4a1f00;--dlbg:#160a03}
 .epg{background:#160a03}.reihe b{background:#160a03}
 }
@@ -66,7 +68,18 @@ h1{font-size:clamp(58px,calc(10.4*var(--vb)),178px);font-weight:900;font-stretch
 <p>Deutsche Oberfläche der Version 1.0.0. Tippe auf ein Bild, um es groß zu sehen.</p>
 <div class="wand">{{zoom:e2atlas/programme-guide|Programmführer mit Sendungen im Zeitraster|Programmführer}}{{zoom:e2atlas/multiview|Multiview mit einem großen und drei kleinen Bildern|Multiview}}{{zoom:e2atlas/live-tv|Live-TV mit Senderleiste|Live-TV}}</div>
 </section>
-<section class="text"><h2>Receiver verbinden</h2><div><p>Beim ersten Start gibst du einen Namen und die IP-Adresse oder den Hostnamen deines Receivers ein. Benutzername und Passwort bleiben leer, wenn er keinen Zugangsschutz hat.</p><p>Nutze den Receiver nur in deinem eigenen Netzwerk. Über einfaches HTTP werden Passwort und TV-Stream nicht verschlüsselt.</p></div></section>
+<section class="schritte"><div><h2>Receiver verbinden</h2><p>Nutze den Receiver nur in deinem eigenen Netzwerk. Über einfaches HTTP werden Passwort und TV-Stream nicht verschlüsselt.</p></div><ol><li><b>OpenWebif prüfen</b>Auf dem Receiver muss OpenWebif laufen. Bei den meisten offenen Images ist das schon dabei.</li><li><b>Adresse eintragen</b>Gib beim ersten Start einen Namen und die IP-Adresse oder den Hostnamen ein.</li><li><b>Anmelden, falls nötig</b>Hat der Receiver keinen Zugangsschutz, bleiben Benutzername und Passwort leer.</li><li><b>Bouquet wählen</b>Danach suchst du dir ein Bouquet und einen Sender aus und schaust los. Bis zu drei Receiver kannst du speichern.</li></ol></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>Fernsehen</h3><ul><li><b>Vollbild</b>Ein Doppelklick oder Escape bringt dich zurück.</li><li><b>Sleep-Timer</b>Er stoppt die Wiedergabe. Eine Aufnahme auf dem Mac läuft weiter.</li><li><b>Bild tauschen</b>Im Multiview wechselt ein kleines Bild mit dem großen den Platz. Der Ton bleibt beim Sender.</li><li><b>Reißt die Verbindung ab</b>Jedes Bild verbindet sich für sich neu, höchstens dreimal.</li></ul></div>
+<div><h3>Programm</h3><ul><li><b>Zoom</b>Du siehst zwei, vier oder sechs Stunden auf einmal.</li><li><b>Direkt zu 20:15</b>Oder zu jetzt, oder zu einer Zeit, die du selbst speicherst.</li><li><b>Wiederholungen</b>Die Suche zeigt dir auch andere Termine derselben Sendung.</li><li><b>Aktualisieren</b>Alle sechs Stunden, in deinem eigenen Abstand oder gar nicht. Das Bild läuft dabei weiter.</li></ul></div>
+<div><h3>Aufnehmen</h3><ul><li><b>Konflikte</b>Meldet der Receiver eine Überschneidung, schlägt e2Atlas eine andere Ausstrahlung vor.</li><li><b>AutoTimer genau einstellen</b>Titel, Sender oder Bouquet, Wochentage, Uhrzeit und Vorlauf.</li><li><b>Weiterschauen</b>Aufnahmen vom Receiver startest du von vorn oder dort, wo du aufgehört hast.</li><li><b>Alles in einer Liste</b>Geplante, laufende und fertige Aufnahmen stehen zusammen, mit Suche und freiem Speicherplatz.</li><li><b>Erinnerung</b>Von 1 bis 60 Minuten vorher. Verschiebt sich die Sendung, zieht die Erinnerung mit, wenn sie eindeutig zuzuordnen ist.</li></ul></div>
+<div><h3>Rund um die App</h3><ul><li><b>Vier Themes</b>System, Ocean, Elfenbein und Bronze, jeweils hell und dunkel.</li><li><b>Passwörter</b>Liegen im Schlüsselbund und kommen nie in eine Sicherungsdatei.</li><li><b>Technikdaten</b>Was der Receiver über Hardware und Tuner meldet, zeigt e2Atlas an.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Geht das auch mit meinem Intel-Mac?</summary><p>Nein. Du brauchst Apple Silicon und macOS 26 oder neuer.</p></details>
+<details><summary>Mit welchen Receivern funktioniert es?</summary><p>Mit Enigma2-Receivern, auf denen OpenWebif und der Streaming-Dienst erreichbar sind. Ob alles klappt, hängt vom Image ab. Viele Kombinationen sind noch nicht getestet.</p></details>
+<details><summary>Nimmt der Receiver auch auf, wenn mein Mac aus ist?</summary><p>Ja, wenn du die Aufnahme am Receiver planst. Nimmst du lokal auf dem Mac auf, muss e2Atlas laufen.</p></details>
+<details><summary>Was brauche ich für EPGRefresh und AutoTimer?</summary><p>Die gleichnamigen Plugins auf dem Receiver. e2Atlas stellt sie ein, die Arbeit machen sie selbst.</p></details>
+</section>
+
 {{download}}
 </main>
 {{fuss}}

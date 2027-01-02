@@ -28,8 +28,10 @@ h2{font-size:clamp(34px,calc(5.6*var(--vb)),88px);font-weight:900;letter-spacing
 .mehr ul{columns:2 320px;column-gap:60px;margin-top:28px;font-size:19px}
 .mehr li{break-inside:avoid;padding:14px 0;border-top:1px solid #ffc89455}
 @media(max-width:760px){#gitter{grid-template-columns:repeat(20,1fr);gap:3px}.weg2 ol,.fenster>div{grid-template-columns:1fr}.weg2 li{min-height:150px}}
+.schritte{background:#2f7a66;color:#eafff6}.alles{background:#ffc894;color:#3d1d12}.fragen{background:#3d1d12}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.schritte{background:#1c4d40}.alles{background:#5a2c18;color:#ffdcb8}
 :root{--dlbg:#5a2c18;--dlfg:#ffdcb8}
 .dl .btn{--ac:#ffc894;--on:#3d1d12}
 .weg2{background:#5a2c18;color:#ffdcb8}
@@ -42,9 +44,22 @@ h2{font-size:clamp(34px,calc(5.6*var(--vb)),88px);font-weight:900;letter-spacing
 <section class="held"><h1>NZBPort Downloader</h1><div><p>Öffne eine NZB-Datei oder einen NZBlnk-Link, den Rest macht dein Mac. Die Downloads laufen verschlüsselt und direkt vom Usenet-Server.</p><p class="btns">{{knoepfe}}</p></div></section>
 <section class="teile" aria-label="Nachgestellter Download"><div id="gitter" aria-hidden="true"></div><div class="stat"><span id="st">Nachgestellter Download: 0 %</span><button id="knopf">Anhalten</button></div></section>
 <section class="weg2"><h2>Laden, entpacken, einsortieren</h2><ol><li><b>Laden</b><span>Bis zu 15 Verbindungen pro Server. Fehlt ein Teil, fragt die App bei deinen anderen Servern nach.</span></li><li><b>Entpacken</b><span>Mit 7-Zip oder UnRAR. Mit UnRAR geht es auf Wunsch schon los, während der Download noch läuft.</span></li><li><b>Einsortieren</b><span>Filme, Serien und Spiele landen in ihren Ordnern. Die Regeln dafür kannst du ändern.</span></li></ol></section>
+<section class="schritte"><div><h2>Beim ersten Start</h2><p>Die Einführung kannst du überspringen und alles später in den Einstellungen eintragen.</p></div><ol><li><b>Server eintragen</b>Die Zugangsdaten bekommst du von deinem Usenet-Anbieter. Mehrere Server sind möglich.</li><li><b>Suchdienste auswählen</b>Sie finden zu einem NZBlnk die passende NZB-Datei. Manche brauchen ein eigenes Konto.</li><li><b>Aussehen wählen</b>Hell oder dunkel, Farbthema und Fensterhintergrund.</li><li><b>Etwas öffnen</b>NZB-Datei ins Fenster ziehen oder einen Link einfügen, schon geht es los.</li></ol></section>
 <section class="handy"><h2>Vom Sofa aus laden</h2><div><p>Im selben Heimnetz öffnest du die Weboberfläche am Handy. Dort fügst du Links ein, lädst NZB-Dateien hoch und steuerst die Warteschlange.</p><p>Fürs iPhone gibt es einen Kurzbefehl, der Links und Dateien aus dem Teilen-Menü übernimmt. <a href="https://github.com/Schrotty74/NZBPort-Downloader/blob/main/docs/MOBILE.de.md">Handy einrichten</a></p></div></section>
 <section class="fenster"><h2>In der App</h2><p>Die Beispiele zeigen Linux-Abbilder.</p><div>{{zoom:nzbport-downloader/direct-downloads|Hauptfenster mit drei angehaltenen Downloads|Direktdownloads}}{{zoom:nzbport-downloader/download-history|Verlauf fertiger Downloads|Verlauf}}{{zoom:nzbport-downloader/search-providers|Liste der Suchdienste|Suchdienste}}{{zoom:nzbport-downloader/categories|Kategorien mit Ordnern|Kategorien}}</div></section>
-<section class="mehr"><h2>Was noch dabei ist</h2><ul><li>Unterbrochene Downloads laufen weiter. Beschädigte Teile holt die App noch einmal.</li><li>Das Tempo lässt sich begrenzen, auch nach Tageszeit.</li><li>Ein Server mit Volumenpaket kann als Reserve dienen und springt nur bei Lücken ein.</li><li>Ein überwachter Ordner nimmt neue NZB-Dateien von selbst auf.</li><li>Aus dem Verlauf lädst du einen Auftrag erneut.</li><li>Die Reihenfolge der Suchdienste legst du fest.</li></ul></section>
+<section class="mehr"><h2>Was noch dabei ist</h2><ul><li>Unterbrochene Downloads laufen weiter. Beschädigte Teile holt die App noch einmal.</li><li>Der Mac bleibt wach, solange geladen wird. Der Bildschirm darf ausgehen.</li><li>Ein überwachter Ordner nimmt neue NZB-Dateien von selbst auf.</li><li>Aus dem Verlauf lädst du einen Auftrag erneut.</li><li>Die Reihenfolge der Suchdienste legst du fest.</li></ul></section>
+<section class="alles"><h2>Alles in der Beta 1.1.0</h2><div><div><h3>Neu dazugekommen</h3><ul><li><b>Tempo begrenzen</b>Auf 10 bis 100 Prozent deiner Leitung, auf Wunsch nach Uhrzeit.</li><li><b>Reserve-Server</b>Ein Volumenpaket springt nur ein, wenn etwas auf den anderen Servern fehlt.</li><li><b>Passwörter für Archive</b>Die App probiert deine Liste durch. Passt keines, fragt sie nach, ohne neu zu laden.</li></ul></div>
+<div><h3>Finden</h3><ul><li><b>Neun Suchdienste</b>Jeden schaltest du einzeln ein und ziehst ihn an seinen Platz.</li><li><b>Direktsuche</b>Mit Header und Gruppe baut die App die NZB-Datei selbst aus den Daten deines Servers.</li></ul></div>
+<div><h3>Laden</h3><ul><li><b>Reihenfolge</b>Vier Prioritäten, von „Niedrig“ bis „Sofort“.</li><li><b>Genug Platz?</b>Reicht der Speicher nicht, pausiert der Auftrag, und der nächste kommt dran.</li><li><b>Doppeltes</b>Hast du etwas schon geladen, wirst du gewarnt und entscheidest selbst.</li><li><b>Nur laden</b>Prüfen und Entpacken lassen sich für einzelne Aufträge abschalten.</li></ul></div>
+<div><h3>Fertige Dateien</h3><ul><li><b>Reparieren</b>Beschädigte Downloads behebt die App mit PAR2-Daten, wenn genug davon da sind.</li><li><b>Klare Namen</b>Verschleierte Dateinamen stellt sie wieder her.</li><li><b>Serien</b>Neue Folgen kommen in den Ordner, den es für die Serie schon gibt.</li></ul></div>
+<div><h3>Im Blick</h3><ul><li><b>Menüleiste und Dock</b>Beide zeigen, wie weit es ist.</li><li><b>Mitteilungen</b>macOS meldet, was fertig ist oder nicht geklappt hat.</li><li><b>Verlauf</b>Die letzten 100 Aufträge, mit Suche.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Brauche ich noch SABnzbd?</summary><p>Nein. NZBPort Downloader lädt, prüft und entpackt selbst.</p></details>
+<details><summary>Was brauche ich dafür?</summary><p>Einen Mac mit Apple Silicon, macOS 26 und den Zugang zu einem Usenet-Server mit TLS.</p></details>
+<details><summary>1.0.0 oder die Beta?</summary><p>1.0.0 ist die fertige Version. Die Beta kann mehr, ist aber noch in Arbeit. Beide findest du unten.</p></details>
+<details><summary>Kann ich auch von unterwegs laden?</summary><p>Die Weboberfläche ist für dein Heimnetz gedacht. Der Mac muss wach sein und die App laufen, das Fenster darf zu sein.</p></details>
+<details><summary>Was muss ich bei der Sicherung beachten?</summary><p>Die Sicherungsdatei kann deine Zugangsdaten im Klartext enthalten. Heb sie so auf, dass nur du drankommst.</p></details>
+</section>
 {{download}}
 </main>
 {{fuss}}

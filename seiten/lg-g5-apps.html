@@ -29,10 +29,13 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),86px);font-weight:730;letter-spacing
 .rein li{padding:12px 0;border-top:1px solid #0d128044}
 .rein code{font:600 15px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:#e6e8ff;padding:2px 6px;border-radius:6px}
 @media(max-width:820px){.app,.app.b{grid-template-columns:1fr}.dock{overflow-x:auto;padding:12px 6px;margin-inline:-6px;scroll-snap-type:x proximity}.dock button{flex:0 0 118px;scroll-snap-align:center}.dock button[aria-pressed=true]{flex:0 0 168px}.sagt{min-height:122px}}
+.alles{background:#fff;color:#0d1280}.fragen{background:#0a0e60}.szenen{padding:clamp(44px,calc(7*var(--vb)),100px) var(--g);background:#0a0e60}.szenen>p{margin:16px 0 30px;font-size:19px}.szenen>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.szenen img{border-radius:14px}
+@media(max-width:900px){.szenen>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand);--g:44px;border-radius:28px}.held{min-height:600px;padding-top:70px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#0a0d3d;color:#e6e8ff}
 .dock button{background:color-mix(in srgb,var(--k) 62%,#0a0e5c)}
 :root{--dlbg:#7a1746;--dlfg:#ffe0ed}
 .dl .btn{--ac:#ffe0ed;--on:#4a0a28}
@@ -47,8 +50,22 @@ h2{font-size:clamp(34px,calc(5.4*var(--vb)),86px);font-weight:730;letter-spacing
 <div class="dock" id="dock" role="group" aria-label="Funktionen des Launchers"></div><p class="sagt" id="sagt" aria-live="polite"></p></section>
 <section class="app"><div><h2>G5 TV Launcher</h2><p>Deine Apps, Favoriten und Eingänge auf einer Oberfläche. Auf Wunsch ersetzt der Launcher den Homescreen von LG. Umgestellt wird nichts, bevor du es einschaltest.</p><a class="btn" href="https://github.com/Schrotty74/LG-G5-Apps/blob/main/apps/g5-tv-launcher/README.de.md">Launcher holen</a></div>{{zoom:lg-g5-apps/overview|Foto eines Fernsehers mit der Übersicht des G5 TV Launchers}}</section>
 <section class="paar">{{zoom:lg-g5-apps/favorites|Foto der Favoritenleiste am Fernseher|Favoriten}}{{zoom:lg-g5-apps/inputs|Foto der Seite mit HDMI-Eingängen|Eingänge}}</section>
+<section class="szenen"><h2>Acht Hintergründe</h2><p>Der Launcher kann sie nach Tageszeit wechseln. Zu Halloween lässt sich eine Spinne herab, zu Weihnachten fliegt ein Schlitten durchs Bild.</p><div>{{zoom:lg-g5-apps/szene-midnight|Nachthimmel mit Mond über Bergen|Mitternacht}}{{zoom:lg-g5-apps/szene-aurora|Grünes Polarlicht über Bergen|Polarlicht}}{{zoom:lg-g5-apps/szene-ocean|Meer mit Strand|Ozean}}{{zoom:lg-g5-apps/szene-sunset|Große Sonne hinter Bergen|Abendrot}}{{zoom:lg-g5-apps/szene-forest|Tannenwald im Dunst|Wald}}{{zoom:lg-g5-apps/szene-halloween|Haus, Kürbis und Vollmond|Halloween}}{{zoom:lg-g5-apps/szene-christmas|Verschneite Hütte mit Tannen|Weihnachten}}{{zoom:lg-g5-apps/szene-cyberpunk|Neonstadt bei Nacht|Cyberpunk}}</div></section>
+<section class="alles"><h2>Der Launcher im Detail</h2><div><div><h3>Startseite</h3><ul><li><b>Du entscheidest</b>Übersicht, Favoriten oder Eingänge erscheinen zuerst.</li><li><b>Drei Schnellzugriffe</b>Belegt mit Apps, HDMI-Eingängen oder den TV-Einstellungen.</li><li><b>Apps aufräumen</b>Umsortieren, ausblenden und nach Namen suchen.</li><li><b>HDMI-Namen</b>Aus „HDMI 2“ wird zum Beispiel „Konsole“.</li></ul></div>
+<div><h3>Uhr und Wetter</h3><ul><li><b>Digital oder analog</b>Uhr und Wetter blendest du getrennt ein und machst sie so groß, wie du willst.</li><li><b>Dein Ort</b>Die Daten kommen von Open-Meteo, für Österreich auf Wunsch mit dem Modell von GeoSphere Austria.</li><li><b>Zwei Symbolsätze</b>Beide gibt es mit und ohne Bewegung.</li></ul></div>
+<div><h3>Aussehen</h3><ul><li><b>Favoritenleiste</b>Abstand, Durchsichtigkeit und Höhe stellst du ein.</li><li><b>Eigene Themes</b>Bis zu drei, als JSON-Datei. Eine Vorlage liegt bei.</li><li><b>Sicherung</b>Favoriten, Anordnung und Themes landen in einer Datei am TV.</li></ul></div>
+<div><h3>Startet mit dem TV</h3><ul><li><b>Als Homescreen</b>Ab Werk ist das aus. Du kannst jederzeit zum Homescreen von LG zurück.</li></ul></div>
+</div></section>
 <section class="app b">{{zoom:lg-g5-apps/system-monitor|Vorschau des G5 System Monitors mit CPU, RAM und Netzwerk|Nachgebaute Vorschau mit Demodaten}}<div><h2>G5 System Monitor</h2><p>CPU und RAM mit Verlauf, dazu Laufzeit, Speicherplatz, Netzwerk und laufende Prozesse. Die App liest nur und verändert nichts.</p><p>Temperaturen fehlen, weil sich am G5 kein Sensor auslesen ließ.</p><a class="btn" href="https://github.com/Schrotty74/LG-G5-Apps/blob/main/apps/system-monitor/README.de.md">Monitor holen</a></div></section>
+<section class="alles"><h2>Der Monitor im Detail</h2><div><div><h3>Was er zeigt</h3><ul><li><b>Auslastung</b>CPU und RAM mit Kurven über die letzten 30 Messungen.</li><li><b>Speicherplatz</b>Jedes Dateisystem mit Balken.</li><li><b>Gerät</b>Modell, Firmware, Kernel und ob Root aktiv ist.</li><li><b>Netzwerk</b>Aktive Verbindung, IP-Adresse und Gateway.</li></ul></div>
+<div><h3>Bedienung</h3><ul><li><b>Takt</b>Neue Werte alle 3, 5 oder 10 Sekunden.</li><li><b>Magic Remote</b>Zeigen und scrollen wie gewohnt.</li></ul></div>
+</div></section>
 <section class="rein"><h2>So kommen die Apps auf den TV</h2><div><h3>Mit dem Homebrew Channel</h3><ol><li>Öffne am TV „Settings“ und dann „Add repository“.</li><li>Gib diese Adresse ein: <code>https://raw.githubusercontent.com/Schrotty74/LG-G5-Apps/main/repo.json</code></li><li>Wähle die App im Katalog und installiere sie.</li></ol></div><div><h3>Mit Glasshouse</h3><ol><li>Geh zu „Apps“ und dann „Other app catalogs“.</li><li>Füge diese Adresse hinzu: <code>https://github.com/Schrotty74/LG-G5-Apps</code></li><li>Beide Apps stehen danach zur Auswahl.</li></ol><p style="margin-top:12px">Für Glasshouse gibt es auch zwei Bildschirmschoner: Retro-Gaming und Jahreszeiten.</p></div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Brauche ich einen gerooteten Fernseher?</summary><p>Ja, und einen funktionierenden Homebrew Channel. Beide Apps sind für den LG G5 mit webOS 25 gemacht.</p></details>
+<details><summary>Verändert der Launcher beim Installieren etwas?</summary><p>Nein. Homescreen, Home-Taste und Autostart bleiben, wie sie sind, bis du sie in den Einstellungen umstellst.</p></details>
+<details><summary>Wie werde ich den Launcher wieder los?</summary><p>Stell zuerst in den Einstellungen auf „LG Home“ zurück und schalte den Autostart aus. Dann löschst du die App.</p></details>
+<details><summary>Gibt es auch Bildschirmschoner?</summary><p>Ja, Retro-Gaming und Jahreszeiten. Dafür brauchst du Glasshouse auf dem Fernseher.</p></details>
+</section>
 {{download:Die Sammlung auf GitHub}}
 </main>
 {{fuss}}

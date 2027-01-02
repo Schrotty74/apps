@@ -29,8 +29,10 @@ h2{font-size:clamp(32px,calc(5*var(--vb)),78px);font-weight:700;letter-spacing:-
 .viel h2{grid-column:1/-1}.viel h3{font-size:25px;letter-spacing:-.02em;margin-bottom:8px}
 .fork{padding:clamp(36px,calc(5*var(--vb)),72px) var(--g)}.fork p{font-size:20px}
 @media(max-width:820px){.geraet{grid-template-columns:1fr}.knopf{width:150px}.schirm ul{grid-template-columns:1fr}.warte figure,.warte figure:nth-child(1),.warte figure:nth-child(2){grid-column:span 6}}
+.alles{background:#e9e4da}.fragen{background:#04191b;color:#8ff8f1}.bilder2{background:#1d1a17;color:#e9e4da}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
+.alles{background:#2a2521}.fragen{background:#031012}.bilder2{background:#0f0d0b}
 :root{--bg:#1b1815;--fg:#e9e4da;--ac:#e9e4da;--on:#1d1a17;--dlbg:#0f0d0b}
 .warte{background:#2a2521}
 .viel{background:#654300;color:#ffe2ae}
@@ -45,7 +47,17 @@ h2{font-size:clamp(32px,calc(5*var(--vb)),78px);font-weight:700;letter-spacing:-
 <ul data-g="enigma" hidden><li>Installierte Plugins und die Feeds des Receivers durchsehen</li><li>Alle Plugin-Updates in einem Durchgang einspielen</li><li>Modell, Image und Kernel nachsehen</li><li>Absturzberichte, Enigma2-Logs und Kernelmeldungen lesen</li><li>OSCam-Log live und lesbar mitverfolgen</li><li>SSH-Terminal und Dateimanager nutzen</li></ul></div>
 <div class="bedien"><button class="knopf" id="dreh" aria-label="Zwischen LG webOS und Enigma2 umschalten"></button><div class="stell" id="stell"><button aria-pressed="true">LG webOS</button><button aria-pressed="false">Enigma2</button></div><div class="btns"><a class="btn" href="#download">Zum Download</a></div></div></div></section>
 <section class="warte"><h2>Alles in einem Fenster</h2><div>{{zoom:tuneratlas/available-apps|Verfügbare Apps mit Suche, Filter und Warteschlange|Apps finden}}{{zoom:tuneratlas/ssh-terminal|SSH-Terminal mit Verbindung zum Fernseher|SSH-Terminal}}{{zoom:tuneratlas/file-manager|Dateimanager mit Ordnern des Fernsehers|Dateien}}{{zoom:tuneratlas/sources-backup|Paketquellen und Sicherung|Quellen und Sicherung}}{{zoom:tuneratlas/appearance|Auswahl der Farbthemen|Aussehen}}</div></section>
+<section class="bilder2"><div><h2>Gerät eintragen</h2><p>Ein Name, die Adresse und die Anmeldung, mehr braucht es nicht. TunerAtlas merkt sich mehrere Fernseher und Receiver.</p><p>Am LG-TV geht es mit dem Entwicklermodus oder mit Root. Das SDK von LG musst du dafür nicht installieren.</p></div><div>{{zoom:tuneratlas/device-setup|Fenster zum Anlegen eines Geräts mit Name, Adresse und Anmeldung}}</div></section>
 <section class="viel"><h2>Damit nichts Falsches aufs Gerät kommt</h2><div><h3>Nur geprüfte Pakete</h3><p>Kataloge müssen HTTPS-Adressen und SHA-256-Prüfsummen liefern. TunerAtlas sagt dir, wie viele Einträge es übersprungen hat.</p></div><div><h3>Die letzten 100 Installationen</h3><p>Im Verlauf steht, was wann auf welchem Gerät gelandet ist und ob es geklappt hat.</p></div><div><h3>Dazu eine App für den TV</h3><p>Der Homebrew Catalog Browser Mod ergänzt Suche und runde Bedienelemente am Fernseher. Er braucht einen gerooteten LG-TV. <a href="https://github.com/Schrotty74/TunerAtlas/tree/main/homebrew/catalog-browser">Mehr dazu</a></p></div></section>
+<section class="alles"><h2>Alles im Überblick</h2><div><div><h3>LG-Fernseher</h3><ul><li><b>Eigene Quellen</b>Füg Kataloge über eine HTTPS-Adresse oder ein GitHub-Repo hinzu. Der Homebrew Channel bleibt fest eingetragen.</li><li><b>Suchen und filtern</b>Über alle Quellen zugleich: installiert, nicht installiert, Update da, Favorit oder neu.</li><li><b>Neue Apps</b>Kam seit dem letzten Abruf etwas dazu, ist es markiert.</li><li><b>Starten und entfernen</b>Installierte Apps öffnest, aktualisierst oder löschst du vom Mac aus.</li><li><b>Entwicklermodus verlängern</b>TunerAtlas zeigt die Restzeit, warnt am letzten Tag und verlängert. Ein Skript kann das auch regelmäßig erledigen.</li><li><b>Logs</b>Absturzberichte und, wenn der TV es erlaubt, Systemlog, Kernel und Luna-Dienste.</li></ul></div>
+<div><h3>Enigma2-Receiver</h3><ul><li><b>Plugins</b>Aus dem Feed des Receivers oder als IPK-Datei vom Mac.</li><li><b>Updates</b>Einzeln oder alle zusammen.</li><li><b>OSCam lesbar</b>TunerAtlas übersetzt die Zeilen aus dem WebIF, sobald sie eintreffen.</li></ul></div>
+<div><h3>Für beide</h3><ul><li><b>Terminal</b>SSH-Sitzungen in mehreren Tabs.</li><li><b>Dateien</b>Hochladen, herunterladen, löschen und Ordner anlegen.</li><li><b>Sicherung</b>Quellen und Farbthema in einer Datei. Zugangsdaten deiner Geräte bleiben draußen.</li><li><b>Vier Looks</b>Glass, Graphite, Nord und macOS Clear.</li></ul></div>
+</div></section>
+<section class="fragen"><h2>Häufige Fragen</h2><details><summary>Muss mein LG-Fernseher gerootet sein?</summary><p>Nein, der Entwicklermodus reicht für Apps und Dateien. Bildschirmfotos und manche Logs gehen nur mit Root.</p></details>
+<details><summary>Ich nutze schon webOS Dev Manager. Was ist anders?</summary><p>TunerAtlas baut darauf auf. Dazugekommen sind unter anderem Enigma2-Receiver, eigene Kataloge, die Warteschlange und der Verlauf.</p></details>
+<details><summary>Was passiert, wenn eine Quelle nicht antwortet?</summary><p>Du siehst weiter den letzten Stand, dazu eine Fehlermeldung und einen Knopf zum Wiederholen.</p></details>
+<details><summary>In welcher Sprache ist TunerAtlas?</summary><p>Größtenteils auf Englisch, ebenso die Anleitung auf GitHub.</p></details>
+</section>
 <section class="fork"><p>TunerAtlas ist aus <a href="https://github.com/webosbrew/dev-manager-desktop">webOS Dev Manager</a> entstanden und führt es für LG und Enigma2 weiter. In den Bildern steht noch der alte Name.</p></section>
 {{download}}
 </main>
