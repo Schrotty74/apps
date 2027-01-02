@@ -173,7 +173,8 @@ def bild(name, alt, klasse="", sofort=False):
 def zoom(name, alt, unterschrift=""):
     """Bild, das sich beim Antippen groß öffnet."""
     u = f"<figcaption>{esc(unterschrift)}</figcaption>" if unterschrift else ""
-    return f'<figure><a class="zoom" href="../assets/img/{name}.webp">{bild(name, alt)}</a>{u}</figure>'
+    b = bild(name, alt)
+    return f'<figure><a class="zoom" href="{re.search('src="([^"]+)', b)[1]}">{b}</a>{u}</figure>'
 
 
 def schriftregel(name, familie=None, datei=None):

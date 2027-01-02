@@ -24,14 +24,32 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 .wahl{margin-top:20px;font-size:clamp(22px,calc(2.3*var(--vb)),34px);font-weight:750;letter-spacing:-.02em;min-height:1.6em}
 .blick{background:#1c4fc4;color:#fff;padding:clamp(44px,calc(7*var(--vb)),100px) var(--g)}
 .blick>p{margin:14px 0 30px}
-.blick>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,calc(2.2*var(--vb)),32px)}
+.blick>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,calc(2.2*var(--vb)),32px)}
 .blick img{border-radius:12px}
-.arzt{padding:clamp(44px,calc(7*var(--vb)),100px) var(--g);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 64px}
-.arzt p+p{margin-top:14px}.arzt p{font-size:20px}
+.weg,.arzt,.mac{padding:clamp(44px,calc(7*var(--vb)),100px) var(--g)}
+.weg ol{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px clamp(24px,calc(4*var(--vb)),56px)}
+.weg li{border-top:6px solid;padding-top:16px}
+.weg h3,.regeln h3{font-size:25px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+.regeln{background:#fff;padding:clamp(44px,calc(7*var(--vb)),100px) var(--g)}
+.regeln>p{margin:14px 0 30px;max-width:42em}
+.streifen{display:grid;grid-template-columns:18fr 6fr;font-weight:750;color:#fff}
+.streifen span{background:#1c4fc4;padding:18px 16px;border-radius:12px 0 0 12px}
+.streifen span+span{background:#0a2350;border-radius:0 12px 12px 0}
+.regeln .std{margin-bottom:38px}
+.regeln>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(24px,calc(4*var(--vb)),64px)}
+.arzt,.mac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,calc(6*var(--vb)),90px);align-items:center}
+.arzt h2,.mac h2{margin-bottom:20px}
+.arzt p,.mac p{font-size:20px;max-width:34em}.arzt p+p,.mac p+p{margin-top:14px}
+.arzt ul{margin:16px 0;padding-left:1.1em;list-style:disc;font-size:20px}.arzt li{margin:6px 0}
+.arzt figure{max-width:560px;justify-self:end}
+.arzt img,.mac img{border-radius:12px}
+.mac a:not(.zoom){font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.mac p a+a{margin-left:22px}
 .fkt{background:#fff;padding:clamp(44px,calc(7*var(--vb)),100px) var(--g)}
 .fkt ul{columns:2 330px;column-gap:64px;margin-top:26px}
 .fkt li{break-inside:avoid;padding:16px 0;border-top:3px solid #0a2350}
 .fkt b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:900px){.arzt,.mac{grid-template-columns:minmax(0,1fr)}.arzt figure{justify-self:start}}
 @media(max-width:760px){.top>a:nth-of-type(n+2),.top .spr{background:#0a2350;border-radius:10px;padding:0 12px}.top{gap:6px 8px}.held{grid-template-columns:1fr;background:linear-gradient(90deg,#ffc53d 50%,#1c4fc4 50%) 0 0/100% 330px no-repeat,#1c4fc4}.held h1{padding-top:200px;grid-row:auto;background:none}.held h1{color:#0a2350;padding-bottom:0;margin-top:58px;margin-inline:calc(var(--g)*-1);padding:22px var(--g) 18px;background:#ffc53d;margin-top:188px}.held div{padding:0}.blick>div{grid-template-columns:1fr}.achse button{padding:0}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand) 48px;--g:44px;border-radius:28px}.top>a:nth-of-type(n+2),.top .spr{color:inherit}}
@@ -39,10 +57,10 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 @media(prefers-color-scheme:dark){
 :root{--bg:#6b4800;--fg:#ffe7b0;--dlbg:#060f22}
 .held{background:linear-gradient(90deg,#7a5200 50%,#0d2c78 50%)}
-.tag,.fkt{background:#0c1526;color:#e4ecff}
+.tag,.fkt,.regeln{background:#0c1526;color:#e4ecff}
 .achse::before{background:#e4ecff}.achse .w::before{background:#5b8cff}
 .achse button[aria-pressed=true]::before{outline-color:#fff}
-.blick{background:#0d2c78}
+.blick{background:#0d2c78}.streifen span+span{background:#33415f}
 .fkt li{border-color:#e4ecff66}
 @media(max-width:760px){.held{background:linear-gradient(90deg,#7a5200 50%,#0d2c78 50%) 0 0/100% 330px no-repeat,#0d2c78}.held h1{color:#ffe7b0;background:#7a5200}}
 }
@@ -51,9 +69,12 @@ h2{font-size:clamp(32px,calc(4.9*var(--vb)),76px);font-weight:820;letter-spacing
 <main>
 <section class="held">{{bild!:urobilanz/icon|App-Icon: ein Wassertropfenkreis, halb Tag und halb Nacht}}<h1>UroBilanz</h1><div><p>Wie viel getrunken, wie viel gelassen, und wann? UroBilanz wertet dein Protokoll aus und macht daraus einen Bericht für den Arzttermin.</p><p class="btns">{{knoepfe}}</p></div></section>
 <section class="tag"><h2>Ein Tag auf einen Blick</h2><p>Blau ist Wasser, Gelb ist Urin. Tippe auf einen Balken. Die Werte sind erfunden.</p><div class="achse" id="achse"></div><div class="std"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div><p class="wahl" id="was" aria-live="polite"></p></section>
-<section class="blick"><h2>Die Web-App</h2><p>Gezeigt werden Demo-Daten. Am besten passt die Ansicht derzeit auf größere Bildschirme.</p><div>{{zoom:urobilanz/web-dashboard|Dashboard mit Summen, Tagesverlauf und Monatsvergleich|Dashboard}}{{zoom:urobilanz/web-day|Tagesansicht mit einzelnen Mengen und Hinweisen|Tagesansicht}}</div></section>
-<section class="arzt"><h2>Ein Bericht statt loser Zettel</h2><div><p>Du wählst den Zeitraum. Der Bericht enthält Zusammenfassung, Tagesverlauf, Tagesdetails und deine Hinweise. Die Bewertungsregeln stehen dabei.</p><p>UroBilanz protokolliert und rechnet. Es stellt keine Diagnose und gibt keine medizinischen Empfehlungen.</p></div></section>
-<section class="fkt"><h2>Was noch geht</h2><ul><li><b>Importieren</b>CSV-Dateien aus Urinote einlesen, zusammenführen und von Hand ergänzen.</li><li><b>Zeiträume</b>Tag, Woche, Monat und Jahr mit Summen und Durchschnitt.</li><li><b>Suchen und filtern</b>In der Tagesansicht nach Menge, Uhrzeit oder Hinweis suchen.</li><li><b>Exportieren</b>Komplettes Backup, Tagesdaten als CSV oder JSON.</li><li><b>Installieren</b>Der Browser richtet die Web-App auf Wunsch wie ein Programm ein. Danach startet sie auch offline.</li><li><b>Bei dir</b>Deine Daten bleiben im Browser auf deinem Gerät.</li></ul></section>
+<section class="weg"><h2>Vom Zettel zum Bericht</h2><ol><li><h3>1. Werte hineinbringen</h3><p>Lade eine CSV-Datei aus der App Urinote oder trage Uhrzeit und Menge selbst ein. Zu jedem Wert passt ein Hinweis, etwa „schlecht geschlafen“.</p></li><li><h3>2. Verlauf ansehen</h3><p>Das Dashboard zeigt Summen, Durchschnitt und Tagesverlauf. Von dort geht es weiter zu Jahr, Monat, Woche oder einem einzelnen Tag.</p></li><li><h3>3. Bericht mitnehmen</h3><p>Zeitraum wählen, Bericht erstellen, ausdrucken oder als PDF sichern.</p></li></ol></section>
+<section class="blick"><h2>Die Web-App</h2><p>Gezeigt werden Demo-Daten. Am besten passt die Ansicht derzeit auf größere Bildschirme.</p><div>{{zoom:urobilanz/web-dashboard|Dashboard mit Summen, Tagesverlauf und Monatsvergleich|Dashboard}}{{zoom:urobilanz/web-day|Tagesansicht mit einzelnen Mengen und Hinweisen|Tagesansicht}}{{zoom:urobilanz/web-entry|Eingabefenster mit Datum, Uhrzeit, Mengen und Hinweis|Eintrag hinzufügen}}</div></section>
+<section class="regeln"><h2>So rechnet UroBilanz</h2><p>Ein Messtag beginnt um 6 Uhr früh und endet am nächsten Morgen um 5:59 Uhr. So landet der nächtliche Gang aufs WC beim richtigen Tag.</p><div class="streifen"><span>Dieser Tag</span><span>Zählt noch dazu</span></div><div class="std"><span>6 Uhr</span><span>12</span><span>18</span><span>24</span><span>6 Uhr</span></div><div><div><h3>Nur ganze Tage zählen</h3><p>Zwischen erstem und letztem Wert müssen mindestens acht Stunden liegen. Kürzere Tage bleiben sichtbar, verfälschen aber keine Summe und keinen Durchschnitt.</p></div><div><h3>Niedrig oder normal</h3><p>Unter 700 ml Urin am Tag steht „niedrig“ dabei, ab 700 ml „normal“. Das ist eine Markierung zum schnellen Finden, kein Befund.</p></div><div><h3>Wasser bleibt getrennt</h3><p>Getrunkenes wird eigens gezählt und nie mit Urin verrechnet. Hinweise ändern keine Bewertung.</p></div></div></section>
+<section class="arzt"><div><h2>Der Bericht für den Arzttermin</h2><p>Du wählst den Zeitraum. Darin steht:</p><ul><li>wie viele Tage ausgewertet wurden und wie viele davon niedrig waren</li><li>Urin und Wasser gesamt, dazu der Durchschnitt pro Tag</li><li>jeder Tag als Balken und als Tabelle</li><li>auf Wunsch alle einzelnen Werte und deine Hinweise</li><li>die Regeln, nach denen gerechnet wurde</li></ul><p>UroBilanz protokolliert und rechnet. Es stellt keine Diagnose und gibt keine medizinischen Empfehlungen.</p></div>{{zoom:urobilanz/bericht|Arztbericht mit Zusammenfassung, Balken für sieben Tage und Tagestabelle|Echter Bericht aus der Web-App, mit Demo-Daten}}</section>
+<section class="fkt"><h2>Was noch geht</h2><ul><li><b>Ergänzen</b>Kommt eine neue Datei aus Urinote dazu, übernimmt UroBilanz nur die Einträge, die noch fehlen.</li><li><b>Korrigieren</b>Einzelne Einträge ändern oder löschen, bei Bedarf einen ganzen Tag.</li><li><b>Suchen und filtern</b>In der Tagesansicht nach Menge, Uhrzeit oder Hinweis suchen.</li><li><b>Dranbleiben</b>Die App zählt, wie viele Tage in Folge du etwas eingetragen hast.</li><li><b>Trends</b>Kleine Kurven in der Wochen- und Monatsliste zeigen, wohin es geht.</li><li><b>Sichern</b>Komplettes Backup als CSV, dazu Tagesdaten als CSV oder alle Einträge als JSON.</li><li><b>Aussehen</b>Acht Farbschemas, eigene kannst du importieren. Die App spricht Deutsch und Englisch.</li><li><b>Installieren</b>Der Browser richtet die Web-App auf Wunsch wie ein Programm ein. Danach startet sie auch offline.</li><li><b>Bei dir</b>Kein Konto, keine Cloud. Deine Werte bleiben auf deinem Gerät.</li><li><b>Daten merken</b>Schalte „Daten beim nächsten Start merken“ ein, sonst sind die Werte nach dem Schließen weg. Mach trotzdem ab und zu ein Backup.</li></ul></section>
+<section class="mac"><div><h2>Auch als Mac-App</h2><p>Die Mac-App kann im Kern dasselbe und sichert den Arztbericht direkt als PDF. Sie funktioniert, neue Funktionen bekommt aber nur noch die Web-App.</p><p><a href="https://github.com/Schrotty74/UroBilanz/releases/latest">Mac-App laden</a></p><p>Jede Ansicht und jeden Knopf erklärt das Handbuch:</p><p><a href="https://github.com/Schrotty74/UroBilanz/blob/main/docs/output/pdf/UroBilanz-Handbuch-DE.pdf">Deutsch (PDF)</a><a href="https://github.com/Schrotty74/UroBilanz/blob/main/docs/output/pdf/UroBilanz-User-Manual-EN.pdf">Englisch (PDF)</a></p></div>{{zoom:urobilanz/swift-dashboard|Mac-App mit Seitenleiste, Summen, Tagesverlauf und Auffälligkeiten}}</section>
 {{download:UroBilanz nutzen}}
 </main>
 {{fuss}}
