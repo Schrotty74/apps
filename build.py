@@ -279,7 +279,7 @@ def fuelle(text, p, v):
 
 def abschluss(text, tief):
     # Dunkle Farben in ein eigenes <style> legen, damit der Schalter sie an- und ausschalten kann
-    dunkel = ".next{background:var(--nbd);color:var(--ntd)}"
+    dunkel = "html{--aussen:#08090b}.next{background:var(--nbd);color:var(--ntd)}"
     if "rechtliches.css" in text:
         dunkel += ":root{--bg:#0e0f11;--fg:#f3f3f1}"
     m = re.search(r"/\* Dunkelmodus \*/\n@media\(prefers-color-scheme:dark\)\{\n(.*?)\n\}\n(?=</style>)", text, re.S)
