@@ -36,17 +36,14 @@ h2{font-size:clamp(32px,calc(5.2*var(--vb)),84px);font-weight:750;letter-spacing
 @media(max-width:760px){.spiel{grid-template-columns:1fr}.turm a span{display:none}.turm li{align-items:flex-end}}
 /* Breite Fenster: große Bilder und Animationen bleiben in der Mitte */
 @media(min-width:1300px){.held{margin:0 var(--rand);--g:0px}.held{min-height:580px;padding-top:60px}.held>img{object-position:50% 42%;left:-60px;width:calc(100% + 120px);max-width:none;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 16%);mask-composite:intersect}.held{overflow:visible}.held::after{inset:0 -60px}}
-/* Der Turm wird nach oben schmaler, der Text läuft daneben mit */
+/* Der Turm ist schmaler als die Seite, der Text steht daneben */
 @media(min-width:1100px){
-.turmteil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(66%,920px));gap:clamp(40px,calc(7*var(--vb)),110px);padding:60px var(--g)}
+.turmteil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(66%,860px));gap:clamp(40px,calc(7*var(--vb)),110px);padding:60px var(--g)}
 .turmkopf{padding:0;position:sticky;top:12svh;align-self:start}
-.turm li{width:calc(var(--oben) + var(--k)*(100% - var(--oben))/13);margin-inline:auto;height:132px;padding:16px 24px;border-radius:5px;border-bottom:0;margin-bottom:5px}
-.turm li:first-child{border-radius:26px 26px 5px 5px}
+.turm li{height:132px;padding:16px 24px;border-radius:10px;border-bottom:0;margin-bottom:8px}
 .turm b{font-size:clamp(25px,2.5vw,36px);margin-bottom:5px}
 .turm span{font-size:15.5px}
-.turm{--oben:66%}
 }
-@media(min-width:1100px) and (max-width:1400px){.turm{--oben:80%}.turm b{font-size:25px}}
 /* Dunkelmodus */
 @media(prefers-color-scheme:dark){
 :root{--dlbg:#8a0f45}
@@ -58,20 +55,20 @@ h2{font-size:clamp(32px,calc(5.2*var(--vb)),84px);font-weight:750;letter-spacing
 <section class="spiel">{{zoom:skybreak-protocol/desktop-gameplay-ultra|Spielszene: ein Roboter mit Eispickel zwischen Neonplattformen}}<div><h2>Jedes Level hat 15 Etagen</h2><p>Truhen geben dir eine von sieben Belohnungen. Zwischen den Leveln verbesserst du deinen Eispickel, entweder die Kraft oder das Aussehen.</p><p>Highscore, Fortschritt und Einstellungen bleiben auf deinem Gerät.</p></div></section>
 <section class="turmteil"><div class="turmkopf"><h2>Der Turm</h2><p>Oben ist das Ziel, der Start liegt ganz unten. Jedes Level hat sein eigenes Musikstück zum Anhören.</p></div>
 <ol class="turm" id="turm" reversed>
-<li style="--k:0;--bpm:0.600s">{{bild:skybreak-protocol/level-14|}}<div><b>Terra-Kernzitadelle</b><span>Mineralhöhle mit schwebenden Felsen und Erdbeben</span></div><a href="../assets/audio/skybreak-protocol/level-14.mp3" aria-label="Terra-Kernzitadelle anhören"><i></i><span>100 BPM</span></a></li>
-<li style="--k:1;--bpm:0.476s">{{bild:skybreak-protocol/level-13|}}<div><b>Stratosphären-Relais</b><span>Höhensturm mit Turbinen und Windböen</span></div><a href="../assets/audio/skybreak-protocol/level-13.mp3" aria-label="Stratosphären-Relais anhören"><i></i><span>126 BPM</span></a></li>
-<li style="--k:2;--bpm:0.652s">{{bild:skybreak-protocol/level-12|}}<div><b>Abyssales Datenmeer</b><span>Tiefer Ozean mit Mantarochen und nassen Plattformen</span></div><a href="../assets/audio/skybreak-protocol/level-12.mp3" aria-label="Abyssales Datenmeer anhören"><i></i><span>92 BPM</span></a></li>
-<li style="--k:3;--bpm:0.517s">{{bild:skybreak-protocol/level-11|}}<div><b>Inferno-Schmiede</b><span>Lavahöhle mit Hitzeflimmern und Ausbrüchen</span></div><a href="../assets/audio/skybreak-protocol/level-11.mp3" aria-label="Inferno-Schmiede anhören"><i></i><span>116 BPM</span></a></li>
-<li style="--k:4;--bpm:0.385s">{{bild:skybreak-protocol/level-10|}}<div><b>Skybreak Apex</b><span>Gipfel unter rotierenden Sendestrahlen</span></div><a href="../assets/audio/skybreak-protocol/level-10.mp3" aria-label="Apex Ascension anhören"><i></i><span>Apex Ascension<br>156 BPM</span></a></li>
-<li style="--k:5;--bpm:0.455s">{{bild:skybreak-protocol/level-09|}}<div><b>Quantum Rift</b><span>Violette Zone mit wanderndem Quantenpfad</span></div><a href="../assets/audio/skybreak-protocol/level-09.mp3" aria-label="Rift Runner anhören"><i></i><span>Rift Runner<br>132 BPM</span></a></li>
-<li style="--k:6;--bpm:0.566s">{{bild:skybreak-protocol/level-08|}}<div><b>Ghost Network</b><span>Netzruinen mit blassen Lichtspuren</span></div><a href="../assets/audio/skybreak-protocol/level-08.mp3" aria-label="Ghost Signal anhören"><i></i><span>Ghost Signal<br>106 BPM</span></a></li>
-<li style="--k:7;--bpm:0.417s">{{bild:skybreak-protocol/level-07|}}<div><b>Solar Megagrid</b><span>Energienetz im Sonnenlicht</span></div><a href="../assets/audio/skybreak-protocol/level-07.mp3" aria-label="Solar Sprint anhören"><i></i><span>Solar Sprint<br>144 BPM</span></a></li>
-<li style="--k:8;--bpm:0.469s">{{bild:skybreak-protocol/level-06|}}<div><b>Violet Reactor</b><span>Energiekern mit wachsenden Reaktorringen</span></div><a href="../assets/audio/skybreak-protocol/level-06.mp3" aria-label="Reactor Vector anhören"><i></i><span>Reactor Vector<br>128 BPM</span></a></li>
-<li style="--k:9;--bpm:0.612s">{{bild:skybreak-protocol/level-05|}}<div><b>Azure Data Sea</b><span>Tiefblauer Datenbezirk voller Wellen</span></div><a href="../assets/audio/skybreak-protocol/level-05.mp3" aria-label="Data Current anhören"><i></i><span>Data Current<br>98 BPM</span></a></li>
-<li style="--k:10;--bpm:0.405s">{{bild:skybreak-protocol/level-04|}}<div><b>Crimson Firewall</b><span>Sicherheitszone mit pulsierenden Säulen</span></div><a href="../assets/audio/skybreak-protocol/level-04.mp3" aria-label="Firewall Assault anhören"><i></i><span>Firewall Assault<br>148 BPM</span></a></li>
-<li style="--k:11;--bpm:0.441s">{{bild:skybreak-protocol/level-03|}}<div><b>Toxic Transit</b><span>Giftgrüne Röhren, aus denen Energieblasen steigen</span></div><a href="../assets/audio/skybreak-protocol/level-03.mp3" aria-label="Toxic Express anhören"><i></i><span>Toxic Express<br>136 BPM</span></a></li>
-<li style="--k:12;--bpm:0.484s">{{bild:skybreak-protocol/level-02|}}<div><b>Chrome Bazaar</b><span>Pink, Mint und Chrom zwischen Hologrammrahmen</span></div><a href="../assets/audio/skybreak-protocol/level-02.mp3" aria-label="Bazaar Bounce anhören"><i></i><span>Bazaar Bounce<br>124 BPM</span></a></li>
-<li style="--k:13;--bpm:0.536s">{{bild:skybreak-protocol/level-01|}}<div><b>Neon Undercity</b><span>Unterstadt in Cyan und Magenta, durch die Neonbalken wandern</span></div><a href="../assets/audio/skybreak-protocol/level-01.mp3" aria-label="Neon Climber anhören"><i></i><span>Neon Climber<br>112 BPM</span></a></li>
+<li style="--bpm:0.600s">{{bild:skybreak-protocol/level-14|}}<div><b>Terra-Kernzitadelle</b><span>Mineralhöhle mit schwebenden Felsen und Erdbeben</span></div><a href="../assets/audio/skybreak-protocol/level-14.mp3" aria-label="Terra-Kernzitadelle anhören"><i></i><span>100 BPM</span></a></li>
+<li style="--bpm:0.476s">{{bild:skybreak-protocol/level-13|}}<div><b>Stratosphären-Relais</b><span>Höhensturm mit Turbinen und Windböen</span></div><a href="../assets/audio/skybreak-protocol/level-13.mp3" aria-label="Stratosphären-Relais anhören"><i></i><span>126 BPM</span></a></li>
+<li style="--bpm:0.652s">{{bild:skybreak-protocol/level-12|}}<div><b>Abyssales Datenmeer</b><span>Tiefer Ozean mit Mantarochen und nassen Plattformen</span></div><a href="../assets/audio/skybreak-protocol/level-12.mp3" aria-label="Abyssales Datenmeer anhören"><i></i><span>92 BPM</span></a></li>
+<li style="--bpm:0.517s">{{bild:skybreak-protocol/level-11|}}<div><b>Inferno-Schmiede</b><span>Lavahöhle mit Hitzeflimmern und Ausbrüchen</span></div><a href="../assets/audio/skybreak-protocol/level-11.mp3" aria-label="Inferno-Schmiede anhören"><i></i><span>116 BPM</span></a></li>
+<li style="--bpm:0.385s">{{bild:skybreak-protocol/level-10|}}<div><b>Skybreak Apex</b><span>Gipfel unter rotierenden Sendestrahlen</span></div><a href="../assets/audio/skybreak-protocol/level-10.mp3" aria-label="Apex Ascension anhören"><i></i><span>Apex Ascension<br>156 BPM</span></a></li>
+<li style="--bpm:0.455s">{{bild:skybreak-protocol/level-09|}}<div><b>Quantum Rift</b><span>Violette Zone mit wanderndem Quantenpfad</span></div><a href="../assets/audio/skybreak-protocol/level-09.mp3" aria-label="Rift Runner anhören"><i></i><span>Rift Runner<br>132 BPM</span></a></li>
+<li style="--bpm:0.566s">{{bild:skybreak-protocol/level-08|}}<div><b>Ghost Network</b><span>Netzruinen mit blassen Lichtspuren</span></div><a href="../assets/audio/skybreak-protocol/level-08.mp3" aria-label="Ghost Signal anhören"><i></i><span>Ghost Signal<br>106 BPM</span></a></li>
+<li style="--bpm:0.417s">{{bild:skybreak-protocol/level-07|}}<div><b>Solar Megagrid</b><span>Energienetz im Sonnenlicht</span></div><a href="../assets/audio/skybreak-protocol/level-07.mp3" aria-label="Solar Sprint anhören"><i></i><span>Solar Sprint<br>144 BPM</span></a></li>
+<li style="--bpm:0.469s">{{bild:skybreak-protocol/level-06|}}<div><b>Violet Reactor</b><span>Energiekern mit wachsenden Reaktorringen</span></div><a href="../assets/audio/skybreak-protocol/level-06.mp3" aria-label="Reactor Vector anhören"><i></i><span>Reactor Vector<br>128 BPM</span></a></li>
+<li style="--bpm:0.612s">{{bild:skybreak-protocol/level-05|}}<div><b>Azure Data Sea</b><span>Tiefblauer Datenbezirk voller Wellen</span></div><a href="../assets/audio/skybreak-protocol/level-05.mp3" aria-label="Data Current anhören"><i></i><span>Data Current<br>98 BPM</span></a></li>
+<li style="--bpm:0.405s">{{bild:skybreak-protocol/level-04|}}<div><b>Crimson Firewall</b><span>Sicherheitszone mit pulsierenden Säulen</span></div><a href="../assets/audio/skybreak-protocol/level-04.mp3" aria-label="Firewall Assault anhören"><i></i><span>Firewall Assault<br>148 BPM</span></a></li>
+<li style="--bpm:0.441s">{{bild:skybreak-protocol/level-03|}}<div><b>Toxic Transit</b><span>Giftgrüne Röhren, aus denen Energieblasen steigen</span></div><a href="../assets/audio/skybreak-protocol/level-03.mp3" aria-label="Toxic Express anhören"><i></i><span>Toxic Express<br>136 BPM</span></a></li>
+<li style="--bpm:0.484s">{{bild:skybreak-protocol/level-02|}}<div><b>Chrome Bazaar</b><span>Pink, Mint und Chrom zwischen Hologrammrahmen</span></div><a href="../assets/audio/skybreak-protocol/level-02.mp3" aria-label="Bazaar Bounce anhören"><i></i><span>Bazaar Bounce<br>124 BPM</span></a></li>
+<li style="--bpm:0.536s">{{bild:skybreak-protocol/level-01|}}<div><b>Neon Undercity</b><span>Unterstadt in Cyan und Magenta, durch die Neonbalken wandern</span></div><a href="../assets/audio/skybreak-protocol/level-01.mp3" aria-label="Neon Climber anhören"><i></i><span>Neon Climber<br>112 BPM</span></a></li>
 </ol></section>
 <section class="tast"><h2>Steuerung und Grafik</h2>
 <dl><dt>A / D</dt><dd>Bewegen</dd><dt>Leertaste</dt><dd>Springen</dd><dt>X</dt><dd>Eispickel</dd><dt>P / Esc</dt><dd>Pause</dd></dl>
